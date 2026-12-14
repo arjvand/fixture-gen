@@ -1,6 +1,7 @@
 import { Type } from '@sinclair/typebox'
+import { clearScenarios, defineScenario } from 'fixture-gen'
 import * as v from 'valibot'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { createFactory, factoryFixture, fixtureFactory } from '../src/index'
 import type { FixtureFactory, PlaywrightFixtureFn } from '../src/index'
@@ -265,5 +266,39 @@ describe('createFactory', () => {
     const factory: FixtureFactory<User> = createFactory(UserSchema, { seed: 1 })
     const user: User = factory()
     expect(user.age).toBeGreaterThanOrEqual(18)
+  })
+})
+
+describe('scenario and refine options', () => {
+  afterEach(() => clearScenarios())
+
+  const AccountSchema = z.object({ role: z.string(), region: z.string(), label: z.string() })
+  const labelFromRole = (account: z.infer<typeof AccountSchema>) => ({
+    label: `${account.role}@${account.region}`,
+  })
+
+  it('fixtureFactory: refine sees the scenario and the base overrides', async () => {
+    defineScenario('admin', { role: 'admin' })
+    const account = await runFixture(
+      fixtureFactory(AccountSchema, {
+        seed: 1,
+        scenario: 'admin',
+        overrides: { region: 'eu' },
+        refine: labelFromRole,
+      }),
+    )
+
+    expect(account).toEqual({ role: 'admin', region: 'eu', label: 'admin@eu' })
+  })
+
+  it('createFactory: refine sees the scenario and the per-call overrides', () => {
+    defineScenario('admin', { role: 'admin' })
+    const factory = createFactory(AccountSchema, {
+      seed: 1,
+      scenario: 'admin',
+      refine: labelFromRole,
+    })
+
+    expect(factory({ region: 'eu' })).toEqual({ role: 'admin', region: 'eu', label: 'admin@eu' })
   })
 })
