@@ -148,14 +148,16 @@ function generateNode(
     return generateInvalidValue(node)
   }
   const context = createContext(seed, path, node)
+  // A custom generator that returns `undefined` passes: the node falls through to
+  // the next generator, also where `undefined` would be a valid value (an optional field).
   const fieldGenerator = resolveCustomGenerator(path, options.generators)
   if (fieldGenerator) {
     const custom = fieldGenerator(context)
-    if (isValidCustomValue(node, custom)) return custom
+    if (custom !== undefined && isValidCustomValue(node, custom)) return custom
   }
   if (options.generator) {
     const custom = options.generator(context)
-    if (isValidCustomValue(node, custom)) return custom
+    if (custom !== undefined && isValidCustomValue(node, custom)) return custom
   }
 
   return generateBuiltinValue(

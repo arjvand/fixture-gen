@@ -69,4 +69,28 @@ describe('generate — custom generators', () => {
     expect(result.id).not.toBe('not-a-uuid')
     expect(validates(UserWithUuid, result)).toBe(true)
   })
+
+  it('falls through when a custom generator returns undefined, also for optional fields', () => {
+    const Account = z.object({
+      id: z.string(),
+      nickname: z.string().optional(),
+      deletedAt: z.null(),
+      roles: z.set(z.string()),
+      tag: z.string(),
+    })
+    const plain = generate(Account, { seed: 7 })
+
+    // The pass-through idiom from the docs: handle one node, leave the rest alone.
+    const hooked = generate(Account, {
+      seed: 7,
+      generator: ({ node, pathKey }) =>
+        node.kind === 'string' && pathKey === 'tag' ? 'schema-wide' : undefined,
+    })
+    expect(hooked).toEqual({ ...plain, tag: 'schema-wide' })
+    expect(validates(Account, hooked)).toBe(true)
+
+    // A field generator that returns undefined does not remove the field either.
+    const field = generate(Account, { seed: 7, generators: { nickname: () => undefined } })
+    expect(field).toEqual(plain)
+  })
 })
