@@ -739,6 +739,32 @@ describe('watch', { timeout: 30_000 }, () => {
       expect(await exited).toBe('SIGINT')
     })
 
+    it('reloads a CommonJS schema file', async () => {
+      // Node caches a CommonJS module by file name, so the query on the reload URL alone
+      // does not bring a new copy. Only a real Node process shows this.
+      const zod = JSON.stringify(resolve('node_modules/zod'))
+      const source = (fields: string): string =>
+        `const { z } = require(${zod})\nmodule.exports = z.object({ ${fields} })\n`
+      for (const name of ['schema.cjs', 'schema.js']) {
+        // The temporary directory has no package.json, so a `.js` file is CommonJS too.
+        const target = join(dir, name)
+        writeFileSync(target, source(DRAFT))
+        const { child, printed, exited } = spawnWatch(target)
+        await vi.waitFor(() => expect(printed.stdout).toBe(banner(target)), WAIT)
+
+        writeFileSync(target, source(PUBLISHED))
+        const first = `${banner(target)}~ status: "draft" → "published"\n`
+        await vi.waitFor(() => expect(printed.stdout).toBe(first), WAIT)
+        writeFileSync(target, source(ARCHIVED))
+        const second = `${first}~ status: "published" → "archived"\n`
+        await vi.waitFor(() => expect(printed.stdout).toBe(second), WAIT)
+        expect(printed.stderr).toBe('')
+
+        child.kill('SIGINT')
+        expect(await exited).toBe('SIGINT')
+      }
+    })
+
     it('exits with code 1 by itself when the directory of the schema file is removed', async () => {
       const schemas = join(dir, 'schemas')
       mkdirSync(schemas)
@@ -754,6 +780,23 @@ describe('watch', { timeout: 30_000 }, () => {
         `Stopped watching ${target}: its directory was removed or renamed\n`,
       )
       expect(printed.stdout).toBe(banner(target))
+    })
+
+    it('exits after a failure even when the schema module keeps the process busy', async () => {
+      const schemas = join(dir, 'schemas')
+      mkdirSync(schemas)
+      const target = join(schemas, 'schema.mjs')
+      // As a schema file that imports application code with a timer or an open connection.
+      writeFileSync(target, `${schemaSource(DRAFT)}setInterval(() => {}, 1000)\n`)
+      const { printed, exited } = spawnWatch(target)
+      await vi.waitFor(() => expect(printed.stdout).toBe(banner(target)), WAIT)
+
+      rmSync(schemas, { recursive: true, force: true })
+
+      expect(await exited).toBe(1)
+      expect(printed.stderr).toBe(
+        `Stopped watching ${target}: its directory was removed or renamed\n`,
+      )
     })
   })
 })

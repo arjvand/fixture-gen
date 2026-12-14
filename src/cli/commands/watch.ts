@@ -42,6 +42,9 @@ const processOutput: WatchOutput = {
   },
   onFailure: () => {
     process.exitCode = 1
+    // The schema module may have left a timer or a connection open. The watcher is
+    // closed and nothing more will be reported, so do not wait for those.
+    setTimeout(() => process.exit(1), 50).unref()
   },
 }
 
