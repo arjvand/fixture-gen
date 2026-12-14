@@ -11,6 +11,12 @@ import type {
  */
 export type JSONSchemaDefinition = JSONSchema | boolean
 
+/**
+ * Looks up the target of a `$ref`. Returns `undefined` when the reference
+ * cannot be resolved.
+ */
+export type RefResolver = (ref: string) => JSONSchemaDefinition | undefined
+
 export interface JSONSchema {
   $schema?: string
   $id?: string
