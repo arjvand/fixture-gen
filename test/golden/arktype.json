@@ -1,0 +1,1983 @@
+{
+  "format": 1,
+  "suite": "arktype",
+  "seeds": [0, 42, 1700000000000, 9007199254740991, -42],
+  "cases": {
+    "root/string": {
+      "seed 0": "dzvrmwemlkkp",
+      "seed 42": "gtsvudaecgvq",
+      "seed 1700000000000": "sumtvqzwxnsn",
+      "seed 9007199254740991": "mcmmg",
+      "seed -42": "ekpdwibky"
+    },
+    "root/number": {
+      "seed 0": 917.1385017689317,
+      "seed 42": 981.0819195117801,
+      "seed 1700000000000": 970.2996106352657,
+      "seed 9007199254740991": 174.346569692716,
+      "seed -42": 599.7322637122124
+    },
+    "root/integer": {
+      "seed 0": 918,
+      "seed 42": 982,
+      "seed 1700000000000": 971,
+      "seed 9007199254740991": 174,
+      "seed -42": 600
+    },
+    "root/boolean": {
+      "seed 0": true,
+      "seed 42": true,
+      "seed 1700000000000": true,
+      "seed 9007199254740991": false,
+      "seed -42": true
+    },
+    "root/null": {
+      "seed 0": null,
+      "seed 42": null,
+      "seed 1700000000000": null,
+      "seed 9007199254740991": null,
+      "seed -42": null
+    },
+    "root/literal": {
+      "seed 0": "hello",
+      "seed 42": "hello",
+      "seed 1700000000000": "hello",
+      "seed 9007199254740991": "hello",
+      "seed -42": "hello"
+    },
+    "root/literal-union": {
+      "seed 0": "west",
+      "seed 42": "west",
+      "seed 1700000000000": "west",
+      "seed 9007199254740991": "east",
+      "seed -42": "south"
+    },
+    "root/array": {
+      "seed 0": ["aexrmptb", "krazj", "ceddlfnumo", "fguqxwfgerc", "pjcsafewkuwy"],
+      "seed 42": ["djfc", "wkomzrw", "rvgzuu", "ywdaevxk", "hckmpicr"],
+      "seed 1700000000000": ["cdub", "rjikwbgf", "llzqsfjjros", "yttzcnqiae", "swzzgtp"],
+      "seed 9007199254740991": ["hcwpl", "ihwmpr"],
+      "seed -42": ["fvqxfvxddwq", "sujrgdpgabkv", "jpxw", "hawlbodw"]
+    },
+    "root/tuple": {
+      "seed 0": ["aexrmptb", 193, true],
+      "seed 42": ["djfc", 350, false],
+      "seed 1700000000000": ["cdub", 459, true],
+      "seed 9007199254740991": ["hcwpl", 316, false],
+      "seed -42": ["fvqxfvxddwq", 894, false]
+    },
+    "root/record": {
+      "seed 0": {
+        "rjtctmslamr": 889.2720572184771,
+        "wfqr": 744.4794347975403,
+        "mattu": 82.1595552843064
+      },
+      "seed 42": {
+        "sbtskneqjm": 58.596471324563026,
+        "hrtmjsxujs": 703.1476167030632,
+        "eunmejepuq": 948.2944246847183
+      },
+      "seed 1700000000000": {
+        "lqovfofzgqr": 995.7922666799277,
+        "krxayhunda": 672.3025173414499,
+        "ruyyeyrwb": 665.686666034162
+      },
+      "seed 9007199254740991": { "jzgtlzu": 802.4496864527464 },
+      "seed -42": { "rnayni": 277.83707226626575, "yhhfznscvsyp": 493.34974540397525 }
+    },
+    "root/union": {
+      "seed 0": true,
+      "seed 42": true,
+      "seed 1700000000000": true,
+      "seed 9007199254740991": 174.346569692716,
+      "seed -42": false
+    },
+    "string/formats": {
+      "seed 0": {
+        "alpha": "jd",
+        "alphanumeric": "F4",
+        "base64": "la8fPHjk8C==",
+        "digits": "0",
+        "email": "kIn@D.NimdQ",
+        "hex": "b",
+        "integer": "5517",
+        "ipV4": "254.19.124.1",
+        "semver": "0.0.0-0.77.674.80+Fx",
+        "uuid": "61a23db0-4399-4b40-b7da-6521a6987d12",
+        "uuidV4": "a6b96411-71a1-4088-ade9-9a8cfc631efa"
+      },
+      "seed 42": {
+        "alpha": "RfZ",
+        "alphanumeric": "d6j",
+        "base64": "",
+        "digits": "",
+        "email": "5+u@C.dZN",
+        "hex": "2FC",
+        "integer": "8573",
+        "ipV4": "139.252.236.109",
+        "semver": "2.0.919+Rx3S.iRI.U.3WZs",
+        "uuid": "10f6d7c2-735b-4638-aef4-dd511450f749",
+        "uuidV4": "7f4e3ba9-18d8-43c1-8f43-1258e629cf72"
+      },
+      "seed 1700000000000": {
+        "alpha": "EwZ",
+        "alphanumeric": "",
+        "base64": "",
+        "digits": "6",
+        "email": "c6Qc@Vt.HOcA",
+        "hex": "2",
+        "integer": "4",
+        "ipV4": "7.104.8.221",
+        "semver": "70.0.9",
+        "uuid": "cfbc25f9-85ff-47b5-ac11-e90f43061d4d",
+        "uuidV4": "7c9bf130-d3fb-462d-b835-37f978357ede"
+      },
+      "seed 9007199254740991": {
+        "alpha": "",
+        "alphanumeric": "",
+        "base64": "qHKw",
+        "digits": "627",
+        "email": "O8@S.VcDTu",
+        "hex": "F",
+        "integer": "-20",
+        "ipV4": "28.186.255.77",
+        "semver": "1026.6163.3-287.Q+PQc.o",
+        "uuid": "5663accf-f9c2-419a-b980-9c163f862132",
+        "uuidV4": "9da1433b-dc51-4a3b-9120-9b501f95b8b4"
+      },
+      "seed -42": {
+        "alpha": "clp",
+        "alphanumeric": "i",
+        "base64": "",
+        "digits": "192",
+        "email": "V@yTLk.Lt",
+        "hex": "6dc0",
+        "integer": "6",
+        "ipV4": "5.2.133.7",
+        "semver": "0.8.519",
+        "uuid": "eca206af-55c0-4b34-9d5c-709b519f0704",
+        "uuidV4": "6ea223de-23fe-4ff7-915e-588e6f709daf"
+      }
+    },
+    "number/bounds": {
+      "seed 0": {
+        "huge": 762820526957512,
+        "inclusive": 1.626054986845702,
+        "maxOnly": 4.96181579073891,
+        "minOnly": 620.3991546295583,
+        "negative": -5.136352360947058,
+        "plain": 861.1984711606055,
+        "tiny": 1.522390760248527e-7
+      },
+      "seed 42": {
+        "huge": -352479082532227,
+        "inclusive": 2.0871068716514856,
+        "maxOnly": 40.68616753211245,
+        "minOnly": 826.3027159497142,
+        "negative": -3.233916045690421,
+        "plain": 705.5133676622063,
+        "tiny": 1.4491215122397988e-7
+      },
+      "seed 1700000000000": {
+        "huge": -493616236839443.44,
+        "inclusive": 2.343693028204143,
+        "maxOnly": 17.35158486990258,
+        "minOnly": 569.9335077311844,
+        "negative": -9.373479841975495,
+        "plain": 904.0490996558219,
+        "tiny": 1.483299666782841e-7
+      },
+      "seed 9007199254740991": {
+        "huge": -469125710893422.4,
+        "inclusive": 2.3170494528021663,
+        "maxOnly": 15.313664253335446,
+        "minOnly": 194.2641398869455,
+        "negative": -1.390741245180834,
+        "plain": 653.3330415841192,
+        "tiny": 1.037869711406529e-7
+      },
+      "seed -42": {
+        "huge": 410856934729963.5,
+        "inclusive": 1.9821227635256946,
+        "maxOnly": 24.792526103556156,
+        "minOnly": 902.95494874008,
+        "negative": -10.186466887302231,
+        "plain": 235.97053973935544,
+        "tiny": 1.293453776743263e-7
+      }
+    },
+    "integer/bounds": {
+      "seed 0": {
+        "aroundZero": -5,
+        "inclusive": 11,
+        "int32": -1541871977,
+        "maxOnly": 5,
+        "minOnly": 620,
+        "negative": -29,
+        "plain": 862,
+        "safe": 2875633629659137
+      },
+      "seed 42": {
+        "aroundZero": 1,
+        "inclusive": 16,
+        "int32": 1321189523,
+        "maxOnly": 41,
+        "minOnly": 827,
+        "negative": -21,
+        "plain": 706,
+        "safe": 5170615019372545
+      },
+      "seed 1700000000000": {
+        "aroundZero": 4,
+        "inclusive": 19,
+        "int32": 2110817581,
+        "maxOnly": 17,
+        "minOnly": 570,
+        "negative": -46,
+        "plain": 904,
+        "safe": -609617511972863
+      },
+      "seed 9007199254740991": {
+        "aroundZero": -3,
+        "inclusive": 18,
+        "int32": -413605174,
+        "maxOnly": 15,
+        "minOnly": 194,
+        "negative": -14,
+        "plain": 653,
+        "safe": -6207391272009727
+      },
+      "seed -42": {
+        "aroundZero": 5,
+        "inclusive": 15,
+        "int32": 138187499,
+        "maxOnly": 25,
+        "minOnly": 903,
+        "negative": -49,
+        "plain": 236,
+        "safe": -2299210904895487
+      }
+    },
+    "array/lengths": {
+      "seed 0": {
+        "bounded": [581.1373924370855, 431.49379012174904],
+        "exact": ["lrrrv", "rcpzb", "izntlakwh"],
+        "maxOnly": ["gpyc"],
+        "minOnly": [
+          493.6912856064737, 98.15219836309552, 753.1913190614432, 145.081692840904,
+          819.6007744409144
+        ],
+        "plain": ["zqsy", "rlynjqobqtdf", "dwsxtsij"]
+      },
+      "seed 42": {
+        "bounded": [806.4669610466808, 368.23760718107224, 384.4346778932959, 91.38292423449457],
+        "exact": ["zpgpwsg", "zmzkmf", "evrmzmu"],
+        "maxOnly": ["zdlazrumay", "jaylbjmmm"],
+        "minOnly": [
+          18.739350140094757, 304.1753366123885, 331.476109335199, 172.43843316100538,
+          979.9703152384609
+        ],
+        "plain": ["itjjdyaoiang", "ayrjekhe", "krtkjdyrem"]
+      },
+      "seed 1700000000000": {
+        "bounded": [473.3119329903275, 722.656580619514, 843.8007710501552],
+        "exact": ["qhrqsrjpe", "ufgwemjfw", "jjnveye"],
+        "maxOnly": ["krcs"],
+        "minOnly": [
+          128.14551685005426, 917.4280581064522, 892.2344360034913, 21.14416053518653,
+          169.02286279946566
+        ],
+        "plain": ["favsobvwpiou", "yblgyayofeih", "hdfyzwlorps"]
+      },
+      "seed 9007199254740991": {
+        "bounded": [818.2760577183217, 713.7294211424887],
+        "exact": ["oayeus", "eveans", "coao"],
+        "maxOnly": ["iuidit"],
+        "minOnly": [
+          296.84214666485786, 216.69877273961902, 678.6758177913725, 67.73802335374057,
+          186.6932341363281
+        ],
+        "plain": ["mvldzevzyjd", "hbpeskjhjo"]
+      },
+      "seed -42": {
+        "bounded": [862.6625239849091, 657.5339715927839],
+        "exact": ["beuiccfvyw", "cccmfwt", "yaxoshaz"],
+        "maxOnly": ["sndtftwp"],
+        "minOnly": [
+          508.69456003420055, 386.30310306325555, 660.4875505436212, 67.52330344170332,
+          697.6672718301415
+        ],
+        "plain": ["ytyqf"]
+      }
+    },
+    "tuple": {
+      "seed 0": {
+        "nested": [[6, 9], { "ok": false }],
+        "pair": ["nskuqn", 0.276864695828408],
+        "triple": [4, true, "x"]
+      },
+      "seed 42": {
+        "nested": [[9, 1], { "ok": true }],
+        "pair": ["enbureznzxnj", 0.24844896607100964],
+        "triple": [6, false, "x"]
+      },
+      "seed 1700000000000": {
+        "nested": [[8, 8], { "ok": false }],
+        "pair": ["toqaot", 0.5429760895203799],
+        "triple": [3, false, "x"]
+      },
+      "seed 9007199254740991": {
+        "nested": [[9, 0], { "ok": false }],
+        "pair": ["uhhvxpefz", 0.8572208227124065],
+        "triple": [4, true, "x"]
+      },
+      "seed -42": {
+        "nested": [[8, 3], { "ok": true }],
+        "pair": ["giekkjsefdgw", 0.23077887808904052],
+        "triple": [1, true, "x"]
+      }
+    },
+    "record": {
+      "seed 0": {
+        "numbers": {
+          "ylbjlxkpkmmi": 8.459420586004853,
+          "mptefxnnlc": 0.9530446934513748,
+          "dbowuy": 6.329472064971924
+        },
+        "objects": { "cgaif": { "count": 44 } }
+      },
+      "seed 42": {
+        "numbers": {
+          "tubmpbicrksp": 1.653675741981715,
+          "quneifvefwa": 1.8149480456486344,
+          "pvtpl": 8.322520074434578
+        },
+        "objects": { "fugnlgbwj": { "count": 18 } }
+      },
+      "seed 1700000000000": {
+        "numbers": { "bhdzb": 7.3077144916169345 },
+        "objects": { "engs": { "count": 26 } }
+      },
+      "seed 9007199254740991": {
+        "numbers": {
+          "ekvvonnsg": 0.45525691471993923,
+          "ijrcbkg": 8.526329032611102,
+          "gottzesfu": 8.065315084531903
+        },
+        "objects": {
+          "jowgxxh": { "count": 56 },
+          "kwzqkigga": { "count": 20 },
+          "dtcqrenlwq": { "count": 11 }
+        }
+      },
+      "seed -42": {
+        "numbers": { "eiqbblsdfh": 5.725259494502097 },
+        "objects": { "qglndxbbf": { "count": 4 }, "sdcdsk": { "count": 74 } }
+      }
+    },
+    "union": {
+      "seed 0": {
+        "literals": "blue",
+        "nullable": "xlfbudrm",
+        "objects": { "kind": "circle", "radius": 6.222606413066387 },
+        "primitives": 118.5310953296721
+      },
+      "seed 42": {
+        "literals": "green",
+        "nullable": null,
+        "objects": { "kind": "circle", "radius": 0.050281183794140816 },
+        "primitives": 164.99290755018592
+      },
+      "seed 1700000000000": {
+        "literals": "red",
+        "nullable": "yhwmdcsq",
+        "objects": { "kind": "circle", "radius": 8.632913834881037 },
+        "primitives": 11.114299995824695
+      },
+      "seed 9007199254740991": {
+        "literals": "red",
+        "nullable": "nrzrrn",
+        "objects": { "kind": "square", "side": 7 },
+        "primitives": 19.86141689121723
+      },
+      "seed -42": {
+        "literals": "blue",
+        "nullable": "xzfznbt",
+        "objects": { "kind": "circle", "radius": 1.7287579155527055 },
+        "primitives": 84.57801444455981
+      }
+    },
+    "enum-and-literal": {
+      "seed 0": {
+        "boolean": true,
+        "nothing": null,
+        "number": 42,
+        "numberUnion": 1,
+        "string": "hello",
+        "stringUnion": "north"
+      },
+      "seed 42": {
+        "boolean": true,
+        "nothing": null,
+        "number": 42,
+        "numberUnion": 5,
+        "string": "hello",
+        "stringUnion": "west"
+      },
+      "seed 1700000000000": {
+        "boolean": true,
+        "nothing": null,
+        "number": 42,
+        "numberUnion": 8,
+        "string": "hello",
+        "stringUnion": "north"
+      },
+      "seed 9007199254740991": {
+        "boolean": true,
+        "nothing": null,
+        "number": 42,
+        "numberUnion": 8,
+        "string": "hello",
+        "stringUnion": "south"
+      },
+      "seed -42": {
+        "boolean": true,
+        "nothing": null,
+        "number": 42,
+        "numberUnion": 2,
+        "string": "hello",
+        "stringUnion": "east"
+      }
+    },
+    "modifiers": {
+      "seed 0": {
+        "nullable": 4,
+        "defaulted": "zzfnslmwyent",
+        "optional": "votnyac",
+        "optionalObject": { "count": 8 }
+      },
+      "seed 42": {
+        "nullable": null,
+        "defaulted": "fwgqlrpn",
+        "optional": "ciiza",
+        "optionalObject": { "count": 8 }
+      },
+      "seed 1700000000000": {
+        "nullable": 4,
+        "defaulted": "cxro",
+        "optional": "fakcczf",
+        "optionalObject": { "count": 0 }
+      },
+      "seed 9007199254740991": {
+        "nullable": 2,
+        "defaulted": "oruwiixy",
+        "optional": "uxaynkef",
+        "optionalObject": { "count": 6 }
+      },
+      "seed -42": {
+        "nullable": 4,
+        "defaulted": "lqypr",
+        "optional": "adbjwr",
+        "optionalObject": { "count": 6 }
+      }
+    },
+    "nested/kitchen-sink": {
+      "seed 0": {
+        "active": false,
+        "age": 35,
+        "contact": { "kind": "phone", "number": "5" },
+        "email": "kIn@D.NimdQ",
+        "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+        "profile": {
+          "address": {
+            "city": "enphgufygg",
+            "geo": [40.01149892807007, 146.19239369407296],
+            "zip": "614"
+          },
+          "displayName": "atfwzon",
+          "website": null,
+          "bio": "kgcd"
+        },
+        "ratings": [667.1195158269256, 294.8917164467275, 252.5626819115132, 719.6156182326376],
+        "score": 76.26098899636418,
+        "settings": { "axvxjxlmq": false, "vaydxxrju": true, "uvrp": false },
+        "status": "invited",
+        "tags": ["utwpn", "aunqdomabxye"],
+        "nickname": "cruamarm"
+      },
+      "seed 42": {
+        "active": true,
+        "age": 23,
+        "contact": { "kind": "phone", "number": "2" },
+        "email": "5+u@C.dZN",
+        "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+        "profile": {
+          "address": { "city": "zvod", "geo": [2.435392141342163, -61.62546705454588], "zip": "0" },
+          "displayName": "wjppckpb",
+          "website": null,
+          "bio": "aglpqc"
+        },
+        "ratings": [
+          381.97069172747433, 932.5357326306403, 978.5009094048291, 223.12698210589588,
+          228.36939967237413
+        ],
+        "score": 38.800427853129804,
+        "settings": { "sartf": true, "gmebr": true },
+        "status": "active",
+        "tags": ["tyivkgddciid", "yfdq"],
+        "nickname": "umoxvi"
+      },
+      "seed 1700000000000": {
+        "active": false,
+        "age": 64,
+        "contact": { "address": "2LI_@zW.HX", "kind": "email" },
+        "email": "c6Qc@Vt.HOcA",
+        "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+        "profile": {
+          "address": {
+            "city": "fdcfi",
+            "geo": [69.25316808745265, 90.30784643255174],
+            "zip": "079"
+          },
+          "displayName": "lhdyboz",
+          "website": "nmyki",
+          "bio": "iiwlzwecaohw"
+        },
+        "ratings": [28.61621556803584, 484.0264115482569],
+        "score": 59.3848614487797,
+        "settings": { "ckux": true, "hbwumuchzps": true, "xhxifezyw": false },
+        "status": "invited",
+        "tags": ["abjpvcnkkpgg", "jayuf"],
+        "nickname": "mvzlulnlv"
+      },
+      "seed 9007199254740991": {
+        "active": false,
+        "age": 27,
+        "contact": { "address": "pek@pIw.WJrR", "kind": "email" },
+        "email": "O8@S.VcDTu",
+        "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+        "profile": {
+          "address": {
+            "city": "hfipx",
+            "geo": [26.644289237447083, -13.965053586289287],
+            "zip": "30"
+          },
+          "displayName": "saciykd",
+          "website": null,
+          "bio": "zfweqq"
+        },
+        "ratings": [59.646002016961575, 645.9931060671806, 226.6356295440346],
+        "score": 17.513316497206688,
+        "settings": { "jynpvftpzzh": true },
+        "status": "suspended",
+        "tags": ["sjnzhwxidq", "vmpgiqey", "wovux"],
+        "nickname": "apvxbrmx"
+      },
+      "seed -42": {
+        "active": false,
+        "age": 54,
+        "contact": { "address": "b+Ch@zikP.QB", "kind": "email" },
+        "email": "V@yTLk.Lt",
+        "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+        "profile": {
+          "address": {
+            "city": "ibrrhizhkcpa",
+            "geo": [33.52490604389459, 28.259643288329244],
+            "zip": "328"
+          },
+          "displayName": "rdlhv",
+          "website": "wgash",
+          "bio": "rgwtdetmhqj"
+        },
+        "ratings": [563.3728550747037, 478.3171867020428, 848.7392822280526, 105.53291672840714],
+        "score": 60.012704716064036,
+        "settings": { "pufvbziyaoq": false, "pmfrexteyw": false, "dulwc": false },
+        "status": "active",
+        "tags": ["bhufdgdx", "qfcjavegh", "gyyncfk"],
+        "nickname": "xibv"
+      }
+    },
+    "scenario/happy-path": {
+      "seed 0": {
+        "active": false,
+        "age": 35,
+        "contact": { "kind": "phone", "number": "5" },
+        "email": "kIn@D.NimdQ",
+        "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+        "profile": {
+          "address": {
+            "city": "enphgufygg",
+            "geo": [40.01149892807007, 146.19239369407296],
+            "zip": "614"
+          },
+          "displayName": "atfwzon",
+          "website": null,
+          "bio": "kgcd"
+        },
+        "ratings": [667.1195158269256, 294.8917164467275, 252.5626819115132, 719.6156182326376],
+        "score": 76.26098899636418,
+        "settings": { "axvxjxlmq": false, "vaydxxrju": true, "uvrp": false },
+        "status": "invited",
+        "tags": ["utwpn", "aunqdomabxye"],
+        "nickname": "cruamarm"
+      },
+      "seed 42": {
+        "active": true,
+        "age": 23,
+        "contact": { "kind": "phone", "number": "2" },
+        "email": "5+u@C.dZN",
+        "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+        "profile": {
+          "address": { "city": "zvod", "geo": [2.435392141342163, -61.62546705454588], "zip": "0" },
+          "displayName": "wjppckpb",
+          "website": null,
+          "bio": "aglpqc"
+        },
+        "ratings": [
+          381.97069172747433, 932.5357326306403, 978.5009094048291, 223.12698210589588,
+          228.36939967237413
+        ],
+        "score": 38.800427853129804,
+        "settings": { "sartf": true, "gmebr": true },
+        "status": "active",
+        "tags": ["tyivkgddciid", "yfdq"],
+        "nickname": "umoxvi"
+      },
+      "seed 1700000000000": {
+        "active": false,
+        "age": 64,
+        "contact": { "address": "2LI_@zW.HX", "kind": "email" },
+        "email": "c6Qc@Vt.HOcA",
+        "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+        "profile": {
+          "address": {
+            "city": "fdcfi",
+            "geo": [69.25316808745265, 90.30784643255174],
+            "zip": "079"
+          },
+          "displayName": "lhdyboz",
+          "website": "nmyki",
+          "bio": "iiwlzwecaohw"
+        },
+        "ratings": [28.61621556803584, 484.0264115482569],
+        "score": 59.3848614487797,
+        "settings": { "ckux": true, "hbwumuchzps": true, "xhxifezyw": false },
+        "status": "invited",
+        "tags": ["abjpvcnkkpgg", "jayuf"],
+        "nickname": "mvzlulnlv"
+      },
+      "seed 9007199254740991": {
+        "active": false,
+        "age": 27,
+        "contact": { "address": "pek@pIw.WJrR", "kind": "email" },
+        "email": "O8@S.VcDTu",
+        "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+        "profile": {
+          "address": {
+            "city": "hfipx",
+            "geo": [26.644289237447083, -13.965053586289287],
+            "zip": "30"
+          },
+          "displayName": "saciykd",
+          "website": null,
+          "bio": "zfweqq"
+        },
+        "ratings": [59.646002016961575, 645.9931060671806, 226.6356295440346],
+        "score": 17.513316497206688,
+        "settings": { "jynpvftpzzh": true },
+        "status": "suspended",
+        "tags": ["sjnzhwxidq", "vmpgiqey", "wovux"],
+        "nickname": "apvxbrmx"
+      },
+      "seed -42": {
+        "active": false,
+        "age": 54,
+        "contact": { "address": "b+Ch@zikP.QB", "kind": "email" },
+        "email": "V@yTLk.Lt",
+        "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+        "profile": {
+          "address": {
+            "city": "ibrrhizhkcpa",
+            "geo": [33.52490604389459, 28.259643288329244],
+            "zip": "328"
+          },
+          "displayName": "rdlhv",
+          "website": "wgash",
+          "bio": "rgwtdetmhqj"
+        },
+        "ratings": [563.3728550747037, 478.3171867020428, 848.7392822280526, 105.53291672840714],
+        "score": 60.012704716064036,
+        "settings": { "pufvbziyaoq": false, "pmfrexteyw": false, "dulwc": false },
+        "status": "active",
+        "tags": ["bhufdgdx", "qfcjavegh", "gyyncfk"],
+        "nickname": "xibv"
+      }
+    },
+    "scenario/empty-state": {
+      "seed 0": {
+        "active": false,
+        "age": 35,
+        "contact": { "kind": "phone", "number": "5" },
+        "email": "kIn@D.NimdQ",
+        "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+        "profile": {
+          "address": {
+            "city": "enphgufygg",
+            "geo": [40.01149892807007, 146.19239369407296],
+            "zip": "614"
+          },
+          "displayName": "atfwzon",
+          "website": null
+        },
+        "ratings": [],
+        "score": 76.26098899636418,
+        "settings": {},
+        "status": "invited",
+        "tags": []
+      },
+      "seed 42": {
+        "active": true,
+        "age": 23,
+        "contact": { "kind": "phone", "number": "2" },
+        "email": "5+u@C.dZN",
+        "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+        "profile": {
+          "address": { "city": "zvod", "geo": [2.435392141342163, -61.62546705454588], "zip": "0" },
+          "displayName": "wjppckpb",
+          "website": null
+        },
+        "ratings": [],
+        "score": 38.800427853129804,
+        "settings": {},
+        "status": "active",
+        "tags": []
+      },
+      "seed 1700000000000": {
+        "active": false,
+        "age": 64,
+        "contact": { "address": "2LI_@zW.HX", "kind": "email" },
+        "email": "c6Qc@Vt.HOcA",
+        "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+        "profile": {
+          "address": {
+            "city": "fdcfi",
+            "geo": [69.25316808745265, 90.30784643255174],
+            "zip": "079"
+          },
+          "displayName": "lhdyboz",
+          "website": "nmyki"
+        },
+        "ratings": [],
+        "score": 59.3848614487797,
+        "settings": {},
+        "status": "invited",
+        "tags": []
+      },
+      "seed 9007199254740991": {
+        "active": false,
+        "age": 27,
+        "contact": { "address": "pek@pIw.WJrR", "kind": "email" },
+        "email": "O8@S.VcDTu",
+        "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+        "profile": {
+          "address": {
+            "city": "hfipx",
+            "geo": [26.644289237447083, -13.965053586289287],
+            "zip": "30"
+          },
+          "displayName": "saciykd",
+          "website": null
+        },
+        "ratings": [],
+        "score": 17.513316497206688,
+        "settings": {},
+        "status": "suspended",
+        "tags": []
+      },
+      "seed -42": {
+        "active": false,
+        "age": 54,
+        "contact": { "address": "b+Ch@zikP.QB", "kind": "email" },
+        "email": "V@yTLk.Lt",
+        "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+        "profile": {
+          "address": {
+            "city": "ibrrhizhkcpa",
+            "geo": [33.52490604389459, 28.259643288329244],
+            "zip": "328"
+          },
+          "displayName": "rdlhv",
+          "website": "wgash"
+        },
+        "ratings": [],
+        "score": 60.012704716064036,
+        "settings": {},
+        "status": "active",
+        "tags": []
+      }
+    },
+    "scenario/boundary-min": {
+      "seed 0": {
+        "active": false,
+        "age": 18,
+        "contact": { "kind": "phone", "number": "5" },
+        "email": "kIn@D.NimdQ",
+        "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+        "profile": {
+          "address": { "city": "", "geo": [-90, -180], "zip": "614" },
+          "displayName": "",
+          "website": null,
+          "bio": ""
+        },
+        "ratings": [0, 0],
+        "score": 0,
+        "settings": { "": false },
+        "status": "invited",
+        "tags": [""],
+        "nickname": ""
+      },
+      "seed 42": {
+        "active": true,
+        "age": 18,
+        "contact": { "kind": "phone", "number": "2" },
+        "email": "5+u@C.dZN",
+        "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+        "profile": {
+          "address": { "city": "", "geo": [-90, -180], "zip": "0" },
+          "displayName": "",
+          "website": null,
+          "bio": ""
+        },
+        "ratings": [0, 0],
+        "score": 0,
+        "settings": { "": true },
+        "status": "active",
+        "tags": [""],
+        "nickname": ""
+      },
+      "seed 1700000000000": {
+        "active": false,
+        "age": 18,
+        "contact": { "address": "2LI_@zW.HX", "kind": "email" },
+        "email": "c6Qc@Vt.HOcA",
+        "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+        "profile": {
+          "address": { "city": "", "geo": [-90, -180], "zip": "079" },
+          "displayName": "",
+          "website": "",
+          "bio": ""
+        },
+        "ratings": [0, 0],
+        "score": 0,
+        "settings": { "": false },
+        "status": "invited",
+        "tags": [""],
+        "nickname": ""
+      },
+      "seed 9007199254740991": {
+        "active": false,
+        "age": 18,
+        "contact": { "address": "pek@pIw.WJrR", "kind": "email" },
+        "email": "O8@S.VcDTu",
+        "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+        "profile": {
+          "address": { "city": "", "geo": [-90, -180], "zip": "30" },
+          "displayName": "",
+          "website": null,
+          "bio": ""
+        },
+        "ratings": [0, 0],
+        "score": 0,
+        "settings": { "": false },
+        "status": "suspended",
+        "tags": [""],
+        "nickname": ""
+      },
+      "seed -42": {
+        "active": false,
+        "age": 18,
+        "contact": { "address": "b+Ch@zikP.QB", "kind": "email" },
+        "email": "V@yTLk.Lt",
+        "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+        "profile": {
+          "address": { "city": "", "geo": [-90, -180], "zip": "328" },
+          "displayName": "",
+          "website": "",
+          "bio": ""
+        },
+        "ratings": [0, 0],
+        "score": 0,
+        "settings": { "": false },
+        "status": "active",
+        "tags": [""],
+        "nickname": ""
+      }
+    },
+    "scenario/boundary-max": {
+      "seed 0": {
+        "active": false,
+        "age": 99,
+        "contact": { "kind": "phone", "number": "5" },
+        "email": "kIn@D.NimdQ",
+        "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+        "profile": {
+          "address": { "city": "renphgufygge", "geo": [90, 180], "zip": "614" },
+          "displayName": "latfwzonxiyd",
+          "website": null,
+          "bio": "akgcdqtlxemj"
+        },
+        "ratings": [1000, 1000, 1000, 1000, 1000],
+        "score": 100,
+        "settings": { "oaxvxjxlmqty": false, "pvaydxxrjufd": false, "auvrpzlwiioh": true },
+        "status": "invited",
+        "tags": ["dutwpnymxpsb", "yaunqdomabxy", "qthlkkaepott", "bxgtsuhkumll"],
+        "nickname": "ncruamarmzzh"
+      },
+      "seed 42": {
+        "active": true,
+        "age": 99,
+        "contact": { "kind": "phone", "number": "2" },
+        "email": "5+u@C.dZN",
+        "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+        "profile": {
+          "address": { "city": "czvodzozoiub", "geo": [90, 180], "zip": "0" },
+          "displayName": "mwjppckpbdgq",
+          "website": null,
+          "bio": "iaglpqcsnqgw"
+        },
+        "ratings": [1000, 1000, 1000, 1000, 1000],
+        "score": 100,
+        "settings": { "dsartfyaortd": true, "egmebrshgmzg": false },
+        "status": "active",
+        "tags": ["ztyivkgddcii", "cyfdqrojegaw", "kvcawwpliazp", "aykimuwrxeee"],
+        "nickname": "iumoxviwovwu"
+      },
+      "seed 1700000000000": {
+        "active": false,
+        "age": 99,
+        "contact": { "address": "2LI_@zW.HX", "kind": "email" },
+        "email": "c6Qc@Vt.HOcA",
+        "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+        "profile": {
+          "address": { "city": "efdcfiwtfdav", "geo": [90, 180], "zip": "079" },
+          "displayName": "ilhdybozlxer",
+          "website": "fnmykihcweck",
+          "bio": "ziiwlzwecaoh"
+        },
+        "ratings": [1000, 1000, 1000, 1000, 1000],
+        "score": 100,
+        "settings": { "ackuxpkykixv": false, "vhbwumuchzps": false, "qxhxifezywjd": false },
+        "status": "invited",
+        "tags": ["zabjpvcnkkpg", "djayufqlyyge", "cevrsezitkxs", "jvnihbezxmuv"],
+        "nickname": "omvzlulnlvpg"
+      },
+      "seed 9007199254740991": {
+        "active": false,
+        "age": 99,
+        "contact": { "address": "pek@pIw.WJrR", "kind": "email" },
+        "email": "O8@S.VcDTu",
+        "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+        "profile": {
+          "address": { "city": "fhfipxfypqxv", "geo": [90, 180], "zip": "30" },
+          "displayName": "jsaciykdqviy",
+          "website": null,
+          "bio": "hzfweqqumaon"
+        },
+        "ratings": [1000, 1000, 1000, 1000, 1000],
+        "score": 100,
+        "settings": { "wjynpvftpzzh": true },
+        "status": "suspended",
+        "tags": ["rsjnzhwxidqr", "mvmpgiqeyilf", "ewovuxbmrgay", "wowvdkanebhb"],
+        "nickname": "mapvxbrmxwbx"
+      },
+      "seed -42": {
+        "active": false,
+        "age": 99,
+        "contact": { "address": "b+Ch@zikP.QB", "kind": "email" },
+        "email": "V@yTLk.Lt",
+        "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+        "profile": {
+          "address": { "city": "yibrrhizhkcp", "geo": [90, 180], "zip": "328" },
+          "displayName": "erdlhvthexzu",
+          "website": "ewgashfbihre",
+          "bio": "vrgwtdetmhqj"
+        },
+        "ratings": [1000, 1000, 1000, 1000, 1000],
+        "score": 100,
+        "settings": { "wpufvbziyaoq": true, "spmfrexteywr": true, "fdulwcerspab": true },
+        "status": "active",
+        "tags": ["mbhufdgdxsyh", "qqfcjaveghky", "igyyncfkckql", "eebsrdmsflbw"],
+        "nickname": "bxibvyqbqguy"
+      }
+    },
+    "scenario/invalid": {
+      "seed 0": null,
+      "seed 42": null,
+      "seed 1700000000000": null,
+      "seed 9007199254740991": null,
+      "seed -42": null
+    },
+    "scenario/missing-subtree": {
+      "seed 0": {
+        "active": false,
+        "age": 35,
+        "contact": null,
+        "email": "kIn@D.NimdQ",
+        "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+        "profile": null,
+        "ratings": [667.1195158269256, 294.8917164467275, 252.5626819115132, 719.6156182326376],
+        "score": 76.26098899636418,
+        "settings": { "axvxjxlmq": false, "vaydxxrju": true, "uvrp": false },
+        "status": "invited",
+        "tags": ["utwpn", "aunqdomabxye"],
+        "nickname": "cruamarm"
+      },
+      "seed 42": {
+        "active": true,
+        "age": 23,
+        "contact": null,
+        "email": "5+u@C.dZN",
+        "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+        "profile": null,
+        "ratings": [
+          381.97069172747433, 932.5357326306403, 978.5009094048291, 223.12698210589588,
+          228.36939967237413
+        ],
+        "score": 38.800427853129804,
+        "settings": { "sartf": true, "gmebr": true },
+        "status": "active",
+        "tags": ["tyivkgddciid", "yfdq"],
+        "nickname": "umoxvi"
+      },
+      "seed 1700000000000": {
+        "active": false,
+        "age": 64,
+        "contact": null,
+        "email": "c6Qc@Vt.HOcA",
+        "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+        "profile": null,
+        "ratings": [28.61621556803584, 484.0264115482569],
+        "score": 59.3848614487797,
+        "settings": { "ckux": true, "hbwumuchzps": true, "xhxifezyw": false },
+        "status": "invited",
+        "tags": ["abjpvcnkkpgg", "jayuf"],
+        "nickname": "mvzlulnlv"
+      },
+      "seed 9007199254740991": {
+        "active": false,
+        "age": 27,
+        "contact": null,
+        "email": "O8@S.VcDTu",
+        "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+        "profile": null,
+        "ratings": [59.646002016961575, 645.9931060671806, 226.6356295440346],
+        "score": 17.513316497206688,
+        "settings": { "jynpvftpzzh": true },
+        "status": "suspended",
+        "tags": ["sjnzhwxidq", "vmpgiqey", "wovux"],
+        "nickname": "apvxbrmx"
+      },
+      "seed -42": {
+        "active": false,
+        "age": 54,
+        "contact": null,
+        "email": "V@yTLk.Lt",
+        "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+        "profile": null,
+        "ratings": [563.3728550747037, 478.3171867020428, 848.7392822280526, 105.53291672840714],
+        "score": 60.012704716064036,
+        "settings": { "pufvbziyaoq": false, "pmfrexteyw": false, "dulwc": false },
+        "status": "active",
+        "tags": ["bhufdgdx", "qfcjavegh", "gyyncfk"],
+        "nickname": "xibv"
+      }
+    },
+    "custom/field-generators": {
+      "seed 0": {
+        "active": true,
+        "age": 35,
+        "contact": { "kind": "phone", "number": "5" },
+        "email": "kIn@D.NimdQ",
+        "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+        "profile": {
+          "address": {
+            "city": "enphgufygg",
+            "geo": [71.42525472678244, -137.47940140776336],
+            "zip": "614"
+          },
+          "displayName": "user-latfwz",
+          "website": null,
+          "bio": "kgcd"
+        },
+        "ratings": [667.1195158269256, 294.8917164467275, 252.5626819115132, 719.6156182326376],
+        "score": 76.26098899636418,
+        "settings": { "axvxjxlmq": false, "vaydxxrju": true, "uvrp": false },
+        "status": "invited",
+        "tags": ["tag-216", "tag-944"],
+        "nickname": "cruamarm"
+      },
+      "seed 42": {
+        "active": false,
+        "age": 23,
+        "contact": { "kind": "phone", "number": "2" },
+        "email": "5+u@C.dZN",
+        "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+        "profile": {
+          "address": {
+            "city": "zvod",
+            "geo": [25.12019877322018, -103.12949049286544],
+            "zip": "0"
+          },
+          "displayName": "user-mwjppc",
+          "website": null,
+          "bio": "aglpqc"
+        },
+        "ratings": [
+          381.97069172747433, 932.5357326306403, 978.5009094048291, 223.12698210589588,
+          228.36939967237413
+        ],
+        "score": 38.800427853129804,
+        "settings": { "sartf": true, "gmebr": true },
+        "status": "invited",
+        "tags": ["tag-973", "tag-177"],
+        "nickname": "umoxvi"
+      },
+      "seed 1700000000000": {
+        "active": true,
+        "age": 64,
+        "contact": { "address": "2LI_@zW.HX", "kind": "email" },
+        "email": "c6Qc@Vt.HOcA",
+        "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+        "profile": {
+          "address": {
+            "city": "fdcfi",
+            "geo": [59.66498026158661, -46.05414418503642],
+            "zip": "079"
+          },
+          "displayName": "user-ilhdyb",
+          "website": "nmyki",
+          "bio": "iiwlzwecaohw"
+        },
+        "ratings": [28.61621556803584, 484.0264115482569],
+        "score": 59.3848614487797,
+        "settings": { "ckux": true, "hbwumuchzps": true, "xhxifezyw": false },
+        "status": "invited",
+        "tags": ["tag-980", "tag-207"],
+        "nickname": "mvzlulnlv"
+      },
+      "seed 9007199254740991": {
+        "active": true,
+        "age": 27,
+        "contact": { "address": "pek@pIw.WJrR", "kind": "email" },
+        "email": "O8@S.VcDTu",
+        "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+        "profile": {
+          "address": {
+            "city": "hfipx",
+            "geo": [61.433687224052846, 150.87627394124866],
+            "zip": "30"
+          },
+          "displayName": "user-jsaciy",
+          "website": null,
+          "bio": "zfweqq"
+        },
+        "ratings": [59.646002016961575, 645.9931060671806, 226.6356295440346],
+        "score": 17.513316497206688,
+        "settings": { "jynpvftpzzh": true },
+        "status": "suspended",
+        "tags": ["tag-710", "tag-535", "tag-271"],
+        "nickname": "apvxbrmx"
+      },
+      "seed -42": {
+        "active": true,
+        "age": 54,
+        "contact": { "address": "b+Ch@zikP.QB", "kind": "email" },
+        "email": "V@yTLk.Lt",
+        "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+        "profile": {
+          "address": {
+            "city": "ibrrhizhkcpa",
+            "geo": [-32.77039809152484, -168.0329585261643],
+            "zip": "328"
+          },
+          "displayName": "user-erdlhv",
+          "website": "wgash",
+          "bio": "rgwtdetmhqj"
+        },
+        "ratings": [563.3728550747037, 478.3171867020428, 848.7392822280526, 105.53291672840714],
+        "score": 60.012704716064036,
+        "settings": { "pufvbziyaoq": false, "pmfrexteyw": false, "dulwc": false },
+        "status": "invited",
+        "tags": ["tag-522", "tag-682", "tag-404"],
+        "nickname": "xibv"
+      }
+    },
+    "custom/schema-wide-generator": {
+      "seed 0": {
+        "active": false,
+        "age": 35,
+        "email": "kIn@D.NimdQ",
+        "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+        "name": "name-idywx",
+        "role": "editor"
+      },
+      "seed 42": {
+        "active": true,
+        "age": 23,
+        "email": "5+u@C.dZN",
+        "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+        "name": "name-qgopo",
+        "role": "admin"
+      },
+      "seed 1700000000000": {
+        "active": false,
+        "age": 64,
+        "email": "c6Qc@Vt.HOcA",
+        "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+        "name": "name-gaymp",
+        "role": "viewer"
+      },
+      "seed 9007199254740991": {
+        "active": false,
+        "age": 27,
+        "email": "O8@S.VcDTu",
+        "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+        "name": "name-qgkch",
+        "role": "admin"
+      },
+      "seed -42": {
+        "active": false,
+        "age": 54,
+        "email": "V@yTLk.Lt",
+        "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+        "name": "name-ngtrk",
+        "role": "viewer"
+      }
+    },
+    "many/three-records": {
+      "seed 0": [
+        {
+          "active": false,
+          "age": 35,
+          "email": "kIn@D.NimdQ",
+          "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+          "name": "dywxnqu",
+          "role": "editor"
+        },
+        {
+          "active": true,
+          "age": 69,
+          "email": "Sd@z.u.WyVNf",
+          "id": "6385fe5b-1d26-4e67-abed-69369a967dd5",
+          "name": "rnhyksocuktc",
+          "role": "viewer"
+        },
+        {
+          "active": false,
+          "age": 59,
+          "email": "_@D.iT",
+          "id": "3d09cabe-7d29-48f5-8e37-02795a7faff2",
+          "name": "lakbq",
+          "role": "admin"
+        }
+      ],
+      "seed 42": [
+        {
+          "active": true,
+          "age": 23,
+          "email": "5+u@C.dZN",
+          "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+          "name": "gopoztrwi",
+          "role": "admin"
+        },
+        {
+          "active": false,
+          "age": 25,
+          "email": "Ezt@JF.rnM",
+          "id": "ae1b3cf2-d89d-4dc1-ae7e-b71e498b94ac",
+          "name": "cqlpxsupji",
+          "role": "admin"
+        },
+        {
+          "active": true,
+          "age": 36,
+          "email": "RZf@Xo.UeCq",
+          "id": "9937b67e-463c-4b61-b2b2-0a872311172c",
+          "name": "nflrgqpcj",
+          "role": "editor"
+        }
+      ],
+      "seed 1700000000000": [
+        {
+          "active": false,
+          "age": 64,
+          "email": "c6Qc@Vt.HOcA",
+          "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+          "name": "aympya",
+          "role": "viewer"
+        },
+        {
+          "active": true,
+          "age": 99,
+          "email": "W_XP@3P.Ru",
+          "id": "89ddf63f-72ac-4178-881b-5e5b6d7d1bce",
+          "name": "gqhqbzow",
+          "role": "editor"
+        },
+        {
+          "active": false,
+          "age": 95,
+          "email": "t@gzy.FLHu",
+          "id": "8a8212f7-274e-4c9e-a561-74a53fb03207",
+          "name": "uteqyxcbrd",
+          "role": "viewer"
+        }
+      ],
+      "seed 9007199254740991": [
+        {
+          "active": false,
+          "age": 27,
+          "email": "O8@S.VcDTu",
+          "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+          "name": "gkchzmufy",
+          "role": "admin"
+        },
+        {
+          "active": false,
+          "age": 35,
+          "email": "kIn@D.NimdQ",
+          "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+          "name": "dywxnqu",
+          "role": "editor"
+        },
+        {
+          "active": false,
+          "age": 35,
+          "email": "kIn@D.NimdQ",
+          "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+          "name": "dywxnqu",
+          "role": "editor"
+        }
+      ],
+      "seed -42": [
+        {
+          "active": false,
+          "age": 54,
+          "email": "V@yTLk.Lt",
+          "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+          "name": "gtrkjooa",
+          "role": "viewer"
+        },
+        {
+          "active": false,
+          "age": 36,
+          "email": "f_q@zO.Uu",
+          "id": "890369d2-1a3c-4188-923d-fc065b2a4986",
+          "name": "qdfwh",
+          "role": "editor"
+        },
+        {
+          "active": true,
+          "age": 86,
+          "email": "B@582.SyZm",
+          "id": "f9b665b1-5f56-4196-92a3-d144b4996554",
+          "name": "uqjkxxpui",
+          "role": "admin"
+        }
+      ]
+    },
+    "many/unique-code": {
+      "seed 0": [
+        { "code": 4, "note": "jxciauvpw", "owner": { "tag": "c" } },
+        { "code": 5, "note": "wpym", "owner": { "tag": "a" } },
+        { "code": 1, "note": "lakzbjla", "owner": { "tag": "a" } },
+        { "code": 2, "note": "rgiwvcjlcorp", "owner": { "tag": "b" } }
+      ],
+      "seed 42": [
+        { "code": 1, "note": "szlslrtagl", "owner": { "tag": "d" } },
+        { "code": 5, "note": "vewanjtkxeo", "owner": { "tag": "a" } },
+        { "code": 4, "note": "ygraispv", "owner": { "tag": "e" } },
+        { "code": 2, "note": "raarvq", "owner": { "tag": "b" } }
+      ],
+      "seed 1700000000000": [
+        { "code": 3, "note": "oenfbifden", "owner": { "tag": "a" } },
+        { "code": 1, "note": "ityucct", "owner": { "tag": "e" } },
+        { "code": 2, "note": "zzto", "owner": { "tag": "b" } },
+        { "code": 4, "note": "jpdwd", "owner": { "tag": "c" } }
+      ],
+      "seed 9007199254740991": [
+        { "code": 5, "note": "npcm", "owner": { "tag": "d" } },
+        { "code": 4, "note": "jxciauvpw", "owner": { "tag": "c" } },
+        { "code": 1, "note": "lakzbjla", "owner": { "tag": "a" } },
+        { "code": 2, "note": "pkrru", "owner": { "tag": "c" } }
+      ],
+      "seed -42": [
+        { "code": 3, "note": "hctzmk", "owner": { "tag": "b" } },
+        { "code": 2, "note": "ucfzddt", "owner": { "tag": "d" } },
+        { "code": 6, "note": "uxnlvbx", "owner": { "tag": "d" } },
+        { "code": 5, "note": "iawfoo", "owner": { "tag": "d" } }
+      ]
+    },
+    "many/unique-code-and-owner-tag": {
+      "seed 0": [
+        { "code": 4, "note": "jxciauvpw", "owner": { "tag": "c" } },
+        { "code": 5, "note": "wpym", "owner": { "tag": "a" } },
+        { "code": 2, "note": "rgiwvcjlcorp", "owner": { "tag": "b" } },
+        { "code": 1, "note": "yyfpmqg", "owner": { "tag": "e" } }
+      ],
+      "seed 42": [
+        { "code": 1, "note": "szlslrtagl", "owner": { "tag": "d" } },
+        { "code": 5, "note": "vewanjtkxeo", "owner": { "tag": "a" } },
+        { "code": 4, "note": "ygraispv", "owner": { "tag": "e" } },
+        { "code": 2, "note": "raarvq", "owner": { "tag": "b" } }
+      ],
+      "seed 1700000000000": [
+        { "code": 3, "note": "oenfbifden", "owner": { "tag": "a" } },
+        { "code": 1, "note": "ityucct", "owner": { "tag": "e" } },
+        { "code": 2, "note": "zzto", "owner": { "tag": "b" } },
+        { "code": 4, "note": "jpdwd", "owner": { "tag": "c" } }
+      ],
+      "seed 9007199254740991": [
+        { "code": 5, "note": "npcm", "owner": { "tag": "d" } },
+        { "code": 4, "note": "jxciauvpw", "owner": { "tag": "c" } },
+        { "code": 1, "note": "lakzbjla", "owner": { "tag": "a" } },
+        { "code": 6, "note": "pqvwsyqwdw", "owner": { "tag": "b" } }
+      ],
+      "seed -42": [
+        { "code": 3, "note": "hctzmk", "owner": { "tag": "b" } },
+        { "code": 2, "note": "ucfzddt", "owner": { "tag": "d" } },
+        { "code": 5, "note": "hiwdh", "owner": { "tag": "a" } },
+        { "code": 1, "note": "cfnj", "owner": { "tag": "c" } }
+      ]
+    },
+    "relational/blog": {
+      "seed 0": {
+        "users": [
+          {
+            "active": false,
+            "age": 71,
+            "email": "+Piw@gm0.PI",
+            "id": "f3958c5f-d8d3-4e26-9564-25c85caff300",
+            "name": "utsvycygv",
+            "role": "admin"
+          },
+          {
+            "active": true,
+            "age": 66,
+            "email": "ax4@GX.SpkL",
+            "id": "8c7f54db-76c2-4ee2-b083-21bfb6ddc05e",
+            "name": "saevjz",
+            "role": "viewer"
+          }
+        ],
+        "posts": [
+          {
+            "authorId": "f3958c5f-d8d3-4e26-9564-25c85caff300",
+            "id": "01e1388d-42a5-44ab-8a93-bee081f0a4a6",
+            "rating": 2.3314967681653798,
+            "title": "nglirgb",
+            "views": 28981
+          },
+          {
+            "authorId": "8c7f54db-76c2-4ee2-b083-21bfb6ddc05e",
+            "id": "f0fbe3ad-813a-47a3-8e8a-96ffa78f93d9",
+            "rating": 0.06359963794238865,
+            "title": "elghmyqecb",
+            "views": 64125
+          },
+          {
+            "authorId": "f3958c5f-d8d3-4e26-9564-25c85caff300",
+            "id": "52f966a5-fbf7-45a8-b0c3-470af44320c5",
+            "rating": 2.8302234748844057,
+            "title": "hiepes",
+            "views": 91941
+          }
+        ],
+        "comments": [
+          {
+            "authorId": "8c7f54db-76c2-4ee2-b083-21bfb6ddc05e",
+            "body": "eqxbf",
+            "id": "2e049b99-3218-4cc5-bb4d-f524f5e01f4b",
+            "postId": "f0fbe3ad-813a-47a3-8e8a-96ffa78f93d9"
+          },
+          {
+            "authorId": "f3958c5f-d8d3-4e26-9564-25c85caff300",
+            "body": "kvmwchxr",
+            "id": "2328a971-8abf-4e15-a8dd-ccef09a51163",
+            "postId": "52f966a5-fbf7-45a8-b0c3-470af44320c5"
+          },
+          {
+            "authorId": "8c7f54db-76c2-4ee2-b083-21bfb6ddc05e",
+            "body": "mkydrc",
+            "id": "a220cb6d-b7dc-402f-bcdf-fc05417f0011",
+            "postId": "01e1388d-42a5-44ab-8a93-bee081f0a4a6"
+          },
+          {
+            "authorId": "f3958c5f-d8d3-4e26-9564-25c85caff300",
+            "body": "baojcurov",
+            "id": "f632a312-2ea1-4a52-b8df-a864c0daf99f",
+            "postId": "f0fbe3ad-813a-47a3-8e8a-96ffa78f93d9"
+          }
+        ]
+      },
+      "seed 42": {
+        "users": [
+          {
+            "active": true,
+            "age": 77,
+            "email": "gBf@6n.zKA",
+            "id": "96b38d03-f308-42c6-ac7b-dee42585821b",
+            "name": "fcjklmktcoe",
+            "role": "admin"
+          },
+          {
+            "active": false,
+            "age": 91,
+            "email": "2@W.Yfmw",
+            "id": "8ef0da8f-7b79-4861-91f4-7d9241b9f2a4",
+            "name": "unruf",
+            "role": "editor"
+          }
+        ],
+        "posts": [
+          {
+            "authorId": "96b38d03-f308-42c6-ac7b-dee42585821b",
+            "id": "1f756d2d-5171-4295-a0f3-3b372394c5c5",
+            "rating": 0.07695325766690075,
+            "title": "mgrrdezbl",
+            "views": 27294
+          },
+          {
+            "authorId": "8ef0da8f-7b79-4861-91f4-7d9241b9f2a4",
+            "id": "be94474a-defc-4b09-b818-1895b26bcef1",
+            "rating": 1.0405239777173847,
+            "title": "qxwu",
+            "views": 33110
+          },
+          {
+            "authorId": "96b38d03-f308-42c6-ac7b-dee42585821b",
+            "id": "02cbffff-76c0-4c64-9d16-d4b13c244402",
+            "rating": 0.106074633076787,
+            "title": "poqa",
+            "views": 43139
+          }
+        ],
+        "comments": [
+          {
+            "authorId": "8ef0da8f-7b79-4861-91f4-7d9241b9f2a4",
+            "body": "mxbrtyirvaq",
+            "id": "e9e55915-1380-4864-b4be-3e60e7530f24",
+            "postId": "1f756d2d-5171-4295-a0f3-3b372394c5c5"
+          },
+          {
+            "authorId": "96b38d03-f308-42c6-ac7b-dee42585821b",
+            "body": "voqmderqdza",
+            "id": "7043f75a-e456-4fd6-b8fd-d5e68e6fc1d5",
+            "postId": "be94474a-defc-4b09-b818-1895b26bcef1"
+          },
+          {
+            "authorId": "8ef0da8f-7b79-4861-91f4-7d9241b9f2a4",
+            "body": "imou",
+            "id": "ceafe694-f780-4683-8418-1413a2806896",
+            "postId": "02cbffff-76c0-4c64-9d16-d4b13c244402"
+          },
+          {
+            "authorId": "96b38d03-f308-42c6-ac7b-dee42585821b",
+            "body": "hrvq",
+            "id": "2c4dadab-32cc-453f-bcca-999c184e6be8",
+            "postId": "1f756d2d-5171-4295-a0f3-3b372394c5c5"
+          }
+        ]
+      },
+      "seed 1700000000000": {
+        "users": [
+          {
+            "active": false,
+            "age": 34,
+            "email": "c1H@3.uBOCZ",
+            "id": "44402db6-dc9f-4e17-aaad-535cb96b25a5",
+            "name": "ikuhjkd",
+            "role": "viewer"
+          },
+          {
+            "active": false,
+            "age": 32,
+            "email": "s8u9@q-e.JehCh",
+            "id": "068394f9-88b1-472b-9de2-17a3ab3b90f4",
+            "name": "rgmdhdin",
+            "role": "editor"
+          }
+        ],
+        "posts": [
+          {
+            "authorId": "44402db6-dc9f-4e17-aaad-535cb96b25a5",
+            "id": "aea57bab-2e00-4fba-a533-b8f0ee49bed1",
+            "rating": 0.6831614882685244,
+            "title": "zmnpfnspyg",
+            "views": 67340
+          },
+          {
+            "authorId": "068394f9-88b1-472b-9de2-17a3ab3b90f4",
+            "id": "c798969e-60ad-47d5-8d95-59c9b5618292",
+            "rating": 3.5186468879692256,
+            "title": "qihandiepg",
+            "views": 57527
+          },
+          {
+            "authorId": "44402db6-dc9f-4e17-aaad-535cb96b25a5",
+            "id": "4a29bed0-1352-4274-af59-c284a6003ad8",
+            "rating": 1.2000056356191635,
+            "title": "msiacwgq",
+            "views": 58442
+          }
+        ],
+        "comments": [
+          {
+            "authorId": "068394f9-88b1-472b-9de2-17a3ab3b90f4",
+            "body": "eoexbshjaacd",
+            "id": "1a19b574-27b5-4967-8be6-7092a2e22f34",
+            "postId": "c798969e-60ad-47d5-8d95-59c9b5618292"
+          },
+          {
+            "authorId": "44402db6-dc9f-4e17-aaad-535cb96b25a5",
+            "body": "tiyeoyef",
+            "id": "c2095e95-7bc4-407b-abd5-f1e360d1b1b0",
+            "postId": "4a29bed0-1352-4274-af59-c284a6003ad8"
+          },
+          {
+            "authorId": "068394f9-88b1-472b-9de2-17a3ab3b90f4",
+            "body": "ieoonsodxugo",
+            "id": "e1359aeb-1145-452b-93c1-c78cdf0281c3",
+            "postId": "aea57bab-2e00-4fba-a533-b8f0ee49bed1"
+          },
+          {
+            "authorId": "44402db6-dc9f-4e17-aaad-535cb96b25a5",
+            "body": "pqpmavgdpgya",
+            "id": "31f3e2af-3066-4311-8662-20eadd5643ac",
+            "postId": "c798969e-60ad-47d5-8d95-59c9b5618292"
+          }
+        ]
+      },
+      "seed 9007199254740991": {
+        "users": [
+          {
+            "active": false,
+            "age": 98,
+            "email": ".IS@J.ApRxM",
+            "id": "e83e5d8c-28af-49af-83fd-b1bc63236f70",
+            "name": "llataaflnff",
+            "role": "admin"
+          },
+          {
+            "active": true,
+            "age": 36,
+            "email": "o@vJ4.xiCc",
+            "id": "ac449c51-6dba-4ac7-8b05-c08357e5e903",
+            "name": "ittl",
+            "role": "admin"
+          }
+        ],
+        "posts": [
+          {
+            "authorId": "ac449c51-6dba-4ac7-8b05-c08357e5e903",
+            "id": "a0da31dc-a2b2-4f77-99e7-99f5216071b5",
+            "rating": 0.07155640050768852,
+            "title": "topykwfmml",
+            "views": 65305
+          },
+          {
+            "authorId": "e83e5d8c-28af-49af-83fd-b1bc63236f70",
+            "id": "7a4cde55-bbcb-46e3-81f7-f3492fcedb2c",
+            "rating": 4.294541527051479,
+            "title": "bolyxs",
+            "views": 42215
+          },
+          {
+            "authorId": "ac449c51-6dba-4ac7-8b05-c08357e5e903",
+            "id": "c37add82-2730-4641-83fa-49ba41c17363",
+            "rating": 4.698464513057843,
+            "title": "wltmvse",
+            "views": 38152
+          }
+        ],
+        "comments": [
+          {
+            "authorId": "e83e5d8c-28af-49af-83fd-b1bc63236f70",
+            "body": "gzqvonqmbor",
+            "id": "f3c5a04a-99ea-4005-ae1c-245d695e8255",
+            "postId": "c37add82-2730-4641-83fa-49ba41c17363"
+          },
+          {
+            "authorId": "ac449c51-6dba-4ac7-8b05-c08357e5e903",
+            "body": "xzbvopjoypg",
+            "id": "a90fb3f5-6ac6-44cd-b802-339d9b497346",
+            "postId": "a0da31dc-a2b2-4f77-99e7-99f5216071b5"
+          },
+          {
+            "authorId": "e83e5d8c-28af-49af-83fd-b1bc63236f70",
+            "body": "hcwyfhft",
+            "id": "d79a54c8-e2c7-4ce7-9fb6-846fbbad727a",
+            "postId": "7a4cde55-bbcb-46e3-81f7-f3492fcedb2c"
+          },
+          {
+            "authorId": "ac449c51-6dba-4ac7-8b05-c08357e5e903",
+            "body": "qapvrbem",
+            "id": "ea67f4c3-d072-4a33-acab-7300f52815be",
+            "postId": "c37add82-2730-4641-83fa-49ba41c17363"
+          }
+        ]
+      },
+      "seed -42": {
+        "users": [
+          {
+            "active": true,
+            "age": 60,
+            "email": "gwD@E.aLSl",
+            "id": "f3c74265-351b-4b83-9d65-f65a31ab89a2",
+            "name": "mjvmzkc",
+            "role": "admin"
+          },
+          {
+            "active": false,
+            "age": 85,
+            "email": "C+F@IV.UauU",
+            "id": "43481543-3cf3-471a-b397-7bda98713554",
+            "name": "swvdmrkffvok",
+            "role": "admin"
+          }
+        ],
+        "posts": [
+          {
+            "authorId": "f3c74265-351b-4b83-9d65-f65a31ab89a2",
+            "id": "3575eadb-be34-4d1d-bda7-8c51121b3344",
+            "rating": 1.3438603363465518,
+            "title": "qdixmjyatbh",
+            "views": 43644
+          },
+          {
+            "authorId": "43481543-3cf3-471a-b397-7bda98713554",
+            "id": "d2aaf590-0a51-4f99-a44c-c0d31789f16f",
+            "rating": 2.638317133532837,
+            "title": "jajfhzsesyg",
+            "views": 70045
+          },
+          {
+            "authorId": "f3c74265-351b-4b83-9d65-f65a31ab89a2",
+            "id": "4223632e-9b03-415a-8bee-0208565f186d",
+            "rating": 3.6453255999367684,
+            "title": "qwtbgtv",
+            "views": 49188
+          }
+        ],
+        "comments": [
+          {
+            "authorId": "43481543-3cf3-471a-b397-7bda98713554",
+            "body": "letffulrokd",
+            "id": "23ba83b1-a018-448f-becc-33d04f5057ba",
+            "postId": "3575eadb-be34-4d1d-bda7-8c51121b3344"
+          },
+          {
+            "authorId": "f3c74265-351b-4b83-9d65-f65a31ab89a2",
+            "body": "mkcynruk",
+            "id": "b9dc7601-fabb-4244-ab7a-1772242f6a1e",
+            "postId": "d2aaf590-0a51-4f99-a44c-c0d31789f16f"
+          },
+          {
+            "authorId": "43481543-3cf3-471a-b397-7bda98713554",
+            "body": "cuyvpskqbe",
+            "id": "455cfeb0-dee3-442c-b152-598ca44afcce",
+            "postId": "4223632e-9b03-415a-8bee-0208565f186d"
+          },
+          {
+            "authorId": "f3c74265-351b-4b83-9d65-f65a31ab89a2",
+            "body": "fnstgwfnhhmv",
+            "id": "501535ea-fd33-4e0b-817c-1c23d0639997",
+            "postId": "3575eadb-be34-4d1d-bda7-8c51121b3344"
+          }
+        ]
+      }
+    },
+    "relational/default-counts": {
+      "seed 0": {
+        "users": [
+          {
+            "active": false,
+            "age": 71,
+            "email": "+Piw@gm0.PI",
+            "id": "f3958c5f-d8d3-4e26-9564-25c85caff300",
+            "name": "utsvycygv",
+            "role": "admin"
+          }
+        ],
+        "posts": [
+          {
+            "authorId": "f3958c5f-d8d3-4e26-9564-25c85caff300",
+            "id": "01e1388d-42a5-44ab-8a93-bee081f0a4a6",
+            "rating": 2.3314967681653798,
+            "title": "nglirgb",
+            "views": 28981
+          },
+          {
+            "authorId": "f3958c5f-d8d3-4e26-9564-25c85caff300",
+            "id": "f0fbe3ad-813a-47a3-8e8a-96ffa78f93d9",
+            "rating": 0.06359963794238865,
+            "title": "elghmyqecb",
+            "views": 64125
+          }
+        ],
+        "comments": [
+          {
+            "authorId": "669f2702-7670-49ba-8cc8-28b6a5e5a91a",
+            "body": "eqxbf",
+            "id": "2e049b99-3218-4cc5-bb4d-f524f5e01f4b",
+            "postId": "6d9d67e1-99b5-411e-9c29-3a0991dabcb7"
+          }
+        ]
+      },
+      "seed 42": {
+        "users": [
+          {
+            "active": true,
+            "age": 77,
+            "email": "gBf@6n.zKA",
+            "id": "96b38d03-f308-42c6-ac7b-dee42585821b",
+            "name": "fcjklmktcoe",
+            "role": "admin"
+          }
+        ],
+        "posts": [
+          {
+            "authorId": "96b38d03-f308-42c6-ac7b-dee42585821b",
+            "id": "1f756d2d-5171-4295-a0f3-3b372394c5c5",
+            "rating": 0.07695325766690075,
+            "title": "mgrrdezbl",
+            "views": 27294
+          },
+          {
+            "authorId": "96b38d03-f308-42c6-ac7b-dee42585821b",
+            "id": "be94474a-defc-4b09-b818-1895b26bcef1",
+            "rating": 1.0405239777173847,
+            "title": "qxwu",
+            "views": 33110
+          }
+        ],
+        "comments": [
+          {
+            "authorId": "d6c07dc5-0fe8-4138-900b-f3b04c518f43",
+            "body": "mxbrtyirvaq",
+            "id": "e9e55915-1380-4864-b4be-3e60e7530f24",
+            "postId": "d899372c-0441-4337-b0a2-ba4ca8e763d4"
+          }
+        ]
+      },
+      "seed 1700000000000": {
+        "users": [
+          {
+            "active": false,
+            "age": 34,
+            "email": "c1H@3.uBOCZ",
+            "id": "44402db6-dc9f-4e17-aaad-535cb96b25a5",
+            "name": "ikuhjkd",
+            "role": "viewer"
+          }
+        ],
+        "posts": [
+          {
+            "authorId": "44402db6-dc9f-4e17-aaad-535cb96b25a5",
+            "id": "aea57bab-2e00-4fba-a533-b8f0ee49bed1",
+            "rating": 0.6831614882685244,
+            "title": "zmnpfnspyg",
+            "views": 67340
+          },
+          {
+            "authorId": "44402db6-dc9f-4e17-aaad-535cb96b25a5",
+            "id": "c798969e-60ad-47d5-8d95-59c9b5618292",
+            "rating": 3.5186468879692256,
+            "title": "qihandiepg",
+            "views": 57527
+          }
+        ],
+        "comments": [
+          {
+            "authorId": "cf0d7c78-15ac-454d-9a62-179f404d25a0",
+            "body": "eoexbshjaacd",
+            "id": "1a19b574-27b5-4967-8be6-7092a2e22f34",
+            "postId": "fa41bf5b-0d10-4057-be07-8d985ed129f0"
+          }
+        ]
+      },
+      "seed 9007199254740991": {
+        "users": [
+          {
+            "active": false,
+            "age": 98,
+            "email": ".IS@J.ApRxM",
+            "id": "e83e5d8c-28af-49af-83fd-b1bc63236f70",
+            "name": "llataaflnff",
+            "role": "admin"
+          }
+        ],
+        "posts": [
+          {
+            "authorId": "e83e5d8c-28af-49af-83fd-b1bc63236f70",
+            "id": "a0da31dc-a2b2-4f77-99e7-99f5216071b5",
+            "rating": 0.07155640050768852,
+            "title": "topykwfmml",
+            "views": 65305
+          },
+          {
+            "authorId": "e83e5d8c-28af-49af-83fd-b1bc63236f70",
+            "id": "7a4cde55-bbcb-46e3-81f7-f3492fcedb2c",
+            "rating": 4.294541527051479,
+            "title": "bolyxs",
+            "views": 42215
+          }
+        ],
+        "comments": [
+          {
+            "authorId": "a28a2d29-f874-4850-984d-aa7f1ed12de0",
+            "body": "gzqvonqmbor",
+            "id": "f3c5a04a-99ea-4005-ae1c-245d695e8255",
+            "postId": "6d4a2f17-e8bb-4ad7-aaf5-2e3a2f5e1087"
+          }
+        ]
+      },
+      "seed -42": {
+        "users": [
+          {
+            "active": true,
+            "age": 60,
+            "email": "gwD@E.aLSl",
+            "id": "f3c74265-351b-4b83-9d65-f65a31ab89a2",
+            "name": "mjvmzkc",
+            "role": "admin"
+          }
+        ],
+        "posts": [
+          {
+            "authorId": "f3c74265-351b-4b83-9d65-f65a31ab89a2",
+            "id": "3575eadb-be34-4d1d-bda7-8c51121b3344",
+            "rating": 1.3438603363465518,
+            "title": "qdixmjyatbh",
+            "views": 43644
+          },
+          {
+            "authorId": "f3c74265-351b-4b83-9d65-f65a31ab89a2",
+            "id": "d2aaf590-0a51-4f99-a44c-c0d31789f16f",
+            "rating": 2.638317133532837,
+            "title": "jajfhzsesyg",
+            "views": 70045
+          }
+        ],
+        "comments": [
+          {
+            "authorId": "99dd7dcd-bf79-449c-8ccf-3b65ca55790d",
+            "body": "letffulrokd",
+            "id": "23ba83b1-a018-448f-becc-33d04f5057ba",
+            "postId": "48accf99-32f8-4490-9d45-0d2c8ac761bd"
+          }
+        ]
+      }
+    }
+  }
+}

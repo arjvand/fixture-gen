@@ -1,0 +1,609 @@
+{
+  "format": 1,
+  "suite": "openapi",
+  "seeds": [0, 42, 1700000000000, 9007199254740991, -42],
+  "cases": {
+    "component/Role": {
+      "seed 0": "viewer",
+      "seed 42": "viewer",
+      "seed 1700000000000": "viewer",
+      "seed 9007199254740991": "admin",
+      "seed -42": "editor"
+    },
+    "component/Address": {
+      "seed 0": {
+        "city": "xjjoqfoxsa",
+        "zip": "06942",
+        "geo": [48.523178938776255, -101.78137552924454]
+      },
+      "seed 42": {
+        "city": "vsq",
+        "zip": "76649",
+        "geo": [129.76961011067033, -130.32968142069876]
+      },
+      "seed 1700000000000": {
+        "city": "uetsr",
+        "zip": "00969",
+        "geo": [68.2468044385314, -110.21908742375672]
+      },
+      "seed 9007199254740991": {
+        "city": "snvsnxdep",
+        "zip": "80392",
+        "geo": [22.74865385144949, -40.81045858561993]
+      },
+      "seed -42": { "city": "bp", "zip": "60229", "geo": [81.93289001472294, 163.71428358368576] }
+    },
+    "component/User": {
+      "seed 0": {
+        "id": 86422,
+        "email": "enfgfxg@mail.net",
+        "name": "dywxn",
+        "role": "editor",
+        "address": {
+          "city": "qqvnkrt",
+          "zip": "57435",
+          "geo": [44.54265394248068, 66.42517749220133]
+        },
+        "nickname": "cruama"
+      },
+      "seed 42": {
+        "id": 632,
+        "email": "wzhcfio@test.org",
+        "name": "gopoztrw",
+        "role": "admin",
+        "address": {
+          "city": "pbgh",
+          "zip": "98458",
+          "geo": [-117.26373497396708, -147.9363202303648]
+        },
+        "nickname": "umox"
+      },
+      "seed 1700000000000": {
+        "id": 21038,
+        "email": "awqamnwq@example.com",
+        "name": "aymp",
+        "role": "viewer",
+        "address": {
+          "city": "ko",
+          "zip": "37591",
+          "geo": [-119.1848045680672, -109.04791946522892]
+        },
+        "nickname": "mvzluln"
+      },
+      "seed 9007199254740991": {
+        "id": 78496,
+        "email": "pxgmxk@test.org",
+        "name": "gkchzmuf",
+        "role": "admin",
+        "address": {
+          "city": "serwtnh",
+          "zip": "52435",
+          "geo": [-83.75861596316099, -64.89596396684647]
+        },
+        "nickname": "apvxbr"
+      },
+      "seed -42": {
+        "id": 86153,
+        "email": "sxym@test.org",
+        "name": "gtrkjoo",
+        "role": "viewer",
+        "address": {
+          "city": "dytzgugza",
+          "zip": "45721",
+          "geo": [102.51441135071218, 77.49761047773063]
+        },
+        "nickname": "xi"
+      }
+    },
+    "component/LineItem": {
+      "seed 0": { "sku": "BXX-3163", "quantity": 7, "price": 64.46953502105112 },
+      "seed 42": { "sku": "PVW-2533", "quantity": 8, "price": 407.84843650199275 },
+      "seed 1700000000000": { "sku": "FBN-3727", "quantity": 2, "price": 178.58588695590404 },
+      "seed 9007199254740991": { "sku": "BQT-9455", "quantity": 8, "price": 217.48027659543482 },
+      "seed -42": { "sku": "OGZ-0441", "quantity": 5, "price": 394.2534972450017 }
+    },
+    "component/Order": {
+      "seed 0": {
+        "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+        "customer": {
+          "id": 35327,
+          "email": "bcqp@test.org",
+          "name": "kiqq",
+          "role": "admin",
+          "address": {
+            "city": "jztlqbvcpo",
+            "zip": "37959",
+            "geo": [-89.03014272451401, 28.954185554757714]
+          },
+          "nickname": "rlyiv"
+        },
+        "items": [
+          { "sku": "UWJ-1579", "quantity": 3, "price": 52.80729162130536 },
+          { "sku": "FIG-2802", "quantity": 7, "price": 383.5995505799073 }
+        ],
+        "payment": { "method": "transfer", "iban": "KG5651934745" },
+        "status": "paid",
+        "note": "jxciauvpwcsuzs"
+      },
+      "seed 42": {
+        "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+        "customer": {
+          "id": 30177,
+          "email": "nnuqz@test.org",
+          "name": "wvbtb",
+          "role": "admin",
+          "address": {
+            "city": "sfani",
+            "zip": "40109",
+            "geo": [46.47279158234596, 150.50876545719802]
+          },
+          "nickname": "ndlmhqdlq"
+        },
+        "items": [
+          { "sku": "LQG-5879", "quantity": 6, "price": 44.88433536698795 },
+          { "sku": "XPP-8993", "quantity": 6, "price": 101.64861392775127 },
+          { "sku": "LOY-9769", "quantity": 9, "price": 26.289792848767046 }
+        ],
+        "payment": { "method": "transfer", "iban": "XV0474614725" },
+        "status": "pending",
+        "note": "szlslrtagligcwyg"
+      },
+      "seed 1700000000000": {
+        "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+        "customer": {
+          "id": 38628,
+          "email": "ukczpzl@mail.net",
+          "name": "jj",
+          "role": "editor",
+          "address": {
+            "city": "qobexwvphyo",
+            "zip": "27654",
+            "geo": [-34.10182720050216, -145.94292713329196]
+          },
+          "nickname": "xzct"
+        },
+        "items": [
+          { "sku": "RLV-3256", "quantity": 2, "price": 204.34388099297408 },
+          { "sku": "QLY-6229", "quantity": 10, "price": 102.55212232084341 }
+        ],
+        "payment": { "method": "card", "last4": "6406" },
+        "status": "paid",
+        "note": "oenfbifdenqepnve"
+      },
+      "seed 9007199254740991": {
+        "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+        "customer": {
+          "id": 22657,
+          "email": "xghgumb@example.com",
+          "name": "yixzd",
+          "role": "viewer",
+          "address": {
+            "city": "dahmxtwqhj",
+            "zip": "79001",
+            "geo": [27.87519196048379, -132.66004605218768]
+          },
+          "nickname": "lztk"
+        },
+        "items": [
+          { "sku": "NJE-7800", "quantity": 1, "price": 189.33580187211479 },
+          { "sku": "RKA-2392", "quantity": 10, "price": 205.14836104180029 }
+        ],
+        "payment": { "method": "transfer", "iban": "TM6673218982" },
+        "status": "shipped",
+        "note": "npcmv"
+      },
+      "seed -42": {
+        "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+        "customer": {
+          "id": 1205,
+          "email": "hqbfmd@mail.net",
+          "name": "qyfaplkia",
+          "role": "admin",
+          "address": {
+            "city": "lig",
+            "zip": "03990",
+            "geo": [78.18993631750345, 140.85537602193654]
+          },
+          "nickname": "kaoanpvru"
+        },
+        "items": [{ "sku": "GSF-1082", "quantity": 9, "price": 183.58881736703168 }],
+        "payment": { "method": "card", "last4": "1357" },
+        "status": "pending",
+        "note": "hctzmkbs"
+      }
+    },
+    "scenario/empty-state": {
+      "seed 0": {
+        "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+        "customer": {
+          "id": 35327,
+          "email": "bcqp@test.org",
+          "name": "kiqq",
+          "role": "admin",
+          "address": { "city": "jztlqbvcpo", "zip": "37959", "geo": [] }
+        },
+        "items": [],
+        "payment": { "method": "transfer", "iban": "KG5651934745" },
+        "status": "paid"
+      },
+      "seed 42": {
+        "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+        "customer": {
+          "id": 30177,
+          "email": "nnuqz@test.org",
+          "name": "wvbtb",
+          "role": "admin",
+          "address": { "city": "sfani", "zip": "40109", "geo": [] }
+        },
+        "items": [],
+        "payment": { "method": "transfer", "iban": "XV0474614725" },
+        "status": "pending"
+      },
+      "seed 1700000000000": {
+        "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+        "customer": {
+          "id": 38628,
+          "email": "ukczpzl@mail.net",
+          "name": "jj",
+          "role": "editor",
+          "address": { "city": "qobexwvphyo", "zip": "27654", "geo": [] }
+        },
+        "items": [],
+        "payment": { "method": "card", "last4": "6406" },
+        "status": "paid"
+      },
+      "seed 9007199254740991": {
+        "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+        "customer": {
+          "id": 22657,
+          "email": "xghgumb@example.com",
+          "name": "yixzd",
+          "role": "viewer",
+          "address": { "city": "dahmxtwqhj", "zip": "79001", "geo": [] }
+        },
+        "items": [],
+        "payment": { "method": "transfer", "iban": "TM6673218982" },
+        "status": "shipped"
+      },
+      "seed -42": {
+        "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+        "customer": {
+          "id": 1205,
+          "email": "hqbfmd@mail.net",
+          "name": "qyfaplkia",
+          "role": "admin",
+          "address": { "city": "lig", "zip": "03990", "geo": [] }
+        },
+        "items": [],
+        "payment": { "method": "card", "last4": "1357" },
+        "status": "pending"
+      }
+    },
+    "scenario/boundary-min": {
+      "seed 0": {
+        "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+        "customer": {
+          "id": 1,
+          "email": "bcqp@test.org",
+          "name": "fk",
+          "role": "admin",
+          "address": { "city": "tj", "zip": "37959", "geo": [-180, -180] },
+          "nickname": "jr"
+        },
+        "items": [{ "sku": "UWJ-1579", "quantity": 1, "price": 1e-9 }],
+        "payment": { "method": "transfer", "iban": "KG5651934745" },
+        "status": "paid",
+        "note": ""
+      },
+      "seed 42": {
+        "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+        "customer": {
+          "id": 1,
+          "email": "nnuqz@test.org",
+          "name": "hw",
+          "role": "admin",
+          "address": { "city": "hs", "zip": "40109", "geo": [-180, -180] },
+          "nickname": "vn"
+        },
+        "items": [{ "sku": "LQG-5879", "quantity": 1, "price": 1e-9 }],
+        "payment": { "method": "transfer", "iban": "XV0474614725" },
+        "status": "pending",
+        "note": ""
+      },
+      "seed 1700000000000": {
+        "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+        "customer": {
+          "id": 1,
+          "email": "ukczpzl@mail.net",
+          "name": "aj",
+          "role": "editor",
+          "address": { "city": "wq", "zip": "27654", "geo": [-180, -180] },
+          "nickname": "fx"
+        },
+        "items": [{ "sku": "RLV-3256", "quantity": 1, "price": 1e-9 }],
+        "payment": { "method": "card", "last4": "6406" },
+        "status": "paid",
+        "note": ""
+      },
+      "seed 9007199254740991": {
+        "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+        "customer": {
+          "id": 1,
+          "email": "xghgumb@example.com",
+          "name": "iy",
+          "role": "viewer",
+          "address": { "city": "td", "zip": "79001", "geo": [-180, -180] },
+          "nickname": "il"
+        },
+        "items": [{ "sku": "NJE-7800", "quantity": 1, "price": 1e-9 }],
+        "payment": { "method": "transfer", "iban": "TM6673218982" },
+        "status": "shipped",
+        "note": ""
+      },
+      "seed -42": {
+        "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+        "customer": {
+          "id": 1,
+          "email": "hqbfmd@mail.net",
+          "name": "sq",
+          "role": "admin",
+          "address": { "city": "dl", "zip": "03990", "geo": [-180, -180] },
+          "nickname": "uk"
+        },
+        "items": [{ "sku": "GSF-1082", "quantity": 1, "price": 1e-9 }],
+        "payment": { "method": "card", "last4": "1357" },
+        "status": "pending",
+        "note": ""
+      }
+    },
+    "scenario/boundary-max": {
+      "seed 0": {
+        "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+        "customer": {
+          "id": 100000,
+          "email": "bcqp@test.org",
+          "name": "fkiqqijjnlkt",
+          "role": "admin",
+          "address": { "city": "tjztlqbvcpof", "zip": "37959", "geo": [180, 180] },
+          "nickname": "jrlyivmgil"
+        },
+        "items": [
+          { "sku": "UWJ-1579", "quantity": 10, "price": 500 },
+          { "sku": "FIG-2802", "quantity": 10, "price": 500 },
+          { "sku": "QXQ-5767", "quantity": 10, "price": 500 }
+        ],
+        "payment": { "method": "transfer", "iban": "KG5651934745" },
+        "status": "paid",
+        "note": "qjxciauvpwcsuzsgqefn"
+      },
+      "seed 42": {
+        "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+        "customer": {
+          "id": 100000,
+          "email": "nnuqz@test.org",
+          "name": "hwvbtbdiblvv",
+          "role": "admin",
+          "address": { "city": "hsfanigrdhfc", "zip": "40109", "geo": [180, 180] },
+          "nickname": "vndlmhqdlq"
+        },
+        "items": [
+          { "sku": "LQG-5879", "quantity": 10, "price": 500 },
+          { "sku": "XPP-8993", "quantity": 10, "price": 500 },
+          { "sku": "LOY-9769", "quantity": 10, "price": 500 }
+        ],
+        "payment": { "method": "transfer", "iban": "XV0474614725" },
+        "status": "pending",
+        "note": "sszlslrtagligcwygajl"
+      },
+      "seed 1700000000000": {
+        "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+        "customer": {
+          "id": 100000,
+          "email": "ukczpzl@mail.net",
+          "name": "ajjsgkllmxqj",
+          "role": "editor",
+          "address": { "city": "wqobexwvphyo", "zip": "27654", "geo": [180, 180] },
+          "nickname": "fxzctmvkos"
+        },
+        "items": [
+          { "sku": "RLV-3256", "quantity": 10, "price": 500 },
+          { "sku": "QLY-6229", "quantity": 10, "price": 500 },
+          { "sku": "HXO-4476", "quantity": 10, "price": 500 }
+        ],
+        "payment": { "method": "card", "last4": "6406" },
+        "status": "paid",
+        "note": "soenfbifdenqepnvepfv"
+      },
+      "seed 9007199254740991": {
+        "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+        "customer": {
+          "id": 100000,
+          "email": "xghgumb@example.com",
+          "name": "iyixzdngztxd",
+          "role": "viewer",
+          "address": { "city": "tdahmxtwqhjq", "zip": "79001", "geo": [180, 180] },
+          "nickname": "ilztkbsihf"
+        },
+        "items": [
+          { "sku": "NJE-7800", "quantity": 10, "price": 500 },
+          { "sku": "RKA-2392", "quantity": 10, "price": 500 },
+          { "sku": "RWR-9984", "quantity": 10, "price": 500 }
+        ],
+        "payment": { "method": "transfer", "iban": "TM6673218982" },
+        "status": "shipped",
+        "note": "bnpcmvpntelkjggcvlnb"
+      },
+      "seed -42": {
+        "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+        "customer": {
+          "id": 100000,
+          "email": "hqbfmd@mail.net",
+          "name": "sqyfaplkiaii",
+          "role": "admin",
+          "address": { "city": "dligqhnbpqmm", "zip": "03990", "geo": [180, 180] },
+          "nickname": "ukaoanpvru"
+        },
+        "items": [
+          { "sku": "GSF-1082", "quantity": 10, "price": 500 },
+          { "sku": "CSW-8024", "quantity": 10, "price": 500 },
+          { "sku": "HDA-2143", "quantity": 10, "price": 500 }
+        ],
+        "payment": { "method": "card", "last4": "1357" },
+        "status": "pending",
+        "note": "ghctzmkbsmnevowqmmvb"
+      }
+    },
+    "scenario/missing-subtree": {
+      "seed 0": {
+        "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+        "customer": null,
+        "items": [null, null],
+        "payment": null,
+        "status": "paid",
+        "note": "jxciauvpwcsuzs"
+      },
+      "seed 42": {
+        "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+        "customer": null,
+        "items": [null, null, null],
+        "payment": null,
+        "status": "pending",
+        "note": "szlslrtagligcwyg"
+      },
+      "seed 1700000000000": {
+        "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+        "customer": null,
+        "items": [null, null],
+        "payment": null,
+        "status": "paid",
+        "note": "oenfbifdenqepnve"
+      },
+      "seed 9007199254740991": {
+        "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+        "customer": null,
+        "items": [null, null],
+        "payment": null,
+        "status": "shipped",
+        "note": "npcmv"
+      },
+      "seed -42": {
+        "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+        "customer": null,
+        "items": [null],
+        "payment": null,
+        "status": "pending",
+        "note": "hctzmkbs"
+      }
+    },
+    "custom/field-generators": {
+      "seed 0": {
+        "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+        "customer": {
+          "id": 35327,
+          "email": "bcqp@test.org",
+          "name": "user-fkiqqi",
+          "role": "admin",
+          "address": {
+            "city": "jztlqbvcpo",
+            "zip": "37959",
+            "geo": [-89.03014272451401, 28.954185554757714]
+          },
+          "nickname": "rlyiv"
+        },
+        "items": [
+          { "sku": "UWJ-1579", "quantity": 1, "price": 52.80729162130536 },
+          { "sku": "FIG-2802", "quantity": 2, "price": 383.5995505799073 }
+        ],
+        "payment": { "method": "transfer", "iban": "KG5651934745" },
+        "status": "paid",
+        "note": "jxciauvpwcsuzs"
+      },
+      "seed 42": {
+        "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+        "customer": {
+          "id": 30177,
+          "email": "nnuqz@test.org",
+          "name": "user-hwvbtb",
+          "role": "admin",
+          "address": {
+            "city": "sfani",
+            "zip": "40109",
+            "geo": [46.47279158234596, 150.50876545719802]
+          },
+          "nickname": "ndlmhqdlq"
+        },
+        "items": [
+          { "sku": "LQG-5879", "quantity": 2, "price": 44.88433536698795 },
+          { "sku": "XPP-8993", "quantity": 2, "price": 101.64861392775127 },
+          { "sku": "LOY-9769", "quantity": 3, "price": 26.289792848767046 }
+        ],
+        "payment": { "method": "transfer", "iban": "XV0474614725" },
+        "status": "paid",
+        "note": "szlslrtagligcwyg"
+      },
+      "seed 1700000000000": {
+        "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+        "customer": {
+          "id": 38628,
+          "email": "ukczpzl@mail.net",
+          "name": "user-ajjsgk",
+          "role": "editor",
+          "address": {
+            "city": "qobexwvphyo",
+            "zip": "27654",
+            "geo": [-34.10182720050216, -145.94292713329196]
+          },
+          "nickname": "xzct"
+        },
+        "items": [
+          { "sku": "RLV-3256", "quantity": 1, "price": 204.34388099297408 },
+          { "sku": "QLY-6229", "quantity": 3, "price": 102.55212232084341 }
+        ],
+        "payment": { "method": "card", "last4": "6406" },
+        "status": "paid",
+        "note": "oenfbifdenqepnve"
+      },
+      "seed 9007199254740991": {
+        "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+        "customer": {
+          "id": 22657,
+          "email": "xghgumb@example.com",
+          "name": "user-iyixzd",
+          "role": "viewer",
+          "address": {
+            "city": "dahmxtwqhj",
+            "zip": "79001",
+            "geo": [27.87519196048379, -132.66004605218768]
+          },
+          "nickname": "lztk"
+        },
+        "items": [
+          { "sku": "NJE-7800", "quantity": 1, "price": 189.33580187211479 },
+          { "sku": "RKA-2392", "quantity": 3, "price": 205.14836104180029 }
+        ],
+        "payment": { "method": "transfer", "iban": "TM6673218982" },
+        "status": "shipped",
+        "note": "npcmv"
+      },
+      "seed -42": {
+        "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+        "customer": {
+          "id": 1205,
+          "email": "hqbfmd@mail.net",
+          "name": "user-sqyfap",
+          "role": "admin",
+          "address": {
+            "city": "lig",
+            "zip": "03990",
+            "geo": [78.18993631750345, 140.85537602193654]
+          },
+          "nickname": "kaoanpvru"
+        },
+        "items": [{ "sku": "GSF-1082", "quantity": 3, "price": 183.58881736703168 }],
+        "payment": { "method": "card", "last4": "1357" },
+        "status": "paid",
+        "note": "hctzmkbs"
+      }
+    }
+  }
+}
