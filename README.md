@@ -387,7 +387,7 @@ const user = generate(User, {
 // user.role === 'admin', user.permissions → ['read', 'write', 'delete']
 ```
 
-`overrides` win over any scenario, built-in or user-defined; only `refine` can change a field you pinned at the call site.
+`overrides` win over any scenario, built-in or user-defined; only `refine` can change a field you pinned at the call site. The one exception is the built-in `invalid` scenario: it replaces the whole value, and nothing is applied after it.
 
 ## Relational generation
 
@@ -698,7 +698,7 @@ fixture-gen watch path/to/schema.js --seed 42
 - An invalid file (a syntax error, no schema export) prints the error on stderr and keeps watching. The next valid save is compared with the last fixture that generated.
 - Saves that replace the file (temporary file, then rename) are picked up too, and a burst of writes is reported once, when the file has been quiet for 100 ms.
 - Flags: `--seed <n>` (default `0`) and `--scenario <name>`. Stop it with `Ctrl+C`.
-- Only the schema file itself is watched: changes to modules it imports are not picked up until you restart `watch`. If the directory of the schema file is removed or renamed, `watch` says so and exits with code 1.
+- Only the schema file itself is watched: changes to modules it imports are not picked up until you restart `watch`. If the directory of the schema file is removed or renamed, `watch` says so and exits with code 1; a directory that is recreated in one step can go unnoticed, so restart `watch` after regenerating it.
 
 ### Output formats
 

@@ -81,7 +81,7 @@ A save that changes the fixture prints one line per field, in the same format as
 
 ::: warning Limitations
 - Only the schema file itself is watched. Changes to modules it imports are not picked up, even when the schema file is saved again. Restart `watch` after editing them.
-- If the directory that contains the schema file is removed or renamed, `watch` prints `Stopped watching <schema-file>: its directory was removed or renamed` and exits with code 1.
+- If the directory that contains the schema file is removed or renamed, `watch` prints `Stopped watching <schema-file>: its directory was removed or renamed` and exits with code 1. A directory that is removed and created again in one step (some code generators do that), or swapped for another one, can go unnoticed: `watch` then keeps running and reports nothing more. Restart it.
 :::
 
 ## Output formats

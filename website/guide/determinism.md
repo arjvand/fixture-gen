@@ -23,6 +23,8 @@ When you omit `seed`, it is `0`, so generation is reproducible either way. An ex
 
 A seed is read as an unsigned 32-bit integer. Seeds that differ by a multiple of 2³² are the same seed, a negative seed wraps around (`-1` is `4294967295`), and a fraction is dropped (`7.9` is `7`). A seed taken from `Math.random()` is therefore always `0`.
 
+`generateMany` gives record *i* the seed `seed + i` and reads that sum the same way. Keep its seed far below 2⁵³: next to `Number.MAX_SAFE_INTEGER` the sum is no longer exact and neighbouring records get the same seed. A seed that is not a number (`NaN`) gives every record the same seed.
+
 ## Batches with `generateMany`
 
 ```ts
@@ -83,7 +85,7 @@ A mismatch means one of two things: a determinism bug, or an intended change to 
 - **Within one version of `fixture-gen`**, the same schema, options and seed produce the same fixture on every operating system, Node.js version and runtime above. The fixture does not depend on the locale or time zone of the machine; CI checks that with one non-English locale and one non-UTC time zone.
 - **Across versions**, output for a given seed can change when generation logic changes — a new format generator, a corrected constraint, a different default. Treat an upgrade like any other change to test data: re-run your snapshots, or [`fixture-gen diff`](/guide/cli), and review what moved.
 - **Your validator is part of the input.** `fixture-gen` reads a schema the way the validator represents it, so a validator upgrade that changes that representation can change the fixture too.
-- **Your hooks are your code.** A custom generator stays deterministic when it draws from the `prng` it is given, not from `Math.random()` or the clock. The value it returns for a `url`/`uri`, `emoji` or `datetime` string is checked with the runtime's own URL parser, Unicode data and date parser, the same built-ins validators use, so a value that only some runtimes accept is kept on those and replaced by a generated one on the others; built-in generation is not affected. The known cases are a URL whose host has an `xn--` label that is not valid punycode (Node.js 24 accepts it, Node.js 22 does not) and pictographs without the Emoji property, such as ★ (Node.js 18 accepts them, Node.js 22 does not).
+- **Your hooks are your code.** A custom generator stays deterministic when it draws from the `prng` it is given, not from `Math.random()` or the clock. The value it returns for a `url`/`uri` or `emoji` string is checked with the runtime's own URL parser and Unicode data, the same built-ins validators use, so a value that only some runtimes accept is kept on those and replaced by a generated one on the others; built-in generation is not affected. The known cases are a URL whose host has an `xn--` label that is not valid punycode (Node.js 24 accepts it, Node.js 22 does not) and pictographs without the Emoji property, such as ★ (Node.js 18 accepts them, Node.js 22 does not). A `datetime` value is checked more loosely than validators check it: any string `Date.parse` understands is kept, so return an ISO 8601 string from a generator for such a field.
 
 ## Related
 
