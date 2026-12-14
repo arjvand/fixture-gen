@@ -62,10 +62,11 @@ function parseTableField(
 }
 
 function parseRelations(relations: Record<string, string> | undefined): ParsedRelation[] {
+  // Compare UTF-16 code units, not localeCompare: the order must not follow the host locale.
   const entries = Object.entries(relations ?? {}).sort(([aChild, aParent], [bChild, bParent]) => {
-    const childCompare = aChild.localeCompare(bChild)
+    const childCompare = aChild < bChild ? -1 : aChild > bChild ? 1 : 0
     if (childCompare !== 0) return childCompare
-    return aParent.localeCompare(bParent)
+    return aParent < bParent ? -1 : aParent > bParent ? 1 : 0
   })
 
   return entries.map(([child, parent]) => {
