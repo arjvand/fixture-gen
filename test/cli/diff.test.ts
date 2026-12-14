@@ -145,6 +145,20 @@ describe('computeDiff', () => {
     expect(hasDrift(computeDiff({ a: 1 }, { a: 1, b: undefined }))).toBe(false)
   })
 
+  it('treats a field named like an Object.prototype member as any other field', () => {
+    expect(computeDiff({}, { constructor: 'x', toString: 1 })).toEqual({
+      changed: [],
+      added: [
+        { path: 'constructor', from: undefined, to: 'x' },
+        { path: 'toString', from: undefined, to: 1 },
+      ],
+      removed: [],
+    })
+    expect(computeDiff({ valueOf: true }, {}).removed).toEqual([
+      { path: 'valueOf', from: true, to: undefined },
+    ])
+  })
+
   it('compares an undefined fixture without throwing', () => {
     expect(hasDrift(computeDiff(undefined, undefined))).toBe(false)
     expect(computeDiff({ a: 1 }, undefined).changed).toEqual([
