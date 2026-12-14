@@ -462,6 +462,52 @@ describe('createRegistry: base URIs', () => {
     )
   })
 
+  // The kinds of base URI and of reference in the `id` tests of the JSON Schema Test Suite.
+  it.each([
+    ['http://example.com/a/b/c.json', '../d.json', 'http://example.com/a/d.json', 'target'],
+    ['http://example.com/a/b/c.json', '../../d.json', 'http://example.com/d.json', 'target'],
+    ['http://example.com/a/b/c.json', 'x/..', 'http://example.com/a/b/', 'target'],
+    ['http://example.com/a.json', 'x/.', 'http://example.com/x/', 'target'],
+    ['http://example.com/a.json?x', '?y', 'http://example.com/a.json?y', 'target'],
+    [
+      'http://example.com/a.json',
+      '//other.example/b.json',
+      'http://other.example/b.json',
+      'target',
+    ],
+    ['http://example.com', 'foo.json', 'http://example.com/foo.json', 'target'],
+    ['http://example.com/a/b.json', '/c/d.json', 'http://example.com/c/d.json', 'target'],
+    ['file:///folder/file.json', '#/$defs/foo', 'file:///folder/file.json#/$defs/foo', 'foo'],
+    ['file:///c:/folder/file.json', '#/$defs/foo', 'file:///c:/folder/file.json#/$defs/foo', 'foo'],
+    ['urn:example:1/406/47452/2', '#/$defs/foo', 'urn:example:1/406/47452/2#/$defs/foo', 'foo'],
+    [
+      'urn:example:a?+CCResolve:cc=uk',
+      '#/$defs/foo',
+      'urn:example:a?+CCResolve:cc=uk#/$defs/foo',
+      'foo',
+    ],
+    [
+      'urn:example:a?=op=map&lat=39.56',
+      '#/$defs/foo',
+      'urn:example:a?=op=map&lat=39.56#/$defs/foo',
+      'foo',
+    ],
+    [
+      'tag:foo.example,2025:bar/baz',
+      'tag:foo.example,2025:bar/baz',
+      'tag:foo.example,2025:bar/baz',
+      'root',
+    ],
+    ['foo:bar/baz', 'foo:bar/baz#/$defs/foo', 'foo:bar/baz#/$defs/foo', 'foo'],
+  ])('resolves %s with the reference %s to %s', (id, ref, absolute, title) => {
+    // What is referred to: an embedded resource with that URI, a definition, or the root.
+    const $defs = title === 'target' ? { target: { $id: absolute, title } } : { foo: { title } }
+    const registry = createRegistry(schema({ $id: id, title: 'root', $ref: ref, $defs }))
+
+    expect(dig(registry.root, '$ref')).toBe(absolute)
+    expect(registry.resolve(absolute)).toMatchObject({ title })
+  })
+
   it('resolves references written inside another document within that document', () => {
     const root = schema({
       $ref: 'common.schema.json#/$defs/user',
