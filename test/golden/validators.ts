@@ -432,6 +432,7 @@ function arktypeCases(api: Api): GoldenCase[] {
       uuid: 'string.uuid',
       uuidV4: 'string.uuid.v4',
       email: 'string.email',
+      url: 'string.url',
       ipV4: 'string.ip.v4',
       alpha: 'string.alpha',
       alphanumeric: 'string.alphanumeric',
@@ -513,7 +514,7 @@ function arktypeCases(api: Api): GoldenCase[] {
       profile: {
         displayName: 'string',
         'bio?': 'string',
-        website: 'string | null',
+        website: 'string.url | null',
         address: {
           city: 'string',
           zip: 'string.digits',
