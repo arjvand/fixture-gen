@@ -101,6 +101,26 @@ type CustomGenerator = (context: GenerateContext) => unknown
 - `generator` — schema-wide hook that runs on every node
 - `overrides` — applies after generation; highest-priority top-level pin
 
+`node` is the introspected form of the schema at the current path. Its `kind` is one of `string`, `number`, `integer`, `boolean`, `date`, `object`, `array`, `set`, `tuple`, `record`, `optional`, `nullable`, `default`, `catch`, `union`, `enum`, `literal`, `null`, `any`, `unknown` and `dynamic`.
+
+A `dynamic` node stands for a schema whose value depends on values generated along the way: a JSON Schema with `if` / `then`, with a `oneOf` whose branches overlap, with `not`, `contains` and the like. A custom generator is asked for such a node first, and then again for the plain nodes that it decides to generate at the same path.
+
+```ts
+type DynamicNode = {
+  kind: 'dynamic'
+  generate: (context: DynamicNodeContext) => unknown
+  /** Whether a value from a custom generator is acceptable. */
+  test?: (value: unknown) => boolean
+}
+
+interface DynamicNodeContext {
+  prng: Prng
+  scenario?: string
+  /** Generate `node` at the current path with the normal engine. A `salt` selects another random stream. */
+  generate(node: IntrospectedNode, salt?: string): unknown
+}
+```
+
 ---
 
 ## Scenarios
@@ -142,25 +162,49 @@ afterEach(() => clearScenarios())
 
 ### `generateFromJsonSchema(schema, options?)`
 
-Generate a fixture from a JSON Schema object.
+Generate a fixture from a JSON Schema object (draft 2020-12; the keyword forms of draft-04 to draft-07 are read as well).
 
 ```ts
 function generateFromJsonSchema(
-  schema: object,
-  options?: GenerateOptions<unknown>,
+  schema: JSONSchemaInput,
+  options?: JsonSchemaGenerateOptions,
 ): unknown
+
+interface JsonSchemaGenerateOptions<T = unknown> extends GenerateOptions<T> {
+  /**
+   * Other schema documents that a `$ref` may point to: a record keyed by URI
+   * (resolved against the root schema's `$id`), or a list of documents that
+   * each have an `$id`.
+   */
+  schemas?: Record<string, JSONSchemaInput> | JSONSchemaInput[]
+  /**
+   * Throw instead of guessing: on a keyword the generator does not support, on a
+   * `$ref` that cannot be resolved, and when no value that satisfies the schema
+   * could be generated.
+   */
+  strict?: boolean
+}
 ```
+
+Without `strict`, the schema never makes the function throw: a `$ref` that cannot be resolved is reported once with `console.warn`, and what cannot be satisfied is generated as well as possible. See the [guide](/guide/json-schema-openapi#default-mode-and-strict).
 
 ### `generateFromOpenApi(spec, schemaName, options?)`
 
-Extract a named component schema from an OpenAPI 3.x document and generate a fixture.
+Extract a named component schema from an OpenAPI 3.x document and generate a fixture. Throws when the document has no `components.schemas` or no schema of that name.
 
 ```ts
 function generateFromOpenApi(
-  spec: object,
+  spec: OpenAPIObject,
   schemaName: string,
   options?: GenerateOptions<unknown>,
 ): unknown
+
+interface OpenAPIObject {
+  openapi: string
+  info: { title: string; version: string }
+  components?: { schemas?: Record<string, JSONSchema> }
+  [key: string]: unknown
+}
 ```
 
 ### `toJsonSchema(schema)`
@@ -168,8 +212,15 @@ function generateFromOpenApi(
 Export a Standard Schema (or TypeBox schema) as a JSON Schema object.
 
 ```ts
-function toJsonSchema(schema: unknown): object
+function toJsonSchema(schema: unknown): JSONSchema
 ```
+
+### `JSONSchema` and `JSONSchemaInput`
+
+| Type | Description |
+|------|-------------|
+| `JSONSchema` | What `toJsonSchema` returns and `OpenAPIObject` holds. Every subschema is a schema object, so `schema.properties?.id?.type` reads without a type guard. Keywords that it does not list go through its index signature. |
+| `JSONSchemaInput` | What `generateFromJsonSchema` takes. Lists every keyword that is read, and allows a boolean wherever a subschema is (`properties: { a: false }`, `items: false`). A `JSONSchema` is assignable to it. |
 
 ---
 
