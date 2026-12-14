@@ -69,6 +69,17 @@ relations: {
 
 Children are linked after parents exist, so every FK points at a generated parent value.
 
+A table can refer to itself, and a relation can read a column that another relation fills:
+
+```ts
+relations: {
+  'employees.managerId': 'employees.id',
+  'employees.approverId': 'employees.managerId', // one of the manager ids assigned above
+}
+```
+
+Relations are applied in dependency order, whatever their keys are called and in whatever order you list them. Relations that do not depend on each other are applied in a fixed order of their keys, the same on every machine.
+
 ## Business rules
 
 After FK linking, run cross-table invariants with `rules`:
