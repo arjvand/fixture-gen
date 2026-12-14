@@ -1,6 +1,5 @@
 import type { Prng } from '../prng'
 import { introspectArkType } from './arktype'
-import { introspectJsonSchema } from './json-schema'
 import { introspectTypeBox } from './typebox'
 import { introspectValibot } from './valibot'
 import { introspectZod } from './zod'
@@ -81,6 +80,13 @@ const isTypeBoxSchema = (value: unknown): boolean =>
   isObject(value) &&
   Object.getOwnPropertySymbols(value).some((symbol) => symbol.toString() === 'Symbol(TypeBox.Kind)')
 
+/**
+ * The key under which `generateFromJsonSchema` and `generateFromOpenApi` hand a
+ * node they have introspected themselves to the engine. This module imports no
+ * JSON Schema code, so `generate` does not pull it into a bundle.
+ */
+export const NODE = '__node'
+
 export function introspect(schema: unknown): IntrospectedNode {
   const standard = isObject(schema)
     ? (schema['~standard'] as { vendor?: string } | undefined)
@@ -94,7 +100,7 @@ export function introspect(schema: unknown): IntrospectedNode {
     case 'arktype':
       return introspectArkType(schema)
     case 'json-schema':
-      return introspectJsonSchema(schema)
+      return ((schema as Record<string, unknown>)[NODE] as IntrospectedNode) ?? { kind: 'unknown' }
     default:
       return isTypeBoxSchema(schema) ? introspectTypeBox(schema) : { kind: 'unknown' }
   }
