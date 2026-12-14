@@ -52,6 +52,7 @@
     "test:compat": "vitest run test/cross-validator.test.ts",
     "test:runtime": "bash scripts/runtime-smoke.sh",
     "test:watch": "vitest",
+    "golden:update": "node scripts/update-golden.mjs --write",
     "lint": "biome check .",
     "format": "biome format --write .",
     "typecheck": "tsc --noEmit",

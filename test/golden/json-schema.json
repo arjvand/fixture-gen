@@ -1,0 +1,1387 @@
+{
+  "format": 1,
+  "suite": "json-schema",
+  "seeds": [0, 42, 1700000000000, 9007199254740991, -42],
+  "cases": {
+    "root/string": {
+      "seed 0": "dzvrmwemlkkp",
+      "seed 42": "gtsvudaecgvq",
+      "seed 1700000000000": "sumtvqzwxnsn",
+      "seed 9007199254740991": "mcmmg",
+      "seed -42": "ekpdwibky"
+    },
+    "root/number": {
+      "seed 0": 917.1385017689317,
+      "seed 42": 981.0819195117801,
+      "seed 1700000000000": 970.2996106352657,
+      "seed 9007199254740991": 174.346569692716,
+      "seed -42": 599.7322637122124
+    },
+    "root/integer": {
+      "seed 0": 918,
+      "seed 42": 982,
+      "seed 1700000000000": 971,
+      "seed 9007199254740991": 174,
+      "seed -42": 600
+    },
+    "root/boolean": {
+      "seed 0": false,
+      "seed 42": false,
+      "seed 1700000000000": false,
+      "seed 9007199254740991": true,
+      "seed -42": false
+    },
+    "root/null": {
+      "seed 0": null,
+      "seed 42": null,
+      "seed 1700000000000": null,
+      "seed 9007199254740991": null,
+      "seed -42": null
+    },
+    "root/const": {
+      "seed 0": "hello",
+      "seed 42": "hello",
+      "seed 1700000000000": "hello",
+      "seed 9007199254740991": "hello",
+      "seed -42": "hello"
+    },
+    "root/enum": {
+      "seed 0": "west",
+      "seed 42": "west",
+      "seed 1700000000000": "west",
+      "seed 9007199254740991": "north",
+      "seed -42": "south"
+    },
+    "root/array": {
+      "seed 0": [5, 1, 7, 8, 9],
+      "seed 42": [0, 3, 3, 4, 4],
+      "seed 1700000000000": [0, 4, 8, 7, 3],
+      "seed 9007199254740991": [1, 3],
+      "seed -42": [7, 8, 0, 5]
+    },
+    "root/any-of": {
+      "seed 0": false,
+      "seed 42": false,
+      "seed 1700000000000": false,
+      "seed 9007199254740991": "mcmmg",
+      "seed -42": 599.7322637122124
+    },
+    "string/lengths": {
+      "seed 0": {
+        "plain": "mhknicpvngs",
+        "bounded": "qmbd",
+        "exact": "uetzt",
+        "minOnly": "vszlkodendiwhquvrlkw",
+        "maxOnly": "ajpr",
+        "empty": ""
+      },
+      "seed 42": {
+        "plain": "hdbwjckcrp",
+        "bounded": "ksihmxzw",
+        "exact": "vnuua",
+        "minOnly": "bkiqvbwlvguwkjckflrw",
+        "maxOnly": "oamvtmxa",
+        "empty": ""
+      },
+      "seed 1700000000000": {
+        "plain": "hatnmpbfleby",
+        "bounded": "zhwhdm",
+        "exact": "oyvbs",
+        "minOnly": "bststiojqavniqrdbrfn",
+        "maxOnly": "ituyg",
+        "empty": ""
+      },
+      "seed 9007199254740991": {
+        "plain": "ksnrkyjyk",
+        "bounded": "mjgl",
+        "exact": "scizi",
+        "minOnly": "nlblrarypmizwinqonsf",
+        "maxOnly": "lmhnp",
+        "empty": ""
+      },
+      "seed -42": {
+        "plain": "zbqthf",
+        "bounded": "fbs",
+        "exact": "qapof",
+        "minOnly": "dnivaqkocubjrgwmxklt",
+        "maxOnly": "eueaul",
+        "empty": ""
+      }
+    },
+    "string/formats": {
+      "seed 0": {
+        "uuid": "61a23db0-4399-4b40-b7da-6521a6987d12",
+        "email": "enfgfxg@mail.net",
+        "url": "https://bykkix.org",
+        "uri": "https://xispm.net",
+        "datetime": "2006-11-05T15:43:01.000Z",
+        "dateTime": "itfwfq",
+        "date": "2025-06-07",
+        "time": "03:28:43",
+        "ip": "176.174.129.216",
+        "ipv4": "107.135.165.196",
+        "ipv6": "8ce5:53eb:5b43:8af3:ad30:f976:3777:f408",
+        "cuid": "cpcufvzdlmirvzkipueenomvh",
+        "cuid2": "wbzhxcgkxbgwrcmtktqlntcb",
+        "nanoid": "ytvsbdvxpgjtrgegdqiti",
+        "base64": "txmIrTbTvwi=",
+        "emoji": "🔥"
+      },
+      "seed 42": {
+        "uuid": "10f6d7c2-735b-4638-aef4-dd511450f749",
+        "email": "wzhcfio@test.org",
+        "url": "https://jzqm.net",
+        "uri": "https://ipyqoohk.net",
+        "datetime": "2022-07-04T01:15:05.000Z",
+        "dateTime": "rrchnbabszc",
+        "date": "2004-03-03",
+        "time": "11:07:36",
+        "ip": "149.83.155.24",
+        "ipv4": "229.210.67.86",
+        "ipv6": "2bb3:cc1b:1809:c8d3:d8d7:f43d:fa12:c512",
+        "cuid": "cnpuhnkuxibfbbvlzsxaxvovr",
+        "cuid2": "zwnshkakxpzmmodjabdlimeq",
+        "nanoid": "yuujtheynpnfbbewdrsqr",
+        "base64": "EQyP6===",
+        "emoji": "🎉"
+      },
+      "seed 1700000000000": {
+        "uuid": "cfbc25f9-85ff-47b5-ac11-e90f43061d4d",
+        "email": "awqamnwq@example.com",
+        "url": "https://ijarb.org",
+        "uri": "https://svtakirj.com",
+        "datetime": "2008-07-04T14:29:44.000Z",
+        "dateTime": "zdhwiiap",
+        "date": "2011-04-24",
+        "time": "20:51:17",
+        "ip": "164.51.115.125",
+        "ipv4": "184.168.252.221",
+        "ipv6": "10ab:0da1:70bf:f0a1:cda5:102d:5069:a0be",
+        "cuid": "cwnflcfuypwvnqzxtkxoqcsxd",
+        "cuid2": "lfajsidqravlbyrgbetrhpzu",
+        "nanoid": "irfshczeibgvfqgpawsdt",
+        "base64": "WV1g",
+        "emoji": "✨"
+      },
+      "seed 9007199254740991": {
+        "uuid": "5663accf-f9c2-419a-b980-9c163f862132",
+        "email": "pxgmxk@test.org",
+        "url": "https://jtextgif.com",
+        "uri": "https://qqoq.org",
+        "datetime": "2020-07-20T13:35:48.000Z",
+        "dateTime": "vzzkdk",
+        "date": "2019-07-23",
+        "time": "11:10:31",
+        "ip": "47.14.229.240",
+        "ipv4": "141.211.199.136",
+        "ipv6": "73e3:5f9c:3f0d:b75e:4467:7a0b:5dff:2a37",
+        "cuid": "cwzasbjkgyognwxyzfkokzpzc",
+        "cuid2": "pxsnldrdalmjfayzrozxkcaq",
+        "nanoid": "lzqpbfcmveiglamwybxvp",
+        "base64": "J2TW8fk9q===",
+        "emoji": "🎉"
+      },
+      "seed -42": {
+        "uuid": "eca206af-55c0-4b34-9d5c-709b519f0704",
+        "email": "sxym@test.org",
+        "url": "https://bffur.com",
+        "uri": "https://hqes.com",
+        "datetime": "2021-11-04T11:15:38.000Z",
+        "dateTime": "dmie",
+        "date": "2027-04-24",
+        "time": "12:23:10",
+        "ip": "128.93.6.43",
+        "ipv4": "150.246.225.109",
+        "ipv6": "fbfe:86e5:b9c2:492d:9645:6682:437f:60fa",
+        "cuid": "crwirupmwgfcphzymeqsiyram",
+        "cuid2": "muwbekoqohokiunoairrqxzo",
+        "nanoid": "ahykcvqxegjmptdmfjlli",
+        "base64": "GrCx3m==",
+        "emoji": "🌟"
+      }
+    },
+    "string/unknown-format": {
+      "seed 0": "dzvrmwemlkkp",
+      "seed 42": "gtsvudaecgvq",
+      "seed 1700000000000": "sumtvqzwxnsn",
+      "seed 9007199254740991": "mcmmg",
+      "seed -42": "ekpdwibky"
+    },
+    "string/patterns": {
+      "seed 0": {
+        "sku": "BXX-3163",
+        "hex": "6e554081",
+        "alternation": "cat",
+        "quantifiers": "aabddeefffff",
+        "escapes": "hrru 85.98",
+        "negatedClass": "bAbHlw",
+        "wildcard": "vI.V.h",
+        "nestedGroups": "abab-xzz",
+        "slashes": "03/57/1622",
+        "phone": "+1-029-051-6099"
+      },
+      "seed 42": {
+        "sku": "PVW-2533",
+        "hex": "c5305e03",
+        "alternation": "cats",
+        "quantifiers": "aaaabbcddeeefffff",
+        "escapes": "dVoi 10.36",
+        "negatedClass": "IWXtGy",
+        "wildcard": "vd.b.n",
+        "nestedGroups": "yy",
+        "slashes": "49/32/8706",
+        "phone": "+1-931-318-3483"
+      },
+      "seed 1700000000000": {
+        "sku": "FBN-3727",
+        "hex": "b1a759eb",
+        "alternation": "birds",
+        "quantifiers": "aaddeeff",
+        "escapes": "Q9pd 59.97",
+        "negatedClass": "LNgMOL",
+        "wildcard": "v4.n.W",
+        "nestedGroups": "xyyy",
+        "slashes": "49/24/5436",
+        "phone": "+1-334-534-9866"
+      },
+      "seed 9007199254740991": {
+        "sku": "BQT-9455",
+        "hex": "50c18899",
+        "alternation": "bird",
+        "quantifiers": "abbddeeeff",
+        "escapes": "MQD0 77.59",
+        "negatedClass": "VCUlRr",
+        "wildcard": "vp.A.j",
+        "nestedGroups": "yzyx",
+        "slashes": "94/72/1574",
+        "phone": "+1-081-852-6502"
+      },
+      "seed -42": {
+        "sku": "OGZ-0441",
+        "hex": "e77a1490",
+        "alternation": "cat",
+        "quantifiers": "acddeefffff",
+        "escapes": "2Wzs 87.94",
+        "negatedClass": "mQyRml",
+        "wildcard": "vT.F.R",
+        "nestedGroups": "abcd-yxz",
+        "slashes": "58/84/7222",
+        "phone": "+1-604-165-7875"
+      }
+    },
+    "number/bounds": {
+      "seed 0": {
+        "plain": 861.1984711606055,
+        "inclusive": 1.626054986845702,
+        "exclusive": 0.13557143163178526,
+        "exclusiveDecimal": 0.2743755780173449,
+        "halfOpen": 0.9728952408216984,
+        "minOnly": 620.3991546295583,
+        "exclusiveMinOnly": 772.1556306360976,
+        "maxOnly": 4.96181579073891,
+        "negative": -5.136352360947058,
+        "tiny": 1.522390760248527e-7,
+        "huge": 762820526957512,
+        "single": 3.14
+      },
+      "seed 42": {
+        "plain": 705.5133676622063,
+        "inclusive": 2.0871068716514856,
+        "exclusive": 0.6615749342860845,
+        "exclusiveDecimal": 0.21558549821623785,
+        "halfOpen": -0.8791740066975988,
+        "minOnly": 826.3027159497142,
+        "exclusiveMinOnly": 952.8346485468314,
+        "maxOnly": 40.68616753211245,
+        "negative": -3.233916045690421,
+        "tiny": 1.4491215122397988e-7,
+        "huge": -352479082532227,
+        "single": 3.14
+      },
+      "seed 1700000000000": {
+        "plain": 904.0490996558219,
+        "inclusive": 2.343693028204143,
+        "exclusive": 0.38564891297888676,
+        "exclusiveDecimal": 0.22672034633633908,
+        "halfOpen": -0.7242037096508471,
+        "minOnly": 569.9335077311844,
+        "exclusiveMinOnly": 262.8424000004993,
+        "maxOnly": 17.35158486990258,
+        "negative": -9.373479841975495,
+        "tiny": 1.483299666782841e-7,
+        "huge": -493616236839443.44,
+        "single": 3.14
+      },
+      "seed 9007199254740991": {
+        "plain": 653.3330415841192,
+        "inclusive": 2.3170494528021663,
+        "exclusive": 0.3127584016435764,
+        "exclusiveDecimal": 0.12775909837864413,
+        "halfOpen": -0.9876466915073172,
+        "minOnly": 194.2641398869455,
+        "exclusiveMinOnly": 211.75077161851686,
+        "maxOnly": 15.313664253335446,
+        "negative": -1.390741245180834,
+        "tiny": 1.037869711406529e-7,
+        "huge": -469125710893422.4,
+        "single": 3.14
+      },
+      "seed -42": {
+        "plain": 235.97053973935544,
+        "inclusive": 1.9821227635256946,
+        "exclusive": 0.48868978142206426,
+        "exclusiveDecimal": 0.21426281789024745,
+        "halfOpen": -0.9751181695734694,
+        "minOnly": 902.95494874008,
+        "exclusiveMinOnly": 172.9283493487851,
+        "maxOnly": 24.792526103556156,
+        "negative": -10.186466887302231,
+        "tiny": 1.293453776743263e-7,
+        "huge": 410856934729963.5,
+        "single": 3.14
+      }
+    },
+    "integer/bounds": {
+      "seed 0": {
+        "plain": 862,
+        "inclusive": 11,
+        "exclusive": 12,
+        "fractionalBounds": 8,
+        "minOnly": 620,
+        "maxOnly": 5,
+        "negative": -29,
+        "aroundZero": -5,
+        "single": 7,
+        "int32": -1541871977,
+        "safe": 2875633629659137
+      },
+      "seed 42": {
+        "plain": 706,
+        "inclusive": 16,
+        "exclusive": 16,
+        "fractionalBounds": 7,
+        "minOnly": 827,
+        "maxOnly": 41,
+        "negative": -21,
+        "aroundZero": 1,
+        "single": 7,
+        "int32": 1321189523,
+        "safe": 5170615019372545
+      },
+      "seed 1700000000000": {
+        "plain": 904,
+        "inclusive": 19,
+        "exclusive": 14,
+        "fractionalBounds": 7,
+        "minOnly": 570,
+        "maxOnly": 17,
+        "negative": -46,
+        "aroundZero": 4,
+        "single": 7,
+        "int32": 2110817581,
+        "safe": -609617511972863
+      },
+      "seed 9007199254740991": {
+        "plain": 653,
+        "inclusive": 18,
+        "exclusive": 13,
+        "fractionalBounds": 2,
+        "minOnly": 194,
+        "maxOnly": 15,
+        "negative": -14,
+        "aroundZero": -3,
+        "single": 7,
+        "int32": -413605174,
+        "safe": -6207391272009727
+      },
+      "seed -42": {
+        "plain": 236,
+        "inclusive": 15,
+        "exclusive": 15,
+        "fractionalBounds": 5,
+        "minOnly": 903,
+        "maxOnly": 25,
+        "negative": -49,
+        "aroundZero": 5,
+        "single": 7,
+        "int32": 138187499,
+        "safe": -2299210904895487
+      }
+    },
+    "array/lengths": {
+      "seed 0": {
+        "plain": ["zqsy", "rlynjqobqtdf", "dwsxtsij"],
+        "bounded": [58, 43],
+        "exact": [true, true, false],
+        "minOnly": [
+          0.4936912856064737, 0.09815219836309552, 0.7531913190614432, 0.145081692840904,
+          0.8196007744409144
+        ],
+        "maxOnly": ["gpyc"],
+        "empty": []
+      },
+      "seed 42": {
+        "plain": ["itjjdyaoiang", "ayrjekhe", "krtkjdyrem"],
+        "bounded": [81, 37, 38, 9],
+        "exact": [true, true, true],
+        "minOnly": [
+          0.018739350140094757, 0.3041753366123885, 0.331476109335199, 0.17243843316100538,
+          0.9799703152384609
+        ],
+        "maxOnly": ["zdlazr", "jaylb"],
+        "empty": []
+      },
+      "seed 1700000000000": {
+        "plain": ["favsobvwpiou", "yblgyayofeih", "hdfyzwlorps"],
+        "bounded": [47, 72, 85],
+        "exact": [false, false, true],
+        "minOnly": [
+          0.12814551685005426, 0.9174280581064522, 0.8922344360034913, 0.02114416053518653,
+          0.16902286279946566
+        ],
+        "maxOnly": ["krcs"],
+        "empty": []
+      },
+      "seed 9007199254740991": {
+        "plain": ["mvldzevzyjd", "hbpeskjhjo"],
+        "bounded": [82, 72],
+        "exact": [true, true, true],
+        "minOnly": [
+          0.29684214666485786, 0.21669877273961902, 0.6786758177913725, 0.06773802335374057,
+          0.1866932341363281
+        ],
+        "maxOnly": ["iuid"],
+        "empty": []
+      },
+      "seed -42": {
+        "plain": ["ytyqf"],
+        "bounded": [87, 66],
+        "exact": [false, true, true],
+        "minOnly": [
+          0.5086945600342005, 0.38630310306325555, 0.6604875505436212, 0.06752330344170332,
+          0.6976672718301415
+        ],
+        "maxOnly": ["sndtf"],
+        "empty": []
+      }
+    },
+    "array/nested": {
+      "seed 0": {
+        "matrix": [[5, 6], [4, 6, 2]],
+        "objects": [{ "id": 462, "label": "kftx" }, { "id": 57, "label": "jmr" }]
+      },
+      "seed 42": {
+        "matrix": [[0, 8], [6, 3, 9]],
+        "objects": [{ "id": 323, "label": "juur" }, { "id": 63, "label": "thqu" }]
+      },
+      "seed 1700000000000": {
+        "matrix": [[4, 1], [2, 8]],
+        "objects": [{ "id": 525, "label": "ovfbqn" }, { "id": 387, "label": "t" }]
+      },
+      "seed 9007199254740991": {
+        "matrix": [[9, 1], [5, 7, 8]],
+        "objects": [
+          { "id": 683, "label": "tk" },
+          { "id": 845, "label": "hg" },
+          { "id": 529, "label": "gusn" }
+        ]
+      },
+      "seed -42": {
+        "matrix": [[8, 9, 2], [3, 7, 0]],
+        "objects": [{ "id": 802, "label": "jrox" }, { "id": 618, "label": "k" }]
+      }
+    },
+    "object/required-and-optional": {
+      "seed 0": { "required": "rjmkmb", "optional": "votny", "optionalObject": { "count": 8 } },
+      "seed 42": { "required": "gxjqnt", "optional": "ciiz", "optionalObject": { "count": 8 } },
+      "seed 1700000000000": {
+        "required": "tssel",
+        "optional": "fakcc",
+        "optionalObject": { "count": 0 }
+      },
+      "seed 9007199254740991": {
+        "required": "lbkxp",
+        "optional": "uxayn",
+        "optionalObject": { "count": 6 }
+      },
+      "seed -42": { "required": "ftlkl", "optional": "adbj", "optionalObject": { "count": 6 } }
+    },
+    "any-of": {
+      "seed 0": {
+        "primitives": "buuad",
+        "nullable": "xlfbu",
+        "constants": "blue",
+        "objects": { "kind": "circle", "radius": 6.222606413066387 }
+      },
+      "seed 42": {
+        "primitives": "wefxz",
+        "nullable": null,
+        "constants": "red",
+        "objects": { "kind": "circle", "radius": 0.050281183794140816 }
+      },
+      "seed 1700000000000": {
+        "primitives": "tsyo",
+        "nullable": "yhwmd",
+        "constants": "red",
+        "objects": { "kind": "circle", "radius": 8.632913834881037 }
+      },
+      "seed 9007199254740991": {
+        "primitives": "tyay",
+        "nullable": "nrzr",
+        "constants": "red",
+        "objects": { "kind": "square", "side": 7 }
+      },
+      "seed -42": {
+        "primitives": "dyno",
+        "nullable": "xzfzn",
+        "constants": "blue",
+        "objects": { "kind": "circle", "radius": 1.7287579155527055 }
+      }
+    },
+    "enum-and-const": {
+      "seed 0": {
+        "stringEnum": "east",
+        "numberEnum": 3,
+        "mixedEnum": true,
+        "string": "hello",
+        "number": 42,
+        "boolean": true,
+        "nothing": null
+      },
+      "seed 42": {
+        "stringEnum": "north",
+        "numberEnum": 5,
+        "mixedEnum": true,
+        "string": "hello",
+        "number": 42,
+        "boolean": true,
+        "nothing": null
+      },
+      "seed 1700000000000": {
+        "stringEnum": "west",
+        "numberEnum": 2,
+        "mixedEnum": "one",
+        "string": "hello",
+        "number": 42,
+        "boolean": true,
+        "nothing": null
+      },
+      "seed 9007199254740991": {
+        "stringEnum": "east",
+        "numberEnum": 5,
+        "mixedEnum": "one",
+        "string": "hello",
+        "number": 42,
+        "boolean": true,
+        "nothing": null
+      },
+      "seed -42": {
+        "stringEnum": "south",
+        "numberEnum": 5,
+        "mixedEnum": 2,
+        "string": "hello",
+        "number": 42,
+        "boolean": true,
+        "nothing": null
+      }
+    },
+    "ref/defs": {
+      "seed 0": {
+        "billing": {
+          "city": "afqdg",
+          "zip": "50572",
+          "geo": [-100.45150687918067, -77.06414077430964]
+        },
+        "shipping": {
+          "city": "ihsv",
+          "zip": "10180",
+          "geo": [-60.611465061083436, 16.09082476235926]
+        },
+        "customer": {
+          "id": "3ffcbc13-5143-4034-986d-3d5a79977ed6",
+          "home": {
+            "city": "krcdtvxvdsg",
+            "zip": "44003",
+            "geo": [-22.679125797003508, 116.22788487933576]
+          }
+        },
+        "lines": [
+          { "sku": "VJK-0816", "quantity": 4, "price": 213.53252616302592 },
+          { "sku": "NJT-3389", "quantity": 1, "price": 93.68689870543085 },
+          { "sku": "HHP-7089", "quantity": 4, "price": 16.513952404296287 }
+        ],
+        "payment": { "method": "transfer", "iban": "KG5651934745" }
+      },
+      "seed 42": {
+        "billing": {
+          "city": "izxmtj",
+          "zip": "44296",
+          "geo": [-73.08904146775603, -8.659721855074167]
+        },
+        "shipping": {
+          "city": "rgr",
+          "zip": "42269",
+          "geo": [143.43354583717883, -61.9948947429657]
+        },
+        "customer": {
+          "id": "527c3b9a-42bf-414c-938a-de121d892ba9",
+          "home": {
+            "city": "ogmxucm",
+            "zip": "77392",
+            "geo": [164.19502914883196, 3.6311620753258467]
+          }
+        },
+        "lines": [
+          { "sku": "YFU-9414", "quantity": 2, "price": 476.74490383365185 },
+          { "sku": "FPH-1456", "quantity": 10, "price": 403.09911454115814 }
+        ],
+        "payment": { "method": "transfer", "iban": "XV0474614725" }
+      },
+      "seed 1700000000000": {
+        "billing": {
+          "city": "eogor",
+          "zip": "81914",
+          "geo": [-58.571797236800194, -137.11941903457046]
+        },
+        "shipping": {
+          "city": "avnuoaglyto",
+          "zip": "79798",
+          "geo": [8.632529200986028, -129.57475684583187]
+        },
+        "customer": {
+          "id": "58571443-3a8f-47a0-9269-c9600941d3aa",
+          "home": {
+            "city": "lonr",
+            "zip": "49642",
+            "geo": [28.858886417001486, -105.98743096925318]
+          }
+        },
+        "lines": [{ "sku": "WYU-9219", "quantity": 10, "price": 365.9095545302033 }],
+        "payment": { "method": "card", "last4": "6406" }
+      },
+      "seed 9007199254740991": {
+        "billing": {
+          "city": "pfdib",
+          "zip": "95941",
+          "geo": [-56.79150866344571, 1.80446139536798]
+        },
+        "shipping": {
+          "city": "vghlqxzsh",
+          "zip": "35422",
+          "geo": [-59.46814295835793, 134.98899707570672]
+        },
+        "customer": {
+          "id": "e687dfe9-9be8-4b0a-8cc9-f5ef4035a4f5",
+          "home": {
+            "city": "klyaqguzqod",
+            "zip": "48308",
+            "geo": [-104.9681278411299, -14.304404156282544]
+          }
+        },
+        "lines": [
+          { "sku": "UCW-0888", "quantity": 3, "price": 67.48776277613716 },
+          { "sku": "BJT-9793", "quantity": 7, "price": 206.1755154287731 }
+        ],
+        "payment": { "method": "transfer", "iban": "TM6673218982" }
+      },
+      "seed -42": {
+        "billing": {
+          "city": "cjtbfilc",
+          "zip": "66701",
+          "geo": [-113.4291529096663, 27.964396700263023]
+        },
+        "shipping": {
+          "city": "bumdpqzdklj",
+          "zip": "42839",
+          "geo": [-128.90506734140217, -78.14972472377121]
+        },
+        "customer": {
+          "id": "c6b7d3e6-cedf-4edd-8ba5-c315c834b7d1",
+          "home": {
+            "city": "yu",
+            "zip": "99067",
+            "geo": [-104.43298297002912, -102.43922140449286]
+          }
+        },
+        "lines": [{ "sku": "WIE-7586", "quantity": 4, "price": 108.29778330013266 }],
+        "payment": { "method": "card", "last4": "1357" }
+      }
+    },
+    "nested/kitchen-sink": {
+      "seed 0": {
+        "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+        "email": "enfgfxg@mail.net",
+        "age": 35,
+        "score": 76.26098899636418,
+        "active": true,
+        "status": "invited",
+        "profile": {
+          "displayName": "atfwzonxi",
+          "bio": "kgcd",
+          "website": null,
+          "address": {
+            "city": "enphgufyg",
+            "zip": "61429",
+            "geo": [80.02299785614014, 146.19239369407296]
+          }
+        },
+        "tags": ["ut", "aunqdoma"],
+        "ratings": [67, 29, 25, 72],
+        "contact": { "kind": "phone", "number": "+1-532-252-9529" },
+        "nickname": "cruama"
+      },
+      "seed 42": {
+        "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+        "email": "wzhcfio@test.org",
+        "age": 23,
+        "score": 38.800427853129804,
+        "active": false,
+        "status": "active",
+        "profile": {
+          "displayName": "wjppckpbd",
+          "bio": "aglpqcsnqgwpnek",
+          "website": null,
+          "address": {
+            "city": "zv",
+            "zip": "06994",
+            "geo": [4.870784282684326, -61.62546705454588]
+          }
+        },
+        "tags": ["tyivkgdd", "yf"],
+        "ratings": [38, 94, 98, 22, 23],
+        "contact": { "kind": "phone", "number": "+1-234-104-5982" },
+        "nickname": "umox"
+      },
+      "seed 1700000000000": {
+        "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+        "email": "awqamnwq@example.com",
+        "age": 64,
+        "score": 59.3848614487797,
+        "active": true,
+        "status": "invited",
+        "profile": {
+          "displayName": "lhdyboz",
+          "bio": "iiwlzwecaohwlcrnoceiktparcakpoxacwjugnzc",
+          "website": "https://nmyki.com",
+          "address": {
+            "city": "fdc",
+            "zip": "07908",
+            "geo": [138.5063361749053, 90.30784643255174]
+          }
+        },
+        "tags": ["abjpvcnk", "ja"],
+        "ratings": [2, 48],
+        "contact": { "kind": "email", "address": "vonykznc@example.com" },
+        "nickname": "mvzluln"
+      },
+      "seed 9007199254740991": {
+        "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+        "email": "pxgmxk@test.org",
+        "age": 27,
+        "score": 17.513316497206688,
+        "active": true,
+        "status": "suspended",
+        "profile": {
+          "displayName": "saciykd",
+          "bio": "zfweqqumaonzfx",
+          "website": null,
+          "address": {
+            "city": "hfip",
+            "zip": "30610",
+            "geo": [53.288578474894166, -13.965053586289287]
+          }
+        },
+        "tags": ["sjnzhw", "vmpgi", "wov"],
+        "ratings": [6, 65, 22],
+        "contact": { "kind": "email", "address": "gbdsvh@mail.net" },
+        "nickname": "apvxbr"
+      },
+      "seed -42": {
+        "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+        "email": "sxym@test.org",
+        "age": 54,
+        "score": 60.012704716064036,
+        "active": true,
+        "status": "active",
+        "profile": {
+          "displayName": "rdlhv",
+          "bio": "rgwtdetmhqjviygorzraystyhkmosmbedu",
+          "website": "https://wgas.com",
+          "address": {
+            "city": "ibrrhizhkcpa",
+            "zip": "32841",
+            "geo": [67.04981208778918, 28.259643288329244]
+          }
+        },
+        "tags": ["bhufd", "qfcjav", "gyyn"],
+        "ratings": [56, 48, 85, 10],
+        "contact": { "kind": "email", "address": "azkcyzst@test.org" },
+        "nickname": "xi"
+      }
+    },
+    "scenario/happy-path": {
+      "seed 0": {
+        "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+        "email": "enfgfxg@mail.net",
+        "age": 35,
+        "score": 76.26098899636418,
+        "active": true,
+        "status": "invited",
+        "profile": {
+          "displayName": "atfwzonxi",
+          "bio": "kgcd",
+          "website": null,
+          "address": {
+            "city": "enphgufyg",
+            "zip": "61429",
+            "geo": [80.02299785614014, 146.19239369407296]
+          }
+        },
+        "tags": ["ut", "aunqdoma"],
+        "ratings": [67, 29, 25, 72],
+        "contact": { "kind": "phone", "number": "+1-532-252-9529" },
+        "nickname": "cruama"
+      },
+      "seed 42": {
+        "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+        "email": "wzhcfio@test.org",
+        "age": 23,
+        "score": 38.800427853129804,
+        "active": false,
+        "status": "active",
+        "profile": {
+          "displayName": "wjppckpbd",
+          "bio": "aglpqcsnqgwpnek",
+          "website": null,
+          "address": {
+            "city": "zv",
+            "zip": "06994",
+            "geo": [4.870784282684326, -61.62546705454588]
+          }
+        },
+        "tags": ["tyivkgdd", "yf"],
+        "ratings": [38, 94, 98, 22, 23],
+        "contact": { "kind": "phone", "number": "+1-234-104-5982" },
+        "nickname": "umox"
+      },
+      "seed 1700000000000": {
+        "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+        "email": "awqamnwq@example.com",
+        "age": 64,
+        "score": 59.3848614487797,
+        "active": true,
+        "status": "invited",
+        "profile": {
+          "displayName": "lhdyboz",
+          "bio": "iiwlzwecaohwlcrnoceiktparcakpoxacwjugnzc",
+          "website": "https://nmyki.com",
+          "address": {
+            "city": "fdc",
+            "zip": "07908",
+            "geo": [138.5063361749053, 90.30784643255174]
+          }
+        },
+        "tags": ["abjpvcnk", "ja"],
+        "ratings": [2, 48],
+        "contact": { "kind": "email", "address": "vonykznc@example.com" },
+        "nickname": "mvzluln"
+      },
+      "seed 9007199254740991": {
+        "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+        "email": "pxgmxk@test.org",
+        "age": 27,
+        "score": 17.513316497206688,
+        "active": true,
+        "status": "suspended",
+        "profile": {
+          "displayName": "saciykd",
+          "bio": "zfweqqumaonzfx",
+          "website": null,
+          "address": {
+            "city": "hfip",
+            "zip": "30610",
+            "geo": [53.288578474894166, -13.965053586289287]
+          }
+        },
+        "tags": ["sjnzhw", "vmpgi", "wov"],
+        "ratings": [6, 65, 22],
+        "contact": { "kind": "email", "address": "gbdsvh@mail.net" },
+        "nickname": "apvxbr"
+      },
+      "seed -42": {
+        "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+        "email": "sxym@test.org",
+        "age": 54,
+        "score": 60.012704716064036,
+        "active": true,
+        "status": "active",
+        "profile": {
+          "displayName": "rdlhv",
+          "bio": "rgwtdetmhqjviygorzraystyhkmosmbedu",
+          "website": "https://wgas.com",
+          "address": {
+            "city": "ibrrhizhkcpa",
+            "zip": "32841",
+            "geo": [67.04981208778918, 28.259643288329244]
+          }
+        },
+        "tags": ["bhufd", "qfcjav", "gyyn"],
+        "ratings": [56, 48, 85, 10],
+        "contact": { "kind": "email", "address": "azkcyzst@test.org" },
+        "nickname": "xi"
+      }
+    },
+    "scenario/empty-state": {
+      "seed 0": {
+        "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+        "email": "enfgfxg@mail.net",
+        "age": 35,
+        "score": 76.26098899636418,
+        "active": true,
+        "status": "invited",
+        "profile": {
+          "displayName": "atfwzonxi",
+          "website": null,
+          "address": { "city": "enphgufyg", "zip": "61429", "geo": [] }
+        },
+        "tags": [],
+        "ratings": [],
+        "contact": { "kind": "phone", "number": "+1-532-252-9529" }
+      },
+      "seed 42": {
+        "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+        "email": "wzhcfio@test.org",
+        "age": 23,
+        "score": 38.800427853129804,
+        "active": false,
+        "status": "active",
+        "profile": {
+          "displayName": "wjppckpbd",
+          "website": null,
+          "address": { "city": "zv", "zip": "06994", "geo": [] }
+        },
+        "tags": [],
+        "ratings": [],
+        "contact": { "kind": "phone", "number": "+1-234-104-5982" }
+      },
+      "seed 1700000000000": {
+        "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+        "email": "awqamnwq@example.com",
+        "age": 64,
+        "score": 59.3848614487797,
+        "active": true,
+        "status": "invited",
+        "profile": {
+          "displayName": "lhdyboz",
+          "website": "https://nmyki.com",
+          "address": { "city": "fdc", "zip": "07908", "geo": [] }
+        },
+        "tags": [],
+        "ratings": [],
+        "contact": { "kind": "email", "address": "vonykznc@example.com" }
+      },
+      "seed 9007199254740991": {
+        "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+        "email": "pxgmxk@test.org",
+        "age": 27,
+        "score": 17.513316497206688,
+        "active": true,
+        "status": "suspended",
+        "profile": {
+          "displayName": "saciykd",
+          "website": null,
+          "address": { "city": "hfip", "zip": "30610", "geo": [] }
+        },
+        "tags": [],
+        "ratings": [],
+        "contact": { "kind": "email", "address": "gbdsvh@mail.net" }
+      },
+      "seed -42": {
+        "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+        "email": "sxym@test.org",
+        "age": 54,
+        "score": 60.012704716064036,
+        "active": true,
+        "status": "active",
+        "profile": {
+          "displayName": "rdlhv",
+          "website": "https://wgas.com",
+          "address": { "city": "ibrrhizhkcpa", "zip": "32841", "geo": [] }
+        },
+        "tags": [],
+        "ratings": [],
+        "contact": { "kind": "email", "address": "azkcyzst@test.org" }
+      }
+    },
+    "scenario/boundary-min": {
+      "seed 0": {
+        "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+        "email": "enfgfxg@mail.net",
+        "age": 18,
+        "score": 0,
+        "active": true,
+        "status": "invited",
+        "profile": {
+          "displayName": "lat",
+          "bio": "",
+          "website": null,
+          "address": { "city": "re", "zip": "61429", "geo": [-180, -180] }
+        },
+        "tags": ["du"],
+        "ratings": [0, 0],
+        "contact": { "kind": "phone", "number": "+1-532-252-9529" },
+        "nickname": "nc"
+      },
+      "seed 42": {
+        "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+        "email": "wzhcfio@test.org",
+        "age": 18,
+        "score": 0,
+        "active": false,
+        "status": "active",
+        "profile": {
+          "displayName": "mwj",
+          "bio": "",
+          "website": null,
+          "address": { "city": "cz", "zip": "06994", "geo": [-180, -180] }
+        },
+        "tags": ["zt"],
+        "ratings": [0, 0],
+        "contact": { "kind": "phone", "number": "+1-234-104-5982" },
+        "nickname": "iu"
+      },
+      "seed 1700000000000": {
+        "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+        "email": "awqamnwq@example.com",
+        "age": 18,
+        "score": 0,
+        "active": true,
+        "status": "invited",
+        "profile": {
+          "displayName": "ilh",
+          "bio": "",
+          "website": "https://nmyki.com",
+          "address": { "city": "ef", "zip": "07908", "geo": [-180, -180] }
+        },
+        "tags": ["za"],
+        "ratings": [0, 0],
+        "contact": { "kind": "email", "address": "vonykznc@example.com" },
+        "nickname": "om"
+      },
+      "seed 9007199254740991": {
+        "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+        "email": "pxgmxk@test.org",
+        "age": 18,
+        "score": 0,
+        "active": true,
+        "status": "suspended",
+        "profile": {
+          "displayName": "jsa",
+          "bio": "",
+          "website": null,
+          "address": { "city": "fh", "zip": "30610", "geo": [-180, -180] }
+        },
+        "tags": ["rs"],
+        "ratings": [0, 0],
+        "contact": { "kind": "email", "address": "gbdsvh@mail.net" },
+        "nickname": "ma"
+      },
+      "seed -42": {
+        "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+        "email": "sxym@test.org",
+        "age": 18,
+        "score": 0,
+        "active": true,
+        "status": "active",
+        "profile": {
+          "displayName": "erd",
+          "bio": "",
+          "website": "https://wgas.com",
+          "address": { "city": "yi", "zip": "32841", "geo": [-180, -180] }
+        },
+        "tags": ["mb"],
+        "ratings": [0, 0],
+        "contact": { "kind": "email", "address": "azkcyzst@test.org" },
+        "nickname": "bx"
+      }
+    },
+    "scenario/boundary-max": {
+      "seed 0": {
+        "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+        "email": "enfgfxg@mail.net",
+        "age": 99,
+        "score": 100,
+        "active": true,
+        "status": "invited",
+        "profile": {
+          "displayName": "latfwzonxiydijxv",
+          "bio": "akgcdqtlxemjolnulapgpmjntjdarfajdhivcnyj",
+          "website": null,
+          "address": { "city": "renphgufygge", "zip": "61429", "geo": [180, 180] }
+        },
+        "tags": ["dutwpnym", "yaunqdom", "qthlkkae", "bxgtsuhk"],
+        "ratings": [100, 100, 100, 100, 100],
+        "contact": { "kind": "phone", "number": "+1-532-252-9529" },
+        "nickname": "ncruamarmz"
+      },
+      "seed 42": {
+        "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+        "email": "wzhcfio@test.org",
+        "age": 99,
+        "score": 100,
+        "active": false,
+        "status": "active",
+        "profile": {
+          "displayName": "mwjppckpbdgqvfwy",
+          "bio": "iaglpqcsnqgwpnekhpyodrsjhwjdbjtpcdtrokvt",
+          "website": null,
+          "address": { "city": "czvodzozoiub", "zip": "06994", "geo": [180, 180] }
+        },
+        "tags": ["ztyivkgd", "cyfdqroj", "kvcawwpl", "aykimuwr"],
+        "ratings": [100, 100, 100, 100, 100],
+        "contact": { "kind": "phone", "number": "+1-234-104-5982" },
+        "nickname": "iumoxviwov"
+      },
+      "seed 1700000000000": {
+        "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+        "email": "awqamnwq@example.com",
+        "age": 99,
+        "score": 100,
+        "active": true,
+        "status": "invited",
+        "profile": {
+          "displayName": "ilhdybozlxernefm",
+          "bio": "ziiwlzwecaohwlcrnoceiktparcakpoxacwjugnz",
+          "website": "https://nmyki.com",
+          "address": { "city": "efdcfiwtfdav", "zip": "07908", "geo": [180, 180] }
+        },
+        "tags": ["zabjpvcn", "djayufql", "cevrsezi", "jvnihbez"],
+        "ratings": [100, 100, 100, 100, 100],
+        "contact": { "kind": "email", "address": "vonykznc@example.com" },
+        "nickname": "omvzlulnlv"
+      },
+      "seed 9007199254740991": {
+        "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+        "email": "pxgmxk@test.org",
+        "age": 99,
+        "score": 100,
+        "active": true,
+        "status": "suspended",
+        "profile": {
+          "displayName": "jsaciykdqviyzkqo",
+          "bio": "hzfweqqumaonzfxcccqpdcnitnnhrmpspdogmoxz",
+          "website": null,
+          "address": { "city": "fhfipxfypqxv", "zip": "30610", "geo": [180, 180] }
+        },
+        "tags": ["rsjnzhwx", "mvmpgiqe", "ewovuxbm", "wowvdkan"],
+        "ratings": [100, 100, 100, 100, 100],
+        "contact": { "kind": "email", "address": "gbdsvh@mail.net" },
+        "nickname": "mapvxbrmxw"
+      },
+      "seed -42": {
+        "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+        "email": "sxym@test.org",
+        "age": 99,
+        "score": 100,
+        "active": true,
+        "status": "active",
+        "profile": {
+          "displayName": "erdlhvthexzupvoj",
+          "bio": "vrgwtdetmhqjviygorzraystyhkmosmbeduugpeu",
+          "website": "https://wgas.com",
+          "address": { "city": "yibrrhizhkcp", "zip": "32841", "geo": [180, 180] }
+        },
+        "tags": ["mbhufdgd", "qqfcjave", "igyyncfk", "eebsrdms"],
+        "ratings": [100, 100, 100, 100, 100],
+        "contact": { "kind": "email", "address": "azkcyzst@test.org" },
+        "nickname": "bxibvyqbqg"
+      }
+    },
+    "scenario/invalid": {
+      "seed 0": null,
+      "seed 42": null,
+      "seed 1700000000000": null,
+      "seed 9007199254740991": null,
+      "seed -42": null
+    },
+    "scenario/missing-subtree": {
+      "seed 0": {
+        "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+        "email": "enfgfxg@mail.net",
+        "age": 35,
+        "score": 76.26098899636418,
+        "active": true,
+        "status": "invited",
+        "profile": null,
+        "tags": ["ut", "aunqdoma"],
+        "ratings": [67, 29, 25, 72],
+        "contact": null,
+        "nickname": "cruama"
+      },
+      "seed 42": {
+        "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+        "email": "wzhcfio@test.org",
+        "age": 23,
+        "score": 38.800427853129804,
+        "active": false,
+        "status": "active",
+        "profile": null,
+        "tags": ["tyivkgdd", "yf"],
+        "ratings": [38, 94, 98, 22, 23],
+        "contact": null,
+        "nickname": "umox"
+      },
+      "seed 1700000000000": {
+        "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+        "email": "awqamnwq@example.com",
+        "age": 64,
+        "score": 59.3848614487797,
+        "active": true,
+        "status": "invited",
+        "profile": null,
+        "tags": ["abjpvcnk", "ja"],
+        "ratings": [2, 48],
+        "contact": null,
+        "nickname": "mvzluln"
+      },
+      "seed 9007199254740991": {
+        "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+        "email": "pxgmxk@test.org",
+        "age": 27,
+        "score": 17.513316497206688,
+        "active": true,
+        "status": "suspended",
+        "profile": null,
+        "tags": ["sjnzhw", "vmpgi", "wov"],
+        "ratings": [6, 65, 22],
+        "contact": null,
+        "nickname": "apvxbr"
+      },
+      "seed -42": {
+        "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+        "email": "sxym@test.org",
+        "age": 54,
+        "score": 60.012704716064036,
+        "active": true,
+        "status": "active",
+        "profile": null,
+        "tags": ["bhufd", "qfcjav", "gyyn"],
+        "ratings": [56, 48, 85, 10],
+        "contact": null,
+        "nickname": "xi"
+      }
+    },
+    "custom/field-generators": {
+      "seed 0": {
+        "id": "76674ff3-8f4f-4098-bfe9-94a739558cdd",
+        "email": "enfgfxg@mail.net",
+        "age": 35,
+        "score": 76.26098899636418,
+        "active": true,
+        "status": "invited",
+        "profile": {
+          "displayName": "user-latfwz",
+          "bio": "kgcd",
+          "website": null,
+          "address": {
+            "city": "enphgufyg",
+            "zip": "61429",
+            "geo": [71.42525472678244, -137.47940140776336]
+          }
+        },
+        "tags": ["tag-216", "tag-944"],
+        "ratings": [67, 29, 25, 72],
+        "contact": { "kind": "phone", "number": "+1-532-252-9529" },
+        "nickname": "cruama"
+      },
+      "seed 42": {
+        "id": "637cf352-52b8-485b-8ac7-d324e883bf5f",
+        "email": "wzhcfio@test.org",
+        "age": 23,
+        "score": 38.800427853129804,
+        "active": false,
+        "status": "invited",
+        "profile": {
+          "displayName": "user-mwjppc",
+          "bio": "aglpqcsnqgwpnek",
+          "website": null,
+          "address": {
+            "city": "zv",
+            "zip": "06994",
+            "geo": [25.12019877322018, -103.12949049286544]
+          }
+        },
+        "tags": ["tag-973", "tag-177"],
+        "ratings": [38, 94, 98, 22, 23],
+        "contact": { "kind": "phone", "number": "+1-234-104-5982" },
+        "nickname": "umox"
+      },
+      "seed 1700000000000": {
+        "id": "d44a6ae9-7155-427a-81f9-f95be69c5e5e",
+        "email": "awqamnwq@example.com",
+        "age": 64,
+        "score": 59.3848614487797,
+        "active": true,
+        "status": "invited",
+        "profile": {
+          "displayName": "user-ilhdyb",
+          "bio": "iiwlzwecaohwlcrnoceiktparcakpoxacwjugnzc",
+          "website": "https://nmyki.com",
+          "address": {
+            "city": "fdc",
+            "zip": "07908",
+            "geo": [59.66498026158661, -46.05414418503642]
+          }
+        },
+        "tags": ["tag-980", "tag-207"],
+        "ratings": [2, 48],
+        "contact": { "kind": "email", "address": "vonykznc@example.com" },
+        "nickname": "mvzluln"
+      },
+      "seed 9007199254740991": {
+        "id": "37391d73-1cfa-44ba-b621-53e583839d68",
+        "email": "pxgmxk@test.org",
+        "age": 27,
+        "score": 17.513316497206688,
+        "active": true,
+        "status": "suspended",
+        "profile": {
+          "displayName": "user-jsaciy",
+          "bio": "zfweqqumaonzfx",
+          "website": null,
+          "address": {
+            "city": "hfip",
+            "zip": "30610",
+            "geo": [61.433687224052846, 150.87627394124866]
+          }
+        },
+        "tags": ["tag-710", "tag-535", "tag-271"],
+        "ratings": [6, 65, 22],
+        "contact": { "kind": "email", "address": "gbdsvh@mail.net" },
+        "nickname": "apvxbr"
+      },
+      "seed -42": {
+        "id": "763d9dd3-901e-4ff0-bfb3-dd5167063ad3",
+        "email": "sxym@test.org",
+        "age": 54,
+        "score": 60.012704716064036,
+        "active": true,
+        "status": "invited",
+        "profile": {
+          "displayName": "user-erdlhv",
+          "bio": "rgwtdetmhqjviygorzraystyhkmosmbedu",
+          "website": "https://wgas.com",
+          "address": {
+            "city": "ibrrhizhkcpa",
+            "zip": "32841",
+            "geo": [-32.77039809152484, -168.0329585261643]
+          }
+        },
+        "tags": ["tag-522", "tag-682", "tag-404"],
+        "ratings": [56, 48, 85, 10],
+        "contact": { "kind": "email", "address": "azkcyzst@test.org" },
+        "nickname": "xi"
+      }
+    }
+  }
+}
