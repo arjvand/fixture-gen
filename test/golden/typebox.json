@@ -2312,37 +2312,37 @@
     "relational/order/czech-digraph": {
       "seed 0": {
         "people": [
-          { "id": "odw", "chief": "jjl", "deputy": "odw" },
-          { "id": "kus", "chief": "vry", "deputy": "kus" },
-          { "id": "jza", "chief": "qpm", "deputy": "jza" }
+          { "id": "odw", "chief": "kus", "deputy": "odw" },
+          { "id": "kus", "chief": "jza", "deputy": "kus" },
+          { "id": "jza", "chief": "odw", "deputy": "jza" }
         ]
       },
       "seed 42": {
         "people": [
-          { "id": "jvg", "chief": "lmt", "deputy": "jvg" },
-          { "id": "tzd", "chief": "uzd", "deputy": "tzd" },
-          { "id": "ydg", "chief": "ezu", "deputy": "ydg" }
+          { "id": "jvg", "chief": "ydg", "deputy": "jvg" },
+          { "id": "tzd", "chief": "jvg", "deputy": "tzd" },
+          { "id": "ydg", "chief": "tzd", "deputy": "ydg" }
         ]
       },
       "seed 1700000000000": {
         "people": [
-          { "id": "yyn", "chief": "gru", "deputy": "dkv" },
-          { "id": "dkv", "chief": "mld", "deputy": "ota" },
-          { "id": "ota", "chief": "xaq", "deputy": "yyn" }
+          { "id": "yyn", "chief": "yyn", "deputy": "dkv" },
+          { "id": "dkv", "chief": "dkv", "deputy": "ota" },
+          { "id": "ota", "chief": "ota", "deputy": "yyn" }
         ]
       },
       "seed 9007199254740991": {
         "people": [
-          { "id": "nyl", "chief": "nnj", "deputy": "pei" },
-          { "id": "pei", "chief": "hcj", "deputy": "tkz" },
-          { "id": "tkz", "chief": "tbb", "deputy": "nyl" }
+          { "id": "nyl", "chief": "nyl", "deputy": "pei" },
+          { "id": "pei", "chief": "pei", "deputy": "tkz" },
+          { "id": "tkz", "chief": "tkz", "deputy": "nyl" }
         ]
       },
       "seed -42": {
         "people": [
-          { "id": "zdh", "chief": "oxb", "deputy": "qhm" },
-          { "id": "qhm", "chief": "lut", "deputy": "gpz" },
-          { "id": "gpz", "chief": "yah", "deputy": "zdh" }
+          { "id": "zdh", "chief": "zdh", "deputy": "qhm" },
+          { "id": "qhm", "chief": "qhm", "deputy": "gpz" },
+          { "id": "gpz", "chief": "gpz", "deputy": "zdh" }
         ]
       }
     },
@@ -2479,6 +2479,43 @@
         "items": [
           { "id": "odz", "orderId": "smq", "orderedById": "smq" },
           { "id": "pog", "orderId": "kpb", "orderedById": "kpb" }
+        ]
+      }
+    },
+    "relational/order/czech-added-keys": {
+      "seed 0": {
+        "teams": [{ "id": "ggi" }, { "id": "gzn" }],
+        "people": [
+          { "id": "odw", "chief": "gzn", "deputy": "gzn" },
+          { "id": "kus", "chief": "ggi", "deputy": "ggi" }
+        ]
+      },
+      "seed 42": {
+        "teams": [{ "id": "clc" }, { "id": "ftt" }],
+        "people": [
+          { "id": "jvg", "chief": "ftt", "deputy": "ftt" },
+          { "id": "tzd", "chief": "clc", "deputy": "clc" }
+        ]
+      },
+      "seed 1700000000000": {
+        "teams": [{ "id": "xej" }, { "id": "qaf" }],
+        "people": [
+          { "id": "yyn", "chief": "qaf", "deputy": "qaf" },
+          { "id": "dkv", "chief": "xej", "deputy": "xej" }
+        ]
+      },
+      "seed 9007199254740991": {
+        "teams": [{ "id": "fzo" }, { "id": "jth" }],
+        "people": [
+          { "id": "nyl", "chief": "fzo", "deputy": "fzo" },
+          { "id": "pei", "chief": "jth", "deputy": "jth" }
+        ]
+      },
+      "seed -42": {
+        "teams": [{ "id": "jeb" }, { "id": "mnm" }],
+        "people": [
+          { "id": "zdh", "chief": "mnm", "deputy": "mnm" },
+          { "id": "qhm", "chief": "jeb", "deputy": "jeb" }
         ]
       }
     }

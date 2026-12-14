@@ -330,14 +330,16 @@ export function typeboxCases(api: Api, T: TypeBoxBuilder): GoldenCase[] {
 
   const key = () => T.String({ minLength: 3, maxLength: 3 })
 
-  // Relation maps in which the order of the relations shows in the output: one relation
-  // reads a column that another one writes, or both add a key that generation left out.
-  // The keys of each map sort differently by UTF-16 code unit than in some locale, so
-  // these cases only stay stable if the order never follows the locale of the machine.
+  // Relation maps in which the order of the relations shows in the output. A relation
+  // that reads a column another one fills runs after it, whatever the keys are called;
+  // relations that do not depend on each other run in the order of their keys by UTF-16
+  // code unit, which shows when both add a key that generation left out. The keys of each
+  // map sort differently by code unit than in some locale, so these cases only stay
+  // stable if the order never follows the locale of the machine.
   const relationOrder: GoldenCase[] = [
     {
-      // Czech and Slovak collation sort "ch" after "h", so "people.chief" would move
-      // behind "people.deputy".
+      // "people.chief" reads the column that "people.deputy" fills, so it runs second
+      // although its key sorts first.
       id: 'relational/order/czech-digraph',
       run: (seed) =>
         api.generateRelational(
@@ -400,6 +402,28 @@ export function typeboxCases(api: Api, T: TypeBoxBuilder): GoldenCase[] {
             scenario: 'empty-state',
             counts: { orders: 2, items: 2 },
             relations: { 'items.orderedById': 'orders.id', 'items.orderId': 'orders.id' },
+          },
+        ),
+    },
+    {
+      // The same with a pair that only a non-English locale reorders: Czech and Slovak
+      // collation sort "ch" after "h", so "people.chief" would move behind "people.deputy".
+      id: 'relational/order/czech-added-keys',
+      run: (seed) =>
+        api.generateRelational(
+          {
+            teams: T.Object({ id: key() }),
+            people: T.Object({
+              id: key(),
+              deputy: T.Optional(key()),
+              chief: T.Optional(key()),
+            }),
+          },
+          {
+            seed,
+            scenario: 'empty-state',
+            counts: { teams: 2, people: 2 },
+            relations: { 'people.deputy': 'teams.id', 'people.chief': 'teams.id' },
           },
         ),
     },

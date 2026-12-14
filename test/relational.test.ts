@@ -210,4 +210,75 @@ describe('generateRelational', () => {
       }
     })
   })
+
+  // A relation that reads a column another relation fills has to run after it, whatever
+  // the two keys are called. Until 1.5 the order was the sort order of the keys alone, so
+  // such a chain only resolved when the names happened to sort the right way round.
+  describe('relations that read a column another relation fills', () => {
+    const uuid = () => z.string().uuid()
+    const resolves = (rows: Array<Record<string, string>>, field: string) => {
+      const ids = new Set(rows.map((row) => row.id))
+      return rows.every((row) => ids.has(row[field] as string))
+    }
+
+    it.each([
+      // [table, column filled from id, column that reads it]: in each pair the reader's
+      // key sorts before the writer's, by code units, in English collation, or in both.
+      ['employees', 'managerId', 'approverId'],
+      ['items', 'aId', 'Zref'],
+      ['cats', 'parentId', 'ParentRef'],
+      ['nodes', 'parent_ref', 'parentId2'],
+      ['items', 'orderId', 'orderedById'],
+    ])('%s: %s is filled before %s reads it', (table, writer, reader) => {
+      const Row = z.object({ id: uuid(), [writer]: uuid(), [reader]: uuid() })
+      for (const seed of [0, 1, 7, 42]) {
+        const rows = generateRelational(
+          { [table]: Row },
+          {
+            seed,
+            counts: { [table]: 5 },
+            relations: {
+              [`${table}.${reader}`]: `${table}.${writer}`,
+              [`${table}.${writer}`]: `${table}.id`,
+            },
+          },
+        )[table] as Array<Record<string, string>>
+        expect(rows).toHaveLength(5)
+        expect(resolves(rows, writer), `${writer}, seed ${seed}`).toBe(true)
+        expect(resolves(rows, reader), `${reader}, seed ${seed}`).toBe(true)
+      }
+    })
+
+    it('follows a chain of three in dependency order', () => {
+      const Row = z.object({ id: uuid(), a: uuid(), b: uuid(), c: uuid() })
+      const { rows } = generateRelational(
+        { rows: Row },
+        {
+          seed: 3,
+          counts: { rows: 6 },
+          // Listed and named so that neither insertion order nor key order is the right one.
+          relations: { 'rows.a': 'rows.c', 'rows.c': 'rows.b', 'rows.b': 'rows.id' },
+        },
+      )
+      for (const field of ['a', 'b', 'c']) expect(resolves(rows, field), field).toBe(true)
+    })
+
+    it('does not depend on the order in which the relations are listed', () => {
+      const Row = z.object({ id: uuid(), managerId: uuid(), approverId: uuid() })
+      const run = (relations: Record<string, string>) =>
+        generateRelational({ staff: Row }, { seed: 11, counts: { staff: 4 }, relations })
+      expect(run({ 'staff.approverId': 'staff.managerId', 'staff.managerId': 'staff.id' })).toEqual(
+        run({ 'staff.managerId': 'staff.id', 'staff.approverId': 'staff.managerId' }),
+      )
+    })
+
+    it('still terminates when two relations read each other', () => {
+      const Row = z.object({ id: uuid(), a: uuid(), b: uuid() })
+      const { rows } = generateRelational(
+        { rows: Row },
+        { seed: 5, counts: { rows: 3 }, relations: { 'rows.a': 'rows.b', 'rows.b': 'rows.a' } },
+      )
+      expect(rows).toHaveLength(3)
+    })
+  })
 })

@@ -284,9 +284,25 @@ export function generateRelational(
   }
 
   for (const table of order) {
-    for (const relation of resolvedRelations) {
-      if (relation.parentTable !== table) continue
-      applyRelation(rowsByTable, relation, baseSeed)
+    // The relations that read from this table, in key order. One that reads a column
+    // which another of them still has to fill waits for it: with `nodes.parentId` taken
+    // from `nodes.id` and `nodes.rootId` taken from `nodes.parentId`, the second relation
+    // must see the parent ids the first one assigned, whichever key sorts first.
+    const pending = resolvedRelations.filter((relation) => relation.parentTable === table)
+    while (pending.length > 0) {
+      const ready = pending.findIndex(
+        (reader) =>
+          !pending.some(
+            (writer) =>
+              writer !== reader &&
+              writer.childTable === reader.parentTable &&
+              writer.childField === reader.parentField,
+          ),
+      )
+      // Nothing is ready only when relations read each other's columns in a circle.
+      // Then the first one in key order goes ahead.
+      const [next] = pending.splice(Math.max(ready, 0), 1)
+      if (next) applyRelation(rowsByTable, next, baseSeed)
     }
   }
 
