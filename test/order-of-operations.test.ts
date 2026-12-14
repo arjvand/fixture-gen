@@ -19,7 +19,8 @@ import type { GenerateOptions, RelationalOptions } from '../src/index'
 //   1. generation        a field generator (`generators`), else the schema-wide `generator`,
 //                        else the built-in engine, which a built-in scenario shapes
 //   2. `overrides`       call-site pins, merged over the generated record
-//   3. scenario patches  `defineScenario` scenarios, base first along an `extends` chain
+//   3. scenario patches  `defineScenario` scenarios, base first along an `extends` chain;
+//                        `overrides` are merged again afterwards, so they stay on top
 //   4. `refine`          once, on the finished record
 //
 // `generateMany` runs these steps for each record and then checks `unique`.
@@ -115,10 +116,10 @@ const adminScenarios: Array<[kind: string, define: () => void]> = [
   ],
 ]
 
-describe.each(entryPoints)('%s — refine sees what the scenario set (issue #6)', (_name, run) => {
+describe.each(entryPoints)('%s — scenario, overrides and refine', (_name, run) => {
   afterEach(() => clearScenarios())
 
-  it('without the scenario, the hook derives read-only permissions', () => {
+  it('without the scenario, the refine hook derives read-only permissions', () => {
     const { refine } = permissionsFromRole()
     for (const account of run({ seed: 1, refine })) {
       expect(account.role).not.toBe('admin')
@@ -126,7 +127,7 @@ describe.each(entryPoints)('%s — refine sees what the scenario set (issue #6)'
     }
   })
 
-  it.each(adminScenarios)('when the role is set by %s', (_kind, define) => {
+  it.each(adminScenarios)('refine sees the role set by %s (issue #6)', (_kind, define) => {
     define()
     const patched = run({ seed: 1, scenario: 'admin' })
     const { refine, received } = permissionsFromRole()
@@ -140,6 +141,19 @@ describe.each(entryPoints)('%s — refine sees what the scenario set (issue #6)'
       patched.map((account) => ({ ...account, permissions: ADMIN_PERMISSIONS })),
     )
     for (const account of refined) expect(AccountSchema.parse(account)).toEqual(account)
+  })
+
+  it('call-site overrides win over the scenario, and refine sees them', () => {
+    defineScenario('admin', { role: 'admin' })
+    const { refine, received } = permissionsFromRole()
+    const accounts = run({ seed: 1, scenario: 'admin', overrides: { role: 'guest' }, refine })
+
+    expect(received).toHaveLength(accounts.length)
+    for (const account of received) expect(account.role).toBe('guest')
+    for (const account of accounts) {
+      expect(account.role).toBe('guest')
+      expect(account.permissions).toEqual(['read'])
+    }
   })
 })
 
@@ -170,33 +184,37 @@ describe('order of operations for one record', () => {
   it('lets each step replace what the steps before it wrote', () => {
     // Each step writes its own name into its own field and into the field of every
     // later step, so every field ends up naming the last step that wrote to it.
+    // `overrides` come after the scenarios here: they are merged again once the
+    // scenario patches are in.
     //
     //   field       written by                                  last writer
     //   engine      engine                                      engine
     //   schemaWide  engine, generator                           generator
     //   perField    engine, generator, generators               generators
-    //   pinned      …, generators, overrides                    overrides
-    //   base        …, overrides, base scenario                 base scenario
+    //   base        …, generators, base scenario                base scenario
     //   derived     …, base scenario, derived scenario          derived scenario
-    //   refined     …, derived scenario, refine                 refine
+    //   pinned      …, derived scenario, overrides              overrides
+    //   refined     …, overrides, refine                        refine
     const Steps = z.object({
       engine: z.string(),
       schemaWide: z.string(),
       perField: z.string(),
-      pinned: z.string(),
       base: z.string(),
       derived: z.string(),
+      pinned: z.string(),
       refined: z.string(),
     })
     const fromGenerators = () => 'generators'
     defineScenario('base', {
       base: 'base scenario',
       derived: 'base scenario',
+      pinned: 'base scenario',
       refined: 'base scenario',
     })
     defineScenario('derived', {
       extends: 'base',
       derived: 'derived scenario',
+      pinned: 'derived scenario',
       refined: 'derived scenario',
     })
 
@@ -207,17 +225,12 @@ describe('order of operations for one record', () => {
         pathKey === '' || pathKey === 'engine' ? undefined : 'generator',
       generators: {
         perField: fromGenerators,
-        pinned: fromGenerators,
         base: fromGenerators,
         derived: fromGenerators,
+        pinned: fromGenerators,
         refined: fromGenerators,
       },
-      overrides: {
-        pinned: 'overrides',
-        base: 'overrides',
-        derived: 'overrides',
-        refined: 'overrides',
-      },
+      overrides: { pinned: 'overrides', refined: 'overrides' },
       refine: () => ({ refined: 'refine' }),
     })
 
@@ -225,9 +238,9 @@ describe('order of operations for one record', () => {
       engine: generate(Steps, { seed: 1 }).engine,
       schemaWide: 'generator',
       perField: 'generators',
-      pinned: 'overrides',
       base: 'base scenario',
       derived: 'derived scenario',
+      pinned: 'overrides',
       refined: 'refine',
     })
   })
@@ -279,17 +292,76 @@ describe('order of operations for one record', () => {
     expect(result).toEqual({ ...generated, status: 'approved', reviewer: 'Grace' })
   })
 
-  it('a scenario patch replaces a call-site override of the same field', () => {
+  describe('call-site overrides stay on top of scenario patches', () => {
     const UserSchema = z.object({ role: z.string(), active: z.boolean(), name: z.string() })
-    defineScenario('admin-user', { role: 'admin', active: true })
+    type User = z.infer<typeof UserSchema>
 
-    const result = generate(UserSchema, {
-      seed: 1,
-      scenario: 'admin-user',
-      overrides: { role: 'guest', name: 'Ada' },
+    it('they win over an overrides-object scenario that sets the same field', () => {
+      defineScenario('admin-user', { role: 'admin', active: true })
+
+      const result = generate(UserSchema, {
+        seed: 1,
+        scenario: 'admin-user',
+        overrides: { role: 'guest', name: 'Ada' },
+      })
+
+      expect(result).toEqual({ role: 'guest', active: true, name: 'Ada' })
     })
 
-    expect(result).toEqual({ role: 'admin', active: true, name: 'Ada' })
+    it('they win over a factory scenario, which still receives them', () => {
+      const received: User[] = []
+      defineScenario<User>('admin-user', (user) => {
+        received.push({ ...user })
+        return { ...user, role: 'admin', active: true }
+      })
+
+      const result = generate(UserSchema, {
+        seed: 1,
+        scenario: 'admin-user',
+        overrides: { role: 'guest', name: 'Ada' },
+      })
+
+      expect(received).toEqual([{ role: 'guest', active: expect.any(Boolean), name: 'Ada' }])
+      expect(result).toEqual({ role: 'guest', active: true, name: 'Ada' })
+    })
+
+    it('they survive a factory that builds a new record', () => {
+      defineScenario<User>('placeholder', () => ({ role: 'none', active: false, name: 'nobody' }))
+
+      const result = generate(UserSchema, {
+        seed: 1,
+        scenario: 'placeholder',
+        overrides: { name: 'Ada' },
+      })
+
+      expect(result).toEqual({ role: 'none', active: false, name: 'Ada' })
+    })
+
+    it('they win over every scenario of an extends chain', () => {
+      defineScenario<User>('member', (user) => ({ ...user, role: 'member' }))
+      defineScenario('admin-user', { extends: 'member', role: 'admin', active: true })
+      defineScenario('super-admin', { extends: 'admin-user', role: 'super-admin' })
+
+      const result = generate(UserSchema, {
+        seed: 1,
+        scenario: 'super-admin',
+        overrides: { role: 'guest', name: 'Ada' },
+      })
+
+      expect(result).toEqual({ role: 'guest', active: true, name: 'Ada' })
+    })
+
+    it('an undefined override leaves the scenario value in place', () => {
+      defineScenario('admin-user', { role: 'admin', active: true })
+
+      const result = generate(UserSchema, {
+        seed: 1,
+        scenario: 'admin-user',
+        overrides: { role: undefined, name: 'Ada' },
+      })
+
+      expect(result).toEqual({ role: 'admin', active: true, name: 'Ada' })
+    })
   })
 
   describe('refine runs once, last, on the finished record', () => {

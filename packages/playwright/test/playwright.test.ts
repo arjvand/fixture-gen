@@ -301,4 +301,29 @@ describe('scenario and refine options', () => {
 
     expect(factory({ region: 'eu' })).toEqual({ role: 'admin', region: 'eu', label: 'admin@eu' })
   })
+
+  it('fixtureFactory: base overrides take precedence over the scenario', async () => {
+    defineScenario('admin', { role: 'admin', region: 'us' })
+    const account = await runFixture(
+      fixtureFactory(AccountSchema, {
+        seed: 1,
+        scenario: 'admin',
+        overrides: { role: 'guest' },
+        refine: labelFromRole,
+      }),
+    )
+
+    expect(account).toEqual({ role: 'guest', region: 'us', label: 'guest@us' })
+  })
+
+  it('createFactory: per-call overrides take precedence over the scenario', () => {
+    defineScenario('admin', { role: 'admin', region: 'us' })
+    const factory = createFactory(AccountSchema, {
+      seed: 1,
+      scenario: 'admin',
+      refine: labelFromRole,
+    })
+
+    expect(factory({ role: 'guest' })).toEqual({ role: 'guest', region: 'us', label: 'guest@us' })
+  })
 })

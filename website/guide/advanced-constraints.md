@@ -108,7 +108,7 @@ const products = generateMany(ProductSchema, 100, {
 
 1. The record is generated: custom `generators` / `generator`, else the built-in engine, which a built-in scenario shapes.
 2. `overrides` are merged over it.
-3. The patches of a `defineScenario` scenario are applied, base scenario first.
+3. The patches of a `defineScenario` scenario are applied, base scenario first, and `overrides` are merged again on top.
 4. `refine` runs once, on the finished record.
 
 So the hook sees the values that `overrides` and scenarios set, and what it returns replaces them:
