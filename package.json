@@ -63,7 +63,7 @@
     "size": "size-limit",
     "check": "npm run lint && npm run typecheck --workspaces --include-workspace-root && npm run build --workspaces --include-workspace-root && npm run size && npm run test:runtime && npm test",
     "changeset": "changeset",
-    "version-packages": "changeset version"
+    "version-packages": "changeset version && node scripts/sync-version.mjs && biome format --write ."
   },
   "size-limit": [
     {
