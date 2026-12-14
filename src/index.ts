@@ -22,4 +22,4 @@ export type { OpenAPIObject } from './openapi'
 export { mergeOverrides } from './merge-overrides'
 
 /** Package version marker. */
-export const VERSION = '1.4.1'
+export const VERSION = '1.5.0'

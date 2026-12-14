@@ -1,0 +1,17 @@
+# fixture-gen
+
+## 1.5.0
+
+### Minor Changes
+
+- `generateFromJsonSchema` generates values that satisfy the schema, not only its `type` and `properties`. Newly read: `if` / `then` / `else`, `not`, `multipleOf`, `minProperties` / `maxProperties`, `additionalProperties` and `unevaluatedProperties` with a schema, `propertyNames`, `dependentRequired` / `dependentSchemas`, `contains` / `minContains` / `maxContains`, `unevaluatedItems` and boolean schemas. `allOf` merges members of any kind instead of dropping the parent object, a `oneOf` value matches exactly one branch, `patternProperties` keys match their pattern, and `date-time` and `time` strings are valid. Where a schema leaves a decision (a branch, a condition, a `not`), the value is checked before it is returned, with further attempts if it is not valid. `generateFromOpenApi` reads the same keywords. A fixture that was valid keeps its value for a given seed unless its schema uses a keyword that was ignored before. (#9, #10, #12, #13)
+- `generateFromJsonSchema` has two new options. `schemas` registers other documents, so that a `$ref` such as `common.schema.json#/$defs/id` resolves in that document and never in a local `$defs` entry of the same name. `strict` throws on an unsupported keyword, an unresolved `$ref` or a value that does not satisfy the schema, and names the place. Without `strict`, an unresolved `$ref` is reported with `console.warn`. `$ref: "#"`, `$id`, `$anchor` and JSON Pointers into any part of a document resolve, and keywords next to a `$ref` apply. New exported types: `JsonSchemaGenerateOptions`, `JSONSchemaInput` and `DynamicNodeContext`; `IntrospectedNode` has a new `dynamic` kind. (#11, #13)
+
+### Patch Changes
+
+- `fixture-gen diff` no longer reports drift for unchanged array, tuple and date fields, which made it fail for every schema that has one. A change inside an array is reported for the element, as `tags.1` or `items.0.price`, also with `--format json`.
+- `fixture-gen watch` keeps working after an editor saves by replacing the file, reports each save once, reloads CommonJS schema files, recovers from an invalid file, and exits with code 1 when the directory of the schema file is removed. (#8)
+- A custom generator that returns `undefined` passes to the next generator for every field. Optional, null, set and `any` fields used to be dropped when a schema-wide `generator` did not handle them.
+- Call-site `overrides` win over a scenario from `defineScenario` that sets the same field, as documented; the scenario used to replace them. This includes per-call overrides of the Vitest, Jest and Playwright factories. The order of operations (generate, `overrides`, scenario, `refine`) is documented and covered by tests for every entry point. (#6)
+- Fix values outside their constraints, for every validator: a `pattern` next to `minLength` / `maxLength` (`z.string().min(6).regex(/^[a-c]+$/)`), a pattern with a lookahead, a number or integer with only a negative maximum (`z.number().negative()` threw), a `maxLength` below 4, `maxItems: 0`, and base64 strings with `===` padding. Values that met their constraints before stay the same for a given seed.
+- `generateRelational` gives the same result on every machine: the order of relations followed the locale of the host. Relations are also applied in dependency order, so a relation that reads a column another one fills (`employees.approverId` from `employees.managerId`) always gets an existing key. (#3)
