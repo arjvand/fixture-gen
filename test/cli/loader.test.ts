@@ -1,5 +1,7 @@
-import { resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { loadSchema } from '../../src/cli/loader'
 
 describe('loadSchema', () => {
@@ -23,5 +25,51 @@ describe('loadSchema', () => {
     const b = await loadSchema(resolve('test/cli/fixtures/simple.js'), true)
     expect(a).toBeDefined()
     expect(b).toBeDefined()
+  })
+})
+
+describe('loadSchema with cacheBust on a file that changes', () => {
+  let dir: string
+  let file: string
+
+  beforeEach(() => {
+    dir = mkdtempSync(join(tmpdir(), 'fg-loader-'))
+    file = join(dir, 'schema.mjs')
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+    rmSync(dir, { recursive: true, force: true })
+  })
+
+  it('returns what the file exports now, not what it exported at the first load', async () => {
+    writeFileSync(file, 'export default { version: 1 }\n')
+    expect(await loadSchema(file)).toEqual({ version: 1 })
+
+    writeFileSync(file, 'export default { version: 2 }\n')
+    expect(await loadSchema(file, true)).toEqual({ version: 2 })
+
+    writeFileSync(file, 'export const schema = { version: 3 }\n')
+    expect(await loadSchema(file, true)).toEqual({ version: 3 })
+  })
+
+  it('returns fresh contents for two loads within the same millisecond', async () => {
+    vi.spyOn(Date, 'now').mockReturnValue(1_700_000_000_000)
+
+    writeFileSync(file, 'export default { version: 1 }\n')
+    expect(await loadSchema(file, true)).toEqual({ version: 1 })
+
+    writeFileSync(file, 'export default { version: 2 }\n')
+    expect(await loadSchema(file, true)).toEqual({ version: 2 })
+  })
+
+  it('reports a file that has lost its schema export', async () => {
+    writeFileSync(file, 'export default { version: 1 }\n')
+    await loadSchema(file)
+
+    writeFileSync(file, 'export const notASchema = 1\n')
+    await expect(loadSchema(file, true)).rejects.toThrow(
+      `No default or named 'schema' export found in ${file}`,
+    )
   })
 })
