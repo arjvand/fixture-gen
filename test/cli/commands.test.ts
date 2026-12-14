@@ -6,9 +6,10 @@ import { runDiff } from '../../src/cli/commands/diff'
 import { runGenerate } from '../../src/cli/commands/generate'
 import { runSnapshot } from '../../src/cli/commands/snapshot'
 import { runWatch } from '../../src/cli/commands/watch'
-import { snapshotPath, writeSnapshot } from '../../src/cli/snapshots'
+import { readSnapshot, snapshotPath, writeSnapshot } from '../../src/cli/snapshots'
 
 const SIMPLE_SCHEMA = resolve('test/cli/fixtures/simple.js')
+const COLLECTIONS_SCHEMA = resolve('test/cli/fixtures/collections.js')
 
 describe('generate command', () => {
   it('returns JSON output for a valid schema', async () => {
@@ -150,6 +151,67 @@ describe('diff command', () => {
     expect(parsed).toHaveProperty('changed')
     expect(parsed).toHaveProperty('added')
     expect(parsed).toHaveProperty('removed')
+  })
+
+  it('exits 0 right after a snapshot of a schema with array, tuple and date fields', async () => {
+    await runSnapshot([COLLECTIONS_SCHEMA, '--dir', tmpDir, '--seed', '1'])
+    const stored = readSnapshot(snapshotPath(tmpDir, COLLECTIONS_SCHEMA, undefined, 1))
+    expect(stored).toMatchObject({
+      tags: [expect.any(String), expect.any(String), expect.any(String)],
+      pair: [expect.any(String), expect.any(Number)],
+      createdAt: expect.stringMatching(/^\d{4}-\d{2}-\d{2}T/),
+      items: [{ sku: expect.any(String) }, { sku: expect.any(String) }],
+    })
+
+    const { exitCode, output } = await runDiff([COLLECTIONS_SCHEMA, '--dir', tmpDir, '--seed', '1'])
+    expect(output).toBe('No drift detected.')
+    expect(exitCode).toBe(0)
+  })
+
+  it('reports a change inside an array once, at the path of the element', async () => {
+    await runSnapshot([COLLECTIONS_SCHEMA, '--dir', tmpDir, '--seed', '1'])
+    const snapFile = snapshotPath(tmpDir, COLLECTIONS_SCHEMA, undefined, 1)
+    const stored = readSnapshot(snapFile) as {
+      tags: string[]
+      items: Array<{ sku: string; price: number }>
+    }
+    const tag = stored.tags[1]
+    const price = stored.items[1]?.price
+    writeSnapshot(snapFile, {
+      ...stored,
+      tags: [stored.tags[0], 'stale-tag', stored.tags[2]],
+      items: [stored.items[0], { ...stored.items[1], price: -1 }],
+    })
+
+    const { exitCode, output } = await runDiff([COLLECTIONS_SCHEMA, '--dir', tmpDir, '--seed', '1'])
+    expect(exitCode).toBe(1)
+    expect(output.split('\n')).toEqual([
+      `~ tags.1: "stale-tag" → ${JSON.stringify(tag)}`,
+      `~ items.1.price: -1 → ${JSON.stringify(price)}`,
+    ])
+  })
+
+  it('--format json reports array changes with index paths', async () => {
+    await runSnapshot([COLLECTIONS_SCHEMA, '--dir', tmpDir, '--seed', '1'])
+    const snapFile = snapshotPath(tmpDir, COLLECTIONS_SCHEMA, undefined, 1)
+    const stored = readSnapshot(snapFile) as { tags: string[] }
+    writeSnapshot(snapFile, { ...stored, tags: [...stored.tags.slice(0, 2), 'stale-tag', 'extra'] })
+
+    const { exitCode, output } = await runDiff([
+      COLLECTIONS_SCHEMA,
+      '--dir',
+      tmpDir,
+      '--seed',
+      '1',
+      '--format',
+      'json',
+    ])
+    expect(exitCode).toBe(1)
+    expect(JSON.parse(output)).toEqual({
+      changed: [{ path: 'tags.2', from: 'stale-tag', to: stored.tags[2] }],
+      added: [],
+      removed: [{ path: 'tags.3', from: 'extra' }],
+    })
   })
 
   it('exits with code 1 when no schema file provided', async () => {
