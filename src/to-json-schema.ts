@@ -1,6 +1,6 @@
 import type { IntrospectedNode, NumberConstraints } from './introspect'
 import { introspect } from './introspect'
-import type { JSONSchema } from './introspect/json-schema'
+import type { JSONSchema } from './json-schema'
 
 const TYPEBOX_KIND = 'Symbol(TypeBox.Kind)'
 

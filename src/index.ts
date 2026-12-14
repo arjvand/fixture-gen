@@ -13,9 +13,10 @@ export type { BuiltinScenario, ScenarioName } from './scenario'
 
 // Phase 10 — JSON Schema & OpenAPI bridge
 export { generateFromJsonSchema } from './json-schema'
+export type { JSONSchema, JsonSchemaGenerateOptions } from './json-schema'
+export type { JSONSchemaInput } from './introspect/json-schema'
 export { generateFromOpenApi } from './openapi'
 export { toJsonSchema } from './to-json-schema'
-export type { JSONSchema } from './introspect/json-schema'
 export type { OpenAPIObject } from './openapi'
 
 export { mergeOverrides } from './merge-overrides'
