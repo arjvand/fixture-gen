@@ -38,7 +38,8 @@ jobs:
 
       - name: Consume changesets and bump versions
         if: steps.changesets.outputs.found == 'true'
-        run: npx changeset version
+        # Not `changeset version` alone: that leaves the VERSION constant in src/index.ts behind.
+        run: npm run version-packages
 
       - name: Check for packages needing publish
         id: publish
