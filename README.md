@@ -313,6 +313,28 @@ const user = generate(User, {
 })
 ```
 
+### Verified on every machine and runtime
+
+“Same seed, same output” also holds across machines, and that is tested rather than assumed. A catalogue of schemas, options and seeds is committed together with the fixtures it produces ([`test/golden/`](./test/golden)), and every CI run has to reproduce them exactly:
+
+| What varies | What CI runs |
+| --- | --- |
+| Operating system | Linux, macOS and Windows |
+| Node.js version | 18, 20, 22 and 24, on each of them |
+| JavaScript engine | V8 (Node.js, Deno), JavaScriptCore (Bun) and an edge runtime VM |
+| Locale and time zone | Node.js a second time, under `LC_ALL=cs_CZ.UTF-8 TZ=Asia/Tehran` |
+
+The first two rows use schemas from all four validators. The last two run against the built package, with the part of the catalogue that needs no validator: TypeBox, JSON Schema and OpenAPI.
+
+Run the same checks in a clone of this repository:
+
+```bash
+npx vitest run test/determinism.test.ts   # compare with the golden files (all four validators)
+npm run build && npm run test:runtime     # the built package under Node.js, Bun, Deno and the edge VM
+```
+
+Within one version of `fixture-gen`, the same schema, options and seed give the same fixture everywhere. Across versions that is not promised: output for a given seed can change in a release that changes generation logic, so review your snapshots when you upgrade. The [determinism guide](https://arjvand.github.io/fixture-gen/guide/determinism) lists what the catalogue covers and what is and is not promised.
+
 ## Scenario-first generation
 
 Pass a `scenario` to get named, intent-bearing test data instead of random values:
@@ -602,7 +624,26 @@ afterEach(() => clearScenarios())
 
 ## Supported runtimes
 
-Node.js · Bun · Deno · edge runtimes (Cloudflare Workers, Vercel Edge, etc.). Ships ESM with type definitions; no native bindings.
+Node.js 18+ · Bun · Deno · edge runtimes (Cloudflare Workers, Vercel Edge, etc.). Ships ESM with type definitions; no native bindings.
+
+CI imports the built package in each runtime, checks its exports, and makes it reproduce the golden fixtures that need no validator (see [Deterministic generation](#deterministic-generation)):
+
+| Runtime | How it is tested |
+| --- | --- |
+| Node.js | Golden fixtures on Node.js 18, 20, 22 and 24 on Linux, macOS and Windows; the built package on Node.js 20 |
+| Bun | The built package, resolved through `node_modules` |
+| Deno | The built package twice: resolved through `node_modules`, and `dist/index.js` imported by path with no `--allow-*` permission |
+| Edge | The built package bundled into `@edge-runtime/vm`, Vercel's Edge Runtime emulated on Node.js |
+
+Cloudflare Workers is not part of CI. Generation needs nothing from the host (the Deno run without permissions shows it touches no file system, network or environment), but only the runtimes in the table are tested.
+
+Run the runtime tests yourself after a build:
+
+```bash
+npm run build
+npm run test:runtime                             # every installed runtime; a missing one is reported as skipped
+RUNTIME_SMOKE_TARGET=deno npm run test:runtime   # one of node, bun, deno, edge; a missing runtime is an error
+```
 
 ## CLI quick-start
 
