@@ -163,3 +163,63 @@ describe('generate — regex pattern constraints', () => {
     expect(a).not.toBe(b)
   })
 })
+
+describe('generate — one-sided and tight bounds', () => {
+  const SEEDS = Array.from({ length: 25 }, (_, seed) => seed)
+  const SCENARIOS = [undefined, 'boundary-min', 'boundary-max'] as const
+
+  const expectAllValid = (schema: StandardSchemaV1, label: string) => {
+    for (const scenario of SCENARIOS) {
+      for (const seed of SEEDS) {
+        const value = generate(schema, { seed, scenario })
+        expect(validates(schema, value), `${label}, seed ${seed}, ${scenario}: ${value}`).toBe(true)
+      }
+    }
+  }
+
+  it('number with only an upper bound below zero', () => {
+    expectAllValid(z.number().max(-5), 'max(-5)')
+    expectAllValid(z.number().negative(), 'negative()')
+    expectAllValid(z.number().lt(-0.5), 'lt(-0.5)')
+  })
+
+  it('integer with only an upper bound below zero', () => {
+    expectAllValid(z.number().int().max(-1), 'int max(-1)')
+    expectAllValid(z.number().int().negative(), 'int negative()')
+    expectAllValid(z.number().int().lt(-10), 'int lt(-10)')
+  })
+
+  it('keeps starting at zero when the upper bound is not negative', () => {
+    for (const seed of SEEDS) {
+      const value = generate(z.number().int().max(3), { seed })
+      expect(value).toBeGreaterThanOrEqual(0)
+      expect(value).toBeLessThanOrEqual(3)
+    }
+  })
+
+  it('string with maxLength below the default minimum length', () => {
+    for (const max of [0, 1, 2, 3]) {
+      const schema = z.string().max(max)
+      for (const seed of SEEDS) {
+        const value = generate(schema, { seed })
+        expect(value.length, `max(${max}), seed ${seed}`).toBeLessThanOrEqual(max)
+        expect(validates(schema, value)).toBe(true)
+      }
+    }
+  })
+
+  it('array with a maximum of zero or one item and no minimum', () => {
+    for (const seed of SEEDS) {
+      expect(generate(z.array(z.string()).max(0), { seed })).toEqual([])
+      expect(generate(z.array(z.string()).max(1), { seed }).length).toBe(1)
+    }
+  })
+
+  it('base64 strings are valid for every generated length', () => {
+    const schema = z.string().base64()
+    for (let seed = 0; seed < 200; seed++) {
+      const value = generate(schema, { seed })
+      expect(validates(schema, value), `seed ${seed}: ${value}`).toBe(true)
+    }
+  })
+})

@@ -31,38 +31,13 @@ export function generateBuiltinValue(
       return generateString(node.constraints, prng)
     }
     case 'number': {
-      if (scenario === 'boundary-min') {
-        const c = node.constraints
-        if (c?.min !== undefined) return c.minInclusive === false ? c.min + 1e-9 : c.min
-        return 0
-      }
-      if (scenario === 'boundary-max') {
-        const c = node.constraints
-        const lo = c?.min !== undefined ? (c.minInclusive === false ? c.min + 1e-9 : c.min) : 0
-        if (c?.max !== undefined) return c.maxInclusive === false ? c.max - 1e-9 : c.max
-        return lo + 1000
-      }
+      if (scenario === 'boundary-min') return numberRange(node.constraints)[0]
+      if (scenario === 'boundary-max') return numberRange(node.constraints)[1]
       return generateNumber(node.constraints, prng)
     }
     case 'integer': {
-      if (scenario === 'boundary-min') {
-        const c = node.constraints
-        if (c?.min !== undefined)
-          return c.minInclusive === false ? Math.floor(c.min) + 1 : Math.ceil(c.min)
-        return 0
-      }
-      if (scenario === 'boundary-max') {
-        const c = node.constraints
-        const lo =
-          c?.min !== undefined
-            ? c.minInclusive === false
-              ? Math.floor(c.min) + 1
-              : Math.ceil(c.min)
-            : 0
-        if (c?.max !== undefined)
-          return c.maxInclusive === false ? Math.ceil(c.max) - 1 : Math.floor(c.max)
-        return lo + 1000
-      }
+      if (scenario === 'boundary-min') return integerRange(node.constraints)[0]
+      if (scenario === 'boundary-max') return integerRange(node.constraints)[1]
       return generateInteger(node.constraints, prng)
     }
     case 'boolean':
@@ -92,9 +67,7 @@ export function generateBuiltinValue(
         const length = node.constraints?.maxLength ?? Math.max(min, 3)
         return generateArrayItems(node, length, path, generateChild, node.constraints?.uniqueItems)
       }
-      const min = node.constraints?.minLength ?? 1
-      const max = node.constraints?.maxLength ?? Math.max(min, 3)
-      const length = prng.int(min, max)
+      const length = defaultLength(node.constraints, prng)
       return generateArrayItems(node, length, path, generateChild, node.constraints?.uniqueItems)
     }
     case 'set': {
@@ -112,9 +85,7 @@ export function generateBuiltinValue(
           generateArrayItems(node, length, path, generateChild, node.constraints?.uniqueItems),
         )
       }
-      const min = node.constraints?.minLength ?? 1
-      const max = node.constraints?.maxLength ?? Math.max(min, 3)
-      const length = prng.int(min, max)
+      const length = defaultLength(node.constraints, prng)
       return new Set(
         generateArrayItems(node, length, path, generateChild, node.constraints?.uniqueItems),
       )
@@ -202,7 +173,10 @@ function generateString(constraints: StringConstraints | undefined, prng: Prng):
         const b64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
         const len = prng.int(4, 16)
         let out = ''
-        for (let i = 0; i < len; i++) out += b64[prng.int(0, b64.length - 1)] ?? 'A'
+        // 4n + 1 characters cannot be padded to valid base64, so draw one more.
+        for (let i = 0; i < len + (len % 4 === 1 ? 1 : 0); i++) {
+          out += b64[prng.int(0, b64.length - 1)] ?? 'A'
+        }
         const pad = (4 - (out.length % 4)) % 4
         return out + '='.repeat(pad)
       }
@@ -210,7 +184,8 @@ function generateString(constraints: StringConstraints | undefined, prng: Prng):
         return (['😀', '🎉', '🔥', '✨', '🌟'] as const)[prng.int(0, 4)] ?? '😀'
     }
   }
-  const min = constraints?.minLength ?? 4
+  // Default to at least 4 characters, unless `maxLength` leaves room for fewer.
+  const min = constraints?.minLength ?? Math.min(4, constraints?.maxLength ?? 4)
   const max = constraints?.maxLength ?? Math.max(min, 12)
   return prng.string(prng.int(min, max))
 }
@@ -512,6 +487,16 @@ function generateIpv6(prng: Prng): string {
   return `${p()}:${p()}:${p()}:${p()}:${p()}:${p()}:${p()}:${p()}`
 }
 
+/** Item count for an array or set: at least one by default, unless `maxLength` is 0. */
+function defaultLength(
+  constraints: { minLength?: number; maxLength?: number } | undefined,
+  prng: Prng,
+): number {
+  const min = constraints?.minLength ?? Math.min(1, constraints?.maxLength ?? 1)
+  const max = constraints?.maxLength ?? Math.max(min, 3)
+  return prng.int(min, max)
+}
+
 function generateArrayItems(
   node: Extract<IntrospectedNode, { kind: 'array' }> | Extract<IntrospectedNode, { kind: 'set' }>,
   length: number,
@@ -543,19 +528,40 @@ function generateArrayItems(
 
 // ── Number ───────────────────────────────────────────────────────────────────
 
+/**
+ * The lowest and highest value to generate. Without a lower bound the range starts
+ * at 0, or 1000 below an upper bound that is negative; without an upper bound it
+ * ends 1000 above the lower one.
+ */
+function rangeOf(low: number | undefined, high: number | undefined): [lo: number, hi: number] {
+  const lo = low ?? (high !== undefined && high < 0 ? high - 1000 : 0)
+  return [lo, high ?? lo + 1000]
+}
+
+function numberRange(c: NumberConstraints | undefined): [lo: number, hi: number] {
+  return rangeOf(
+    c?.min === undefined ? undefined : c.minInclusive === false ? c.min + 1e-9 : c.min,
+    c?.max === undefined ? undefined : c.maxInclusive === false ? c.max - 1e-9 : c.max,
+  )
+}
+
+function integerRange(c: NumberConstraints | undefined): [lo: number, hi: number] {
+  return rangeOf(
+    c?.min === undefined
+      ? undefined
+      : c.minInclusive === false
+        ? Math.floor(c.min) + 1
+        : Math.ceil(c.min),
+    c?.max === undefined
+      ? undefined
+      : c.maxInclusive === false
+        ? Math.ceil(c.max) - 1
+        : Math.floor(c.max),
+  )
+}
+
 function generateNumber(constraints: NumberConstraints | undefined, prng: Prng): number {
-  const lo =
-    constraints?.min !== undefined
-      ? constraints.minInclusive === false
-        ? constraints.min + 1e-9
-        : constraints.min
-      : 0
-  const hi =
-    constraints?.max !== undefined
-      ? constraints.maxInclusive === false
-        ? constraints.max - 1e-9
-        : constraints.max
-      : lo + 1000
+  const [lo, hi] = numberRange(constraints)
   if (lo > hi) {
     throw new Error(
       `fixture-gen: contradictory number constraints — min (${constraints?.min}) is greater than max (${constraints?.max}). No valid value can be generated.`,
@@ -565,18 +571,7 @@ function generateNumber(constraints: NumberConstraints | undefined, prng: Prng):
 }
 
 function generateInteger(constraints: NumberConstraints | undefined, prng: Prng): number {
-  const lo =
-    constraints?.min !== undefined
-      ? constraints.minInclusive === false
-        ? Math.floor(constraints.min) + 1
-        : Math.ceil(constraints.min)
-      : 0
-  const hi =
-    constraints?.max !== undefined
-      ? constraints.maxInclusive === false
-        ? Math.ceil(constraints.max) - 1
-        : Math.floor(constraints.max)
-      : lo + 1000
+  const [lo, hi] = integerRange(constraints)
   if (lo > hi) {
     throw new Error(
       `fixture-gen: contradictory integer constraints — min (${constraints?.min}) is greater than max (${constraints?.max}). No valid value can be generated.`,
