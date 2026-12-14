@@ -245,6 +245,18 @@ const listed = (s: Schema): unknown[] | undefined =>
         : undefined
     : undefined
 
+/** Every value of a type that has only a few: booleans, and integers between close limits. */
+const few = (s: JSONSchemaInput): unknown[] | undefined => {
+  if (s.type === 'boolean') return [true, false]
+  const limit = (a: unknown, b: unknown, pick: (...n: number[]) => number): number =>
+    pick(...[a, b].filter((n): n is number => typeof n === 'number'))
+  const lo = Math.ceil(limit(s.minimum, s.exclusiveMinimum, Math.max))
+  const size = Math.floor(limit(s.maximum, s.exclusiveMaximum, Math.min)) - lo + 1
+  return s.type === 'integer' && size > 0 && size < 1000
+    ? Array.from({ length: size }, (_, i) => lo + i)
+    : undefined
+}
+
 /** The instance type a schema without a usable `type` is about, if its keywords tell. */
 const hinted = (s: JSONSchemaInput): string | undefined =>
   HINTS.find(([, keyword]) => keys(s).some((k) => keyword.test(k)))?.[0]
@@ -531,6 +543,12 @@ export function introspectJsonSchema(
       // A schema that accepts everything cannot be failed.
       if (!isObj(n) || !keys(n).some((k) => KEYWORD.test(k))) return n === false && base
       if (!isObj(base)) return base
+      // A type with few values: list the ones that are left.
+      const all = few(base)
+      if (all) {
+        const rest = all.filter((v) => valid(base, v) && !valid(n, v))
+        return rest.length > 0 && { ...base, enum: rest }
+      }
       // None of its alternatives may hold.
       if (n.anyOf !== undefined) {
         return many(n.anyOf).reduce(exclude, base)
@@ -883,27 +901,39 @@ export function introspectJsonSchema(
             return NEVER
           }
           const node: Node = keys(constraints).length ? { kind: 'string', constraints } : STRING
-          const second = regex(more.patterns[0])
-          const test = (v: unknown): boolean => valid(s, v) && (!second || second.test(`${v}`))
-          if (pattern && (second || keys(constraints).length > 1)) {
-            // The engine generates from one pattern alone. For the other limits and a
-            // second pattern, a few strings are tried: what each pattern gives, on its
-            // own and one after the other, also with letters before, after or between.
+          const patterns = [pattern, ...more.patterns.map(regex)].filter((p) => p !== undefined)
+          const test = (v: unknown): boolean => patterns.every((p) => p.test(`${v}`)) && valid(s, v)
+          if (pattern && (patterns.length > 1 || constraints.format)) {
+            // The engine generates from one pattern, or from the format. To satisfy more than
+            // one of these at once, texts are put together: from what each gives, with the
+            // text of every pattern added before or after, or laid over the start or the end.
+            const { format, ...limits } = constraints
             return {
               kind: 'dynamic',
               generate: (c) => {
                 const first = c.generate(node)
-                for (let i = 0; i < 8 && typeof first === 'string'; i++) {
-                  const salt = i ? `s${i}` : undefined
+                if (typeof first !== 'string' || test(first)) return first
+                for (let i = 0; i < 16; i++) {
                   const text = (constraints: StringConstraints): string =>
-                    `${c.generate({ kind: 'string', constraints }, salt)}`
-                  const a = text({ pattern })
-                  const b = second ? text({ pattern: second }) : ''
-                  const size = Math.max((constraints.minLength ?? 0) - a.length - b.length, 1)
-                  const pad = text({ minLength: size, maxLength: size })
-                  const fit = [a, pad + a, a + pad, b + a, a + b, b + pad + a, a + pad + b].find(
-                    test,
-                  )
+                    `${c.generate({ kind: 'string', constraints }, i ? `s${i}` : undefined)}`
+                  const parts = patterns.slice(0, 3).map((pattern) => text({ pattern }))
+                  const size = Math.max((limits.minLength ?? 0) - parts.join('').length, 1)
+                  let texts = [
+                    text(format ? { format } : limits),
+                    ...patterns.map((pattern) => text({ ...limits, pattern })),
+                    text({ minLength: size, maxLength: size }),
+                    '',
+                  ]
+                  for (const part of parts) {
+                    texts = texts.flatMap((t) => [
+                      t,
+                      t + part,
+                      part + t,
+                      part + t.slice(part.length),
+                      t.slice(0, -part.length) + part,
+                    ])
+                  }
+                  const fit = texts.find(test)
                   if (fit !== undefined) return fit
                 }
                 return first
