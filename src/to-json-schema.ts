@@ -179,6 +179,7 @@ function applyNumberConstraints(
       schema.maximum = constraints.max
     }
   }
+  if (constraints.multipleOf) schema.multipleOf = constraints.multipleOf
 }
 
 interface UnwrapResult {
