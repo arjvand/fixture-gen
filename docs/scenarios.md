@@ -172,3 +172,43 @@ const { users, posts } = generateRelational(
   { counts: { users: 5, posts: 20 }, scenario: 'boundary-min' },
 )
 ```
+
+---
+
+## Order of operations
+
+Every record is built in the same order, whichever entry point produces it:
+
+1. **Generate.** Each value comes from a matching field generator (`generators`), else the schema-wide `generator`, else the built-in engine. A built-in scenario changes what the built-in engine produces, so custom generators take precedence over it.
+2. **Apply `overrides`.** The fields passed at the call site are merged over the generated record.
+3. **Apply scenario patches.** A scenario registered with `defineScenario` patches that record. With `extends`, the base scenario is applied first, then each scenario that extends it.
+4. **Run `refine`.** The hook runs once, on the finished record, and what it returns is merged last.
+
+Each step sees the result of the steps before it, and the later step wins when two of them set the same field. So `refine` can rely on the values a scenario set:
+
+```ts
+defineScenario('admin-user', { role: 'admin', active: true })
+
+const user = generate(UserSchema, {
+  scenario: 'admin-user',
+  refine: (u) => ({
+    permissions: u.role === 'admin' ? ['read', 'write', 'delete'] : ['read'],
+  }),
+})
+// user.role === 'admin'
+// user.permissions → ['read', 'write', 'delete']
+```
+
+The same rule decides between `overrides` and a scenario. A built-in scenario acts in step 1, so `overrides` win over it. A user-defined scenario is applied in step 3, after `overrides`, so when both set the same field the scenario's value is kept:
+
+```ts
+generate(UserSchema, {
+  scenario: 'admin-user',
+  overrides: { role: 'guest', name: 'Ada' },
+})
+// role: 'admin' (from the scenario), name: 'Ada' (from overrides)
+```
+
+A factory scenario receives the record with `overrides` already applied. The `'invalid'` scenario is the exception to all of this: it replaces the whole value, and no later step changes it.
+
+`generateMany` runs these steps for each record and checks `unique` afterwards, on the finished records. `generateRelational` accepts `scenario` but not `overrides` or `refine`: it generates and patches every row, then links foreign keys, then runs `rules`. See [Advanced constraints](./advanced-constraints.md) for `refine`, `unique` and `rules`.
