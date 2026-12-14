@@ -28,5 +28,22 @@
     "rules": {
       "recommended": true
     }
-  }
+  },
+  "overrides": [
+    {
+      "include": [
+        "test/**",
+        "src/introspect/json-schema*.ts",
+        "src/json-schema.ts",
+        "src/openapi.ts"
+      ],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noThenProperty": "off"
+          }
+        }
+      }
+    }
+  ]
 }
