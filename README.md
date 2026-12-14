@@ -684,8 +684,21 @@ fixture-gen diff path/to/schema.js --dir fixtures/ --format json
 
 ```bash
 fixture-gen watch path/to/schema.js --seed 42
-# prints changed fields as you save the schema file
 ```
+
+`watch` generates once, prints `Watching path/to/schema.js for changes...`, and then regenerates each time the file is saved. A save that changes the fixture prints what changed since the previous save, one line per field (`~` changed, `+` added, `-` removed), with array elements addressed by index (`tags.2`):
+
+```text
+~ status: "draft" → "published"
++ priority: 3
+- legacy: true
+```
+
+- A save that leaves the fixture unchanged prints nothing.
+- An invalid file (a syntax error, no schema export) prints the error on stderr and keeps watching. The next valid save is compared with the last fixture that generated.
+- Saves that replace the file (temporary file, then rename) are picked up too, and a burst of writes is reported once, when the file has been quiet for 100 ms.
+- Flags: `--seed <n>` (default `0`) and `--scenario <name>`. Stop it with `Ctrl+C`.
+- Only the schema file itself is watched: changes to modules it imports are not picked up until you restart `watch`. If the directory of the schema file is removed or renamed, `watch` says so and exits with code 1.
 
 ### Output formats
 

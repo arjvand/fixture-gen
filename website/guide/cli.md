@@ -51,11 +51,38 @@ fixture-gen diff path/to/schema.js --dir fixtures/ --format json
 
 ### `watch`
 
-Re-run on schema change and print what changed:
+Regenerate the fixture each time the schema file is saved and print the fields that changed:
 
 ```bash
 fixture-gen watch path/to/schema.js --seed 42
 ```
+
+It generates once, prints one line, and waits:
+
+```text
+Watching path/to/schema.js for changes...
+```
+
+A save that changes the fixture prints one line per field, in the same format as `diff`: `~` changed, `+` added, `-` removed. Nested fields are written as dot paths and array elements by index (`tags.2`):
+
+```text
+~ status: "draft" → "published"
++ priority: 3
+- legacy: true
+```
+
+- **Each diff is against the previous save**, not against the fixture from startup.
+- **A save that leaves the fixture unchanged prints nothing.**
+- **An invalid file** (a syntax error, no schema export, a module that throws) prints the error on stderr and keeps watching. The next valid save is compared with the last fixture that generated.
+- **Saves that replace the file** are picked up like writes into it: many editors write a temporary file and rename it over the original. A burst of writes is reported once, when the file has been quiet for 100 ms.
+- **A deleted file** prints one error. Watching continues and picks the file up again when it comes back.
+- **Flags:** `--seed <n>` (default `0`) and `--scenario <name>` apply to every regeneration.
+- **Stop it with `Ctrl+C`.**
+
+::: warning Limitations
+- Only the schema file itself is watched. Changes to modules it imports are not picked up, even when the schema file is saved again. Restart `watch` after editing them.
+- If the directory that contains the schema file is removed or renamed, `watch` prints `Stopped watching <schema-file>: its directory was removed or renamed` and exits with code 1.
+:::
 
 ## Output formats
 
