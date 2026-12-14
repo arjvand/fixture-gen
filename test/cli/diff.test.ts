@@ -28,6 +28,129 @@ describe('computeDiff', () => {
     const d = computeDiff({ user: { name: 'Alice' } }, { user: { name: 'Bob' } })
     expect(d.changed[0]?.path).toBe('user.name')
   })
+
+  it('returns empty diff for equal arrays', () => {
+    const d = computeDiff(
+      { tags: ['a', 'b'], pair: ['x', 1] },
+      { tags: ['a', 'b'], pair: ['x', 1] },
+    )
+    expect(d).toEqual({ changed: [], added: [], removed: [] })
+  })
+
+  it('reports a changed array element once, at its index', () => {
+    const d = computeDiff({ tags: ['a', 'b', 'c'] }, { tags: ['a', 'x', 'c'] })
+    expect(d).toEqual({
+      changed: [{ path: 'tags.1', from: 'b', to: 'x' }],
+      added: [],
+      removed: [],
+    })
+  })
+
+  it('reports the extra elements of a longer array as added', () => {
+    const d = computeDiff({ tags: ['a'] }, { tags: ['a', 'b', 'c'] })
+    expect(d).toEqual({
+      changed: [],
+      added: [
+        { path: 'tags.1', from: undefined, to: 'b' },
+        { path: 'tags.2', from: undefined, to: 'c' },
+      ],
+      removed: [],
+    })
+  })
+
+  it('reports the missing elements of a shorter array as removed', () => {
+    const d = computeDiff({ tags: ['a', 'b', 'c'] }, { tags: ['a'] })
+    expect(d).toEqual({
+      changed: [],
+      added: [],
+      removed: [
+        { path: 'tags.1', from: 'b', to: undefined },
+        { path: 'tags.2', from: 'c', to: undefined },
+      ],
+    })
+  })
+
+  it('recurses into an object inside an array', () => {
+    const d = computeDiff(
+      {
+        items: [
+          { sku: 'a', price: 1 },
+          { sku: 'b', price: 2 },
+        ],
+      },
+      {
+        items: [
+          { sku: 'a', price: 1 },
+          { sku: 'b', price: 3, stock: 4 },
+        ],
+      },
+    )
+    expect(d).toEqual({
+      changed: [{ path: 'items.1.price', from: 2, to: 3 }],
+      added: [{ path: 'items.1.stock', from: undefined, to: 4 }],
+      removed: [],
+    })
+  })
+
+  it('recurses into an array inside an array', () => {
+    const d = computeDiff(
+      {
+        grid: [
+          [1, 2],
+          [3, 4],
+        ],
+      },
+      {
+        grid: [
+          [1, 2],
+          [3, 5],
+        ],
+      },
+    )
+    expect(d.changed).toEqual([{ path: 'grid.1.1', from: 4, to: 5 }])
+  })
+
+  it('uses the bare index as the path in a top-level array', () => {
+    const d = computeDiff(['a', 'b'], ['a', 'c', 'd'])
+    expect(d).toEqual({
+      changed: [{ path: '1', from: 'b', to: 'c' }],
+      added: [{ path: '2', from: undefined, to: 'd' }],
+      removed: [],
+    })
+  })
+
+  it('reports a value that turns from an array into an object as one change', () => {
+    const d = computeDiff({ value: ['a'] }, { value: { 0: 'a' } })
+    expect(d.changed).toEqual([{ path: 'value', from: ['a'], to: { 0: 'a' } }])
+  })
+
+  it('treats a Date as equal to the ISO string a snapshot stores for it', () => {
+    const stored = { createdAt: '2024-01-02T03:04:05.678Z' }
+    const generated = { createdAt: new Date('2024-01-02T03:04:05.678Z') }
+    expect(hasDrift(computeDiff(stored, generated))).toBe(false)
+    expect(hasDrift(computeDiff(generated, generated))).toBe(false)
+  })
+
+  it('reports a changed Date in its JSON form', () => {
+    const d = computeDiff(
+      { createdAt: new Date('2024-01-02T00:00:00.000Z') },
+      { createdAt: new Date('2024-01-03T00:00:00.000Z') },
+    )
+    expect(d.changed).toEqual([
+      { path: 'createdAt', from: '2024-01-02T00:00:00.000Z', to: '2024-01-03T00:00:00.000Z' },
+    ])
+  })
+
+  it('ignores a key whose value is undefined, which a snapshot does not store', () => {
+    expect(hasDrift(computeDiff({ a: 1 }, { a: 1, b: undefined }))).toBe(false)
+  })
+
+  it('compares an undefined fixture without throwing', () => {
+    expect(hasDrift(computeDiff(undefined, undefined))).toBe(false)
+    expect(computeDiff({ a: 1 }, undefined).changed).toEqual([
+      { path: '', from: { a: 1 }, to: undefined },
+    ])
+  })
 })
 
 describe('hasDrift', () => {
@@ -70,5 +193,12 @@ describe('formatDiffHuman', () => {
       removed: [{ path: 'phone', from: '555', to: undefined }],
     })
     expect(out).toContain('- phone:')
+  })
+
+  it('formats array elements with index segments in the path', () => {
+    const out = formatDiffHuman(
+      computeDiff({ tags: ['a', 'b'], scores: [1, 2] }, { tags: ['a', 'c', 'd'], scores: [1] }),
+    )
+    expect(out).toBe('~ tags.1: "b" → "c"\n+ tags.2: "d"\n- scores.1: 2')
   })
 })

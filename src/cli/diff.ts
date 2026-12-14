@@ -10,15 +10,40 @@ export interface DiffResult {
   removed: DiffEntry[]
 }
 
+/**
+ * Compare two fixtures the way a snapshot file stores them. Both sides are brought to
+ * their JSON form first, so a generated `Date` equals the ISO string read back from a
+ * snapshot, and `watch` (generated vs generated) and `diff` (snapshot vs generated) go
+ * through the same comparison.
+ */
 export function computeDiff(a: unknown, b: unknown): DiffResult {
   const result: DiffResult = { changed: [], added: [], removed: [] }
-  walk(a, b, '', result)
+  walk(toJsonForm(a), toJsonForm(b), '', result)
   return result
+}
+
+/** The value as a snapshot file holds it: what `JSON.parse` returns for its JSON text. */
+function toJsonForm(value: unknown): unknown {
+  // There is no JSON text for a bare `undefined`, which is what an unsupported schema generates.
+  const text: string | undefined = JSON.stringify(value)
+  return text === undefined ? undefined : (JSON.parse(text) as unknown)
 }
 
 function walk(a: unknown, b: unknown, path: string, result: DiffResult): void {
   if (a === b) return
-  if (isPlainObject(a) && isPlainObject(b)) {
+  if (Array.isArray(a) && Array.isArray(b)) {
+    const length = Math.max(a.length, b.length)
+    for (let index = 0; index < length; index++) {
+      const p = path ? `${path}.${index}` : String(index)
+      if (index >= a.length) {
+        result.added.push({ path: p, from: undefined, to: b[index] })
+      } else if (index >= b.length) {
+        result.removed.push({ path: p, from: a[index], to: undefined })
+      } else {
+        walk(a[index], b[index], p, result)
+      }
+    }
+  } else if (isPlainObject(a) && isPlainObject(b)) {
     const keys = new Set([...Object.keys(a), ...Object.keys(b)])
     for (const key of keys) {
       const p = path ? `${path}.${key}` : key
