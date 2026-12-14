@@ -102,6 +102,40 @@ const products = generateMany(ProductSchema, 100, {
 
 `refine` is composable with `unique`, `overrides`, `scenario`, and custom `generators`.
 
+### Order of operations
+
+`refine` is the last step for each record:
+
+1. The record is generated: custom `generators` / `generator`, else the built-in engine, which a built-in scenario shapes.
+2. `overrides` are merged over it.
+3. The patches of a `defineScenario` scenario are applied, base scenario first.
+4. `refine` runs once, on the finished record.
+
+So the hook sees the values that `overrides` and scenarios set, and what it returns replaces them:
+
+```ts
+import { z } from 'zod'
+import { defineScenario, generate } from 'fixture-gen'
+
+const AccountSchema = z.object({
+  role: z.string(),
+  permissions: z.array(z.string()),
+})
+
+defineScenario('admin', { role: 'admin' })
+
+const account = generate(AccountSchema, {
+  scenario: 'admin',
+  refine: (a) => ({
+    permissions: a.role === 'admin' ? ['read', 'write', 'delete'] : ['read'],
+  }),
+})
+// account.role === 'admin'
+// account.permissions → ['read', 'write', 'delete']
+```
+
+In `generateMany`, `unique` is checked after `refine`, on the finished records. See [Order of operations](/guide/scenarios#order-of-operations) in the scenarios guide for how `overrides` and scenarios interact.
+
 ---
 
 ## Business-rule hooks (`rules` in `generateRelational`)

@@ -344,6 +344,29 @@ defineScenario('empty-admin', { extends: 'empty-state', role: 'admin' })
 
 Scenarios propagate through `generateMany` and `generateRelational`. See [`docs/scenarios.md`](./docs/scenarios.md) for the full guide.
 
+### Order of operations
+
+Every record is built in the same order:
+
+1. **Generate** — a field generator (`generators`), else the schema-wide `generator`, else the built-in engine, which a built-in scenario shapes.
+2. **`overrides`** — merged over the generated record.
+3. **Scenario patches** — from `defineScenario`; with `extends`, the base scenario first.
+4. **[`refine`](#cross-field-invariants-refine)** — once, on the finished record.
+
+Each step sees the result of the steps before it, so `refine` can rely on what a scenario set:
+
+```ts
+defineScenario('admin-user', { role: 'admin', active: true })
+
+const user = generate(User, {
+  scenario: 'admin-user',
+  refine: (u) => ({ permissions: u.role === 'admin' ? ['read', 'write', 'delete'] : ['read'] }),
+})
+// user.role === 'admin', user.permissions → ['read', 'write', 'delete']
+```
+
+When two steps set the same field, the later one wins: a `defineScenario` scenario wins over `overrides`, and `refine` wins over both. `overrides` do win over a built-in scenario, which acts during step 1.
+
 ## Relational generation
 
 `generateRelational` builds multiple record sets at once and wires child records to **real** parent keys, so foreign keys actually resolve:
@@ -423,7 +446,7 @@ const products = generateMany(ProductSchema, 100, {
 })
 ```
 
-`refine` composes with `unique`, `overrides`, `scenario`, and custom `generators`.
+`refine` composes with `unique`, `overrides`, `scenario`, and custom `generators`. It is the last step for each record, so it sees the values that generators, `overrides` and scenarios set, and can replace any of them — see [Order of operations](#order-of-operations).
 
 ### Business-rule hooks (`rules` in `generateRelational`)
 
