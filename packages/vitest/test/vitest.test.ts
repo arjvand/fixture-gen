@@ -140,6 +140,17 @@ describe('fixtureFactory — scenario and refine options', () => {
 
     expect(factory({ region: 'eu' })).toEqual({ role: 'admin', region: 'eu', label: 'admin@eu' })
   })
+
+  it('per-call overrides take precedence over the scenario', () => {
+    defineScenario('admin', { role: 'admin', region: 'us' })
+    const factory = fixtureFactory(AccountSchema, {
+      seed: 1,
+      scenario: 'admin',
+      refine: (account) => ({ label: `${account.role}@${account.region}` }),
+    })
+
+    expect(factory({ role: 'guest' })).toEqual({ role: 'guest', region: 'us', label: 'guest@us' })
+  })
 })
 
 describe('autoReset', () => {

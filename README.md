@@ -350,7 +350,7 @@ Every record is built in the same order:
 
 1. **Generate** — a field generator (`generators`), else the schema-wide `generator`, else the built-in engine, which a built-in scenario shapes.
 2. **`overrides`** — merged over the generated record.
-3. **Scenario patches** — from `defineScenario`; with `extends`, the base scenario first.
+3. **Scenario patches** — from `defineScenario`; with `extends`, the base scenario first. `overrides` are then merged again, so they stay on top.
 4. **[`refine`](#cross-field-invariants-refine)** — once, on the finished record.
 
 Each step sees the result of the steps before it, so `refine` can rely on what a scenario set:
@@ -365,7 +365,7 @@ const user = generate(User, {
 // user.role === 'admin', user.permissions → ['read', 'write', 'delete']
 ```
 
-When two steps set the same field, the later one wins: a `defineScenario` scenario wins over `overrides`, and `refine` wins over both. `overrides` do win over a built-in scenario, which acts during step 1.
+`overrides` win over any scenario, built-in or user-defined; only `refine` can change a field you pinned at the call site.
 
 ## Relational generation
 

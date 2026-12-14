@@ -80,6 +80,14 @@ function generateInternal(
     if (def.overrides && typeof value === 'object' && value !== null && !Array.isArray(value)) {
       value = { ...(value as Record<string, unknown>), ...stripUndefined(def.overrides) }
     }
+    // Call-site overrides went in during base generation, so the scenario saw them.
+    // Merge them again: a scenario patch must not replace a field the caller pinned.
+    if (options.overrides && typeof value === 'object' && value !== null && !Array.isArray(value)) {
+      value = {
+        ...(value as Record<string, unknown>),
+        ...stripUndefined(options.overrides as Record<string, unknown>),
+      }
+    }
 
     if (options.refine && typeof value === 'object' && value !== null && !Array.isArray(value)) {
       const refinedOverrides = options.refine(value)
