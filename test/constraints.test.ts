@@ -1,3 +1,4 @@
+import * as v from 'valibot'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { generate } from '../src/index'
@@ -221,5 +222,89 @@ describe('generate — one-sided and tight bounds', () => {
       const value = generate(schema, { seed })
       expect(validates(schema, value), `seed ${seed}: ${value}`).toBe(true)
     }
+  })
+})
+
+describe('generate — a pattern next to length limits', () => {
+  it.each<[string, StandardSchemaV1]>([
+    [
+      'an open quantifier',
+      z
+        .string()
+        .min(6)
+        .max(8)
+        .regex(/^[a-c]+$/),
+    ],
+    ['a minimum alone', z.string().min(20).regex(/^\w+$/)],
+    [
+      'a maximum alone',
+      z
+        .string()
+        .max(3)
+        .regex(/^[a-z]+-?[a-z]*$/),
+    ],
+    [
+      'several quantifiers',
+      z
+        .string()
+        .min(10)
+        .max(10)
+        .regex(/^[A-Z][a-z]+ [A-Z][a-z]+$/),
+    ],
+    [
+      'a repeated group',
+      z
+        .string()
+        .min(12)
+        .max(40)
+        .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    ],
+    ['a pattern that is not anchored', z.string().min(10).regex(/[0-9]/)],
+    [
+      'a global pattern',
+      z
+        .string()
+        .min(8)
+        .max(9)
+        .regex(/^[a-f0-9]+$/g),
+    ],
+    ['Valibot', v.pipe(v.string(), v.minLength(8), v.maxLength(10), v.regex(/^[a-f0-9]+$/))],
+  ])('%s', (_name, schema) => {
+    for (const scenario of [undefined, 'boundary-min', 'boundary-max']) {
+      for (let seed = 0; seed < 50; seed++) {
+        const value = generate(schema, { seed, scenario })
+        expect(validates(schema, value), `seed ${seed}, ${scenario}: ${value}`).toBe(true)
+      }
+    }
+  })
+
+  it('tries again when the text does not match, as with a lookahead', () => {
+    const password = z.string().regex(/^(?=.*[A-Z])(?=.*\d).{8,}$/)
+    for (let seed = 0; seed < 50; seed++) {
+      const value = generate(password, { seed })
+      expect(validates(password, value), `seed ${seed}: ${value}`).toBe(true)
+    }
+  })
+
+  it('keeps the text of the pattern alone when that fits already', () => {
+    for (let seed = 0; seed < 50; seed++) {
+      const free = generate(z.string().regex(/^[a-z]{2,6}$/), { seed })
+      const limited = generate(
+        z
+          .string()
+          .max(4)
+          .regex(/^[a-z]{2,6}$/),
+        { seed },
+      )
+      if (free.length <= 4) expect(limited).toBe(free)
+    }
+  })
+
+  it('returns in reasonable time when the limits ask for the impossible', () => {
+    const contradiction = z
+      .string()
+      .min(1e9)
+      .regex(/^[a-z]{2}$/)
+    expect(generate(contradiction, { seed: 1 })).toMatch(/^[a-z]{2}$/)
   })
 })

@@ -17,12 +17,12 @@ export function generateBuiltinValue(
   switch (node.kind) {
     case 'string': {
       if (scenario === 'boundary-min') {
-        if (node.constraints?.pattern) return generateFromPattern(node.constraints.pattern, prng)
+        if (node.constraints?.pattern) return generatePatterned(node.constraints, prng)
         if (node.constraints?.format) return generateString(node.constraints, prng)
         return prng.string(node.constraints?.minLength ?? 0)
       }
       if (scenario === 'boundary-max') {
-        if (node.constraints?.pattern) return generateFromPattern(node.constraints.pattern, prng)
+        if (node.constraints?.pattern) return generatePatterned(node.constraints, prng)
         if (node.constraints?.format) return generateString(node.constraints, prng)
         const min = node.constraints?.minLength ?? 4
         const len = node.constraints?.maxLength ?? Math.max(min, 12)
@@ -141,9 +141,7 @@ type StringConstraints = NonNullable<Extract<IntrospectedNode, { kind: 'string' 
 type NumberConstraints = NonNullable<Extract<IntrospectedNode, { kind: 'number' }>['constraints']>
 
 function generateString(constraints: StringConstraints | undefined, prng: Prng): string {
-  if (constraints?.pattern) {
-    return generateFromPattern(constraints.pattern, prng)
-  }
+  if (constraints?.pattern) return generatePatterned(constraints, prng)
   const format = constraints?.format
   if (format && Object.hasOwn(STRING_FORMATS, format)) {
     return (STRING_FORMATS[format] as (prng: Prng) => string)(prng)
@@ -157,6 +155,42 @@ function generateString(constraints: StringConstraints | undefined, prng: Prng):
 // ── RegExp-to-string ─────────────────────────────────────────────────────────
 
 /**
+ * A string that matches `pattern` and keeps to the length limits.
+ *
+ * What the pattern gives on its own comes first. If that is too short or too long,
+ * or does not match after all (a lookahead is not generated for, for example),
+ * further attempts follow: the quantifiers repeat until the text has a length inside
+ * the limits, and where the pattern leaves room around it, letters are added. When
+ * no attempt fits, the first text is returned.
+ */
+function generatePatterned(constraints: StringConstraints, prng: Prng): string {
+  const pattern = constraints.pattern as RegExp
+  const min = constraints.minLength ?? 0
+  const max = constraints.maxLength ?? Number.POSITIVE_INFINITY
+  // `search` rather than `test`: it does not depend on `lastIndex` of a global pattern.
+  const fits = (text: string): boolean =>
+    text.length >= min && text.length <= max && text.search(pattern) >= 0
+
+  const first = generateFromPattern(pattern, prng)
+  if (fits(first)) return first
+  let fill = 0
+  for (let i = 0; i < 50; i++) {
+    const text = generateFromPattern(pattern, prng, fill)
+    const missing = Math.min(Math.max(min - text.length, 0), MAX_TEXT)
+    const pad = i ? prng.string(missing) : ''
+    const fit = [text, text + pad, pad + text].find(fits)
+    if (fit !== undefined) return fit
+    // The next text is to be as much longer or shorter as this one was off the mark.
+    const target = prng.int(min, Math.min(max, min + 8))
+    fill = Math.min(Math.max(fill + target - text.length, 0), MAX_TEXT)
+  }
+  return first
+}
+
+/** No generated text gets much longer than this, whatever a pattern or a limit asks for. */
+const MAX_TEXT = 1e5
+
+/**
  * A lightweight, recursive-descent regex-to-string generator.
  *
  * Supported constructs:
@@ -166,10 +200,14 @@ function generateString(constraints: StringConstraints | undefined, prng: Prng):
  *   - Alternation via |
  *   - Groups: capturing (...) and non-capturing (?:...)
  *   - Anchors ^ and $ (silently consumed)
+ *
+ * With `fill`, every quantifier starts from its lowest count, and the first ones that
+ * may repeat more often do so until that many more characters have been generated.
  */
-function generateFromPattern(pattern: RegExp, prng: Prng): string {
+function generateFromPattern(pattern: RegExp, prng: Prng, fill?: number): string {
   const src = pattern.source
   let pos = 0
+  let missing = fill ?? 0
 
   /** Alternation: A | B | C */
   function parseAlternation(): () => string {
@@ -199,6 +237,8 @@ function generateFromPattern(pattern: RegExp, prng: Prng): string {
 
     let min = 1
     let max = 1
+    /** How often it may repeat at most. `max` is how often it does without `fill`. */
+    let limit = Number.POSITIVE_INFINITY
     const ch = src[pos]
 
     if (ch === '*') {
@@ -213,6 +253,7 @@ function generateFromPattern(pattern: RegExp, prng: Prng): string {
       pos++
       min = 0
       max = 1
+      limit = 1
     } else if (ch === '{') {
       pos++ // skip '{'
       const numStart = pos
@@ -223,8 +264,10 @@ function generateFromPattern(pattern: RegExp, prng: Prng): string {
         const maxStart = pos
         while (pos < src.length && src[pos] !== '}') pos++
         max = pos === maxStart ? min + 3 : Number.parseInt(src.slice(maxStart, pos), 10)
+        if (pos !== maxStart) limit = max
       } else {
         max = min
+        limit = min
       }
       pos++ // skip '}'
     } else {
@@ -237,10 +280,18 @@ function generateFromPattern(pattern: RegExp, prng: Prng): string {
     const lo = min
     const hi = max
     return () => {
-      const count = prng.int(lo, hi)
+      const count = fill === undefined ? prng.int(lo, hi) : lo
       let out = ''
       // A count in the millions is not generated in full: it would not return.
-      for (let i = 0; i < count && i < 1e4 && out.length < 1e5; i++) out += base()
+      for (let i = 0; i < count && i < 1e4 && out.length < MAX_TEXT; i++) out += base()
+      for (let i = lo; i < limit && missing > 0; i++) {
+        // A quantifier inside `base` may have taken its share already: count the piece once.
+        const before = missing
+        const piece = base()
+        if (!piece) break
+        missing = before - piece.length
+        out += piece
+      }
       return out
     }
   }
