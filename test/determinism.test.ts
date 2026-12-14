@@ -23,6 +23,7 @@ import {
   recordSuite,
 } from './golden/harness'
 import { typeboxShapes } from './golden/portable'
+import { encode, firstDifference } from './golden/serialize'
 
 const runtime = `node ${process.version} ${process.platform} ${process.arch}`
 
@@ -79,6 +80,79 @@ describe('golden fixtures', () => {
     for (const suite of suites) {
       expect(JSON.stringify(recordSuite(suite))).toBe(JSON.stringify(recordSuite(suite)))
     }
+  })
+})
+
+// The golden test is only as strict as its comparison, so the comparison is tested too.
+describe('golden comparison', () => {
+  it('keeps what JSON would drop or blur', () => {
+    const encoded = encode({
+      missing: undefined,
+      notANumber: Number.NaN,
+      infinite: Number.NEGATIVE_INFINITY,
+      negativeZero: -0,
+      big: 12345678901234567890n,
+      date: new Date(Date.UTC(2001, 1, 3, 4, 5, 6, 7)),
+      set: new Set(['b', 'a']),
+      map: new Map([['key', 1]]),
+      list: [undefined, null],
+      $key: 1,
+    })
+
+    expect(encoded).toEqual({
+      missing: { $undefined: true },
+      notANumber: { $number: 'NaN' },
+      infinite: { $number: '-Infinity' },
+      negativeZero: { $number: '-0' },
+      big: { $bigint: '12345678901234567890' },
+      date: { $date: '2001-02-03T04:05:06.007Z' },
+      set: { $set: ['b', 'a'] },
+      map: { $map: [['key', 1]] },
+      list: [{ $undefined: true }, null],
+      $$key: 1,
+    })
+    expect(JSON.parse(JSON.stringify(encoded))).toEqual(encoded)
+  })
+
+  it('refuses values it cannot record', () => {
+    expect(() => encode(() => 1)).toThrow(/cannot encode/)
+    expect(() => encode(Symbol('x'))).toThrow(/cannot encode/)
+    expect(() => encode(/x/)).toThrow(/cannot encode/)
+    expect(() => encode(new (class Point {})())).toThrow(/cannot encode/)
+  })
+
+  it('finds no difference between equal fixtures', () => {
+    const fixture = { id: 'a', scores: [1.5, 2], nested: { ok: true, nothing: null } }
+    expect(firstDifference(encode(fixture), encode(structuredClone(fixture)))).toBeUndefined()
+  })
+
+  it('compares numbers exactly', () => {
+    // 0.1 + 0.2 and 0.3 are one unit in the last place apart.
+    expect(firstDifference(0.3, 0.1 + 0.2)).toEqual({
+      path: '$',
+      expected: '0.3',
+      actual: '0.30000000000000004',
+    })
+    expect(firstDifference(encode(0), encode(-0))).toBeDefined()
+    expect(firstDifference(1, '1')).toBeDefined()
+  })
+
+  it('reports where two fixtures differ', () => {
+    expect(firstDifference({ a: [1, { b: 'x' }] }, { a: [1, { b: 'y' }] })).toEqual({
+      path: '$.a[1].b',
+      expected: '"x"',
+      actual: '"y"',
+    })
+    expect(firstDifference([1, 2], [1, 2, 3])?.path).toBe('$[2]')
+    expect(firstDifference({ a: 1 }, { a: 1, b: 2 })?.path).toBe('$ (keys, in order)')
+  })
+
+  it('treats a different key order as a difference', () => {
+    expect(firstDifference({ a: 1, b: 2 }, { b: 2, a: 1 })).toEqual({
+      path: '$ (keys, in order)',
+      expected: '["a","b"]',
+      actual: '["b","a"]',
+    })
   })
 })
 
