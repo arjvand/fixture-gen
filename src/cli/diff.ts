@@ -47,9 +47,10 @@ function walk(a: unknown, b: unknown, path: string, result: DiffResult): void {
     const keys = new Set([...Object.keys(a), ...Object.keys(b)])
     for (const key of keys) {
       const p = path ? `${path}.${key}` : key
-      if (!(key in a)) {
+      // Own keys only: `constructor` or `toString` is a field name like any other.
+      if (!Object.hasOwn(a, key)) {
         result.added.push({ path: p, from: undefined, to: b[key] })
-      } else if (!(key in b)) {
+      } else if (!Object.hasOwn(b, key)) {
         result.removed.push({ path: p, from: a[key], to: undefined })
       } else {
         walk(a[key], b[key], p, result)
