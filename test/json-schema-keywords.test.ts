@@ -591,6 +591,27 @@ describe('not', () => {
     expect(new Set(values.map((value) => value.kind))).toEqual(new Set(['b', 'c']))
   })
 
+  it('finds the values that are left of a type with few values', () => {
+    const integers = expectValidFixtures({
+      type: 'integer',
+      minimum: 0,
+      maximum: 3,
+      not: { enum: [0, 1, 2] },
+    })
+    const bounded = expectValidFixtures({
+      type: 'integer',
+      exclusiveMinimum: 0,
+      exclusiveMaximum: 50,
+      multipleOf: 7,
+      not: { maximum: 40 },
+    })
+    const booleans = expectValidFixtures({ type: 'boolean', not: { const: true } })
+
+    expect(new Set(integers)).toEqual(new Set([3]))
+    expect(new Set(bounded)).toEqual(new Set([42, 49]))
+    expect(new Set(booleans)).toEqual(new Set([false]))
+  })
+
   it.each<[string, JSONSchemaInput]>([
     ['a pattern', { type: 'string', not: { pattern: '^a' } }],
     ['a multiple', { type: 'integer', minimum: 0, maximum: 100, not: { multipleOf: 2 } }],
@@ -867,6 +888,24 @@ describe('array keywords', () => {
     }
   })
 
+  it('places the matches of contains when they need a second pattern', () => {
+    const values = expectValidFixtures({
+      type: 'array',
+      items: { type: 'string', pattern: '^[a-z]{3}$' },
+      contains: { pattern: '^x' },
+      minContains: 2,
+      maxContains: 3,
+      minItems: 5,
+      maxItems: 7,
+    }) as string[][]
+
+    for (const value of values) {
+      const matches = value.filter((item) => item.startsWith('x')).length
+      expect(matches).toBeGreaterThanOrEqual(2)
+      expect(matches).toBeLessThanOrEqual(3)
+    }
+  })
+
   it('lets one item satisfy two contains schemas where it has to', () => {
     // Room for one item only, which must be both at least 5 and even.
     const values = expectValidFixtures({
@@ -1097,6 +1136,33 @@ describe('strings', () => {
     for (const value of bounded) expect(value).toMatch(/^[a-z]{5,8}$/)
     for (const value of prefix) expect(value).toMatch(/^id-.{9,}$/)
     for (const value of suffix) expect(value).toMatch(/^.{7,}\.json$/)
+  })
+
+  it.each<[string, JSONSchemaInput]>([
+    ['an open quantifier', { pattern: '^[a-c]+$', minLength: 6, maxLength: 8 }],
+    ['several quantifiers', { pattern: '^[A-Z][a-z]+ [A-Z][a-z]+$', minLength: 14, maxLength: 14 }],
+    ['a repeated group', { pattern: '^([a-z]{2,4}-)+[a-z]+$', minLength: 15, maxLength: 20 }],
+    ['a maximum alone', { pattern: '^[a-z]+-?[a-z]*$', maxLength: 3 }],
+    [
+      'members of an allOf',
+      { allOf: [{ minLength: 6 }, { maxLength: 8 }, { pattern: '^[a-c]+$' }] },
+    ],
+  ])('keeps to the length limits next to a pattern with %s', (_name, schema) => {
+    expectValidFixtures({ type: 'string', ...schema })
+  })
+
+  it.each<[string, JSONSchemaInput]>([
+    ['a prefix inside a fixed length', { allOf: [{ pattern: '^[a-z]{3}$' }, { pattern: '^x' }] }],
+    ['a suffix inside a fixed length', { allOf: [{ pattern: '^[a-z]{3}$' }, { pattern: 'q$' }] }],
+    [
+      'three patterns',
+      { allOf: [{ pattern: '^a' }, { pattern: 'z$' }, { pattern: '^[a-z]{5,}$' }] },
+    ],
+    ['a date', { format: 'date', pattern: '^\\d{4}-\\d{2}-\\d{2}$' }],
+    ['a URI with a given scheme', { format: 'uri', pattern: '^https://' }],
+    ['an address in a given domain', { format: 'email', pattern: '@example\\.com$' }],
+  ])('satisfies several demands on one string: %s', (_name, schema) => {
+    expectValidFixtures({ type: 'string', ...schema })
   })
 })
 
