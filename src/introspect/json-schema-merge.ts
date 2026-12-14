@@ -24,7 +24,9 @@ import type { JSONSchemaDefinition, RefResolver } from './json-schema'
  *   the merged schema. That is exact for a schema and its own `$ref`, `allOf`
  *   or chosen `anyOf` / `oneOf` / `then` / `else` branch, because the keyword
  *   sees through those. It is too permissive for two unrelated schemas of
- *   which one closes itself.
+ *   which one closes itself. Where it is known that a schema stands on its own
+ *   (a `$ref` target or `allOf` member in `flattenSchema`, a subschema in a
+ *   merge), it is closed first: see `closed`.
  * - `multipleOf`: whether one fraction divides another is decided by a
  *   floating-point division, as a validator decides whether a value is a
  *   multiple. With decimal fractions such as 0.1 that can be off by a rounding
@@ -105,7 +107,7 @@ const view = (schema: Dict, key: string): JSONSchemaDefinition => {
       .filter((e) => matches(e[0], key))
       .map((e) => e[1]),
   ].filter(def) as JSONSchemaDefinition[]
-  return hits.length ? hits.reduce(mergeSchemas) : (schema.additionalProperties as boolean)
+  return hits.length ? hits.reduce(meet) : (schema.additionalProperties as boolean)
 }
 
 /** Does the schema say anything about individual property names? */
@@ -124,7 +126,18 @@ const headOf = (k: string): string | undefined =>
 const typeOf = (types: unknown[]): unknown => (types.length > 1 ? types : (types[0] ?? null))
 
 const max = Math.max
-const min = Math.min
+/**
+ * Applies the rule of a keyword whose value is a number. A value that is not a
+ * number says nothing, and is never compared: an object can throw when it is
+ * turned into a number. If only one of the two is a number, that one stays.
+ *
+ * The rules that use it are written out as functions, with no call at the top
+ * level of the module: a bundler has to see that importing it has no effect.
+ */
+const numeric = (x: unknown, y: unknown, rule: (x: number, y: number) => unknown): unknown =>
+  typeof y !== 'number' ? x : typeof x !== 'number' ? y : rule(x, y)
+const most: Rule = (x: unknown, y: unknown) => numeric(x, y, max)
+const least: Rule = (x: unknown, y: unknown) => numeric(x, y, Math.min)
 /** For a keyword that cannot hold two values: the second one goes to the residue. */
 const apart = (): void => {}
 
@@ -158,36 +171,37 @@ const RULES: Record<string, Rule> = {
     const both = arr(x).filter((v) => arr(y).some((w) => eq(v, w)))
     return both.length ? both : null
   },
-  minimum: max,
-  exclusiveMinimum: max,
-  minLength: max,
-  minItems: max,
-  minProperties: max,
-  minContains: max,
-  maximum: min,
-  exclusiveMaximum: min,
-  maxLength: min,
-  maxItems: min,
-  maxProperties: min,
-  maxContains: min,
-  multipleOf: (x: number, y: number) => {
-    const int = Number.isInteger
-    if (int(x) && int(y)) {
-      let gcd = x
-      for (let rest = y; rest; ) [gcd, rest] = [rest, gcd % rest]
-      return (x / gcd) * y
-    }
-    return int(y / x) ? y : int(x / y) ? x : undefined
-  },
+  minimum: most,
+  exclusiveMinimum: most,
+  minLength: most,
+  minItems: most,
+  minProperties: most,
+  minContains: most,
+  maximum: least,
+  exclusiveMaximum: least,
+  maxLength: least,
+  maxItems: least,
+  maxProperties: least,
+  maxContains: least,
+  multipleOf: (a: unknown, b: unknown) =>
+    numeric(a, b, (x, y) => {
+      const int = Number.isInteger
+      if (int(x) && int(y)) {
+        let gcd = x
+        for (let rest = y; rest; ) [gcd, rest] = [rest, gcd % rest]
+        return (x / gcd) * y
+      }
+      return int(y / x) ? y : int(x / y) ? x : undefined
+    }),
   uniqueItems: () => true,
   required: union,
   dependentRequired: (x: unknown, y: unknown) => zip(obj(x), obj(y), union),
-  dependentSchemas: (x: unknown, y: unknown) => zip(obj(x), obj(y), mergeSchemas),
-  items: mergeSchemas,
-  unevaluatedItems: mergeSchemas,
-  additionalProperties: mergeSchemas,
-  unevaluatedProperties: mergeSchemas,
-  propertyNames: mergeSchemas,
+  dependentSchemas: (x: unknown, y: unknown) => zip(obj(x), obj(y), meet),
+  items: meet,
+  unevaluatedItems: meet,
+  additionalProperties: meet,
+  unevaluatedProperties: meet,
+  propertyNames: meet,
   if: apart,
   contains: apart,
   anyOf: apart,
@@ -196,6 +210,44 @@ const RULES: Record<string, Rule> = {
   pattern: apart,
   format: apart,
   $ref: apart,
+}
+
+/**
+ * A schema of its own that closes itself with `unevaluated*`: a `$ref` target,
+ * an `allOf` member, or a subschema. It does not see what the schema around it,
+ * or the schema it is merged with, evaluates. `unevaluatedProperties` therefore
+ * means what `additionalProperties` means, and `unevaluatedItems` what `items`
+ * means: both look at the schema's own keywords only, which is how `combine`
+ * reads them. If the plain keyword is there already, nothing is left
+ * unevaluated and the keyword is dropped.
+ *
+ * A schema is left as it is while it has a keyword that can evaluate more than
+ * its `properties` and `prefixItems` say (`anyOf`, `oneOf`, `if`,
+ * `dependentSchemas`, residue; `contains` for items): the documented
+ * approximation remains for those.
+ */
+function closed(part: unknown): unknown {
+  if (
+    !isObj(part) ||
+    [part.allOf, part.anyOf, part.oneOf, part.if, part.dependentSchemas].some(def)
+  ) {
+    return part
+  }
+  const { unevaluatedProperties, unevaluatedItems, ...rest } = part
+  if (def(unevaluatedProperties)) rest.additionalProperties ??= unevaluatedProperties
+  if (def(rest.contains)) rest.unevaluatedItems = unevaluatedItems
+  else if (def(unevaluatedItems)) rest.items ??= unevaluatedItems
+  return rest
+}
+
+/**
+ * `mergeSchemas` for the subschemas at one place of two schemas (a property, an
+ * item, …). Each of them is a schema of its own, so each one is closed first.
+ */
+function meet(a: JSONSchemaDefinition, b: JSONSchemaDefinition): JSONSchemaDefinition {
+  return blank(a) || blank(b)
+    ? mergeSchemas(a, b)
+    : mergeSchemas(closed(a) as boolean, closed(b) as boolean)
 }
 
 /** The keywords of `a` and `b` as one schema. `b` has no `allOf`. */
@@ -223,7 +275,7 @@ function combine(a: Dict, b: Dict): Dict | false {
     }
     if (bothKeyed && k === 'properties') {
       return zip(obj(x), obj(y), (_x: unknown, _y: unknown, key: string) =>
-        mergeSchemas(view(a, key), view(b, key)),
+        meet(view(a, key), view(b, key)),
       )
     }
     if (bothKeyed && k === 'patternProperties') {
@@ -236,14 +288,14 @@ function combine(a: Dict, b: Dict): Dict | false {
         const v = t ?? b.additionalProperties
         return (!def(s) && u === false) || (!def(t) && v === false)
           ? undefined
-          : mergeSchemas(u as boolean, v as boolean)
+          : meet(u as boolean, v as boolean)
       })
       return blank(patterns) ? undefined : patterns
     }
     if (k === 'prefixItems' && def(x ?? a.items) && def(y ?? b.items)) {
       // A position that one side lacks falls under that side's `items`.
       return Array.from({ length: max(arr(x).length, arr(y).length) }, (_, i) =>
-        mergeSchemas((arr(x)[i] ?? a.items) as boolean, (arr(y)[i] ?? b.items) as boolean),
+        meet((arr(x)[i] ?? a.items) as boolean, (arr(y)[i] ?? b.items) as boolean),
       )
     }
     if (k === 'enum') {
@@ -257,7 +309,7 @@ function combine(a: Dict, b: Dict): Dict | false {
     }
     if (!def(x)) return y
     if (!def(y) || eq(x, y)) return x
-    const rule = head === 'if' ? mergeSchemas : (own(RULES, k) as Rule | undefined)
+    const rule = head === 'if' ? meet : (own(RULES, k) as Rule | undefined)
     // Without a rule the first value stays, whatever it is: `default: null` is a value.
     if (!rule) return x
     const merged = rule(x as never, y as never)
@@ -269,7 +321,10 @@ function combine(a: Dict, b: Dict): Dict | false {
 
   // Limits that contradict each other, and a required property that is
   // forbidden, rule out one instance type. Values of other types still pass.
-  const n = out as Limits
+  // Only numbers are compared: see `numeric`.
+  const n = Object.fromEntries(
+    Object.entries(out).filter((e) => typeof e[1] === 'number'),
+  ) as Limits
   const dead = [
     (n.minimum > n.maximum ||
       n.exclusiveMinimum >= n.maximum ||
@@ -356,7 +411,7 @@ function flatten(
   }
   for (const m of arr(allOf)) parts.push(flatten(m as boolean, resolve, seen))
   let out: JSONSchemaDefinition = top
-  for (const part of parts) out = fold(out, part, true)
+  for (const part of parts) out = fold(out, closed(part), true)
   // Each residue member was compared with the `multipleOf` of its time. If that
   // has changed since, compare again, so that flattening twice changes nothing.
   return isObj(out) && def(out.allOf) && !Object.is(out.multipleOf, top.multipleOf)
@@ -374,6 +429,9 @@ function flatten(
  * skipped. In the result:
  *
  * - There is no `$ref`, except one for which `resolve` returned `undefined`.
+ * - An `unevaluatedProperties` or `unevaluatedItems` of a target or member has
+ *   become `additionalProperties` or `items` where that says the same: see
+ *   `closed`. The schema's own one is kept.
  * - An `allOf` holds only residue: keywords that the top level had already.
  *   A residue member has nothing but `anyOf`, `oneOf`, `not`, `if` / `then` /
  *   `else`, `contains` / `minContains` / `maxContains`, `pattern`, `format`,

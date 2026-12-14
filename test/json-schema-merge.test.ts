@@ -1669,6 +1669,10 @@ describe('malformed input', () => {
     { dependentSchemas: { a: null } },
     { minimum: 'a', maximum: {} },
     { minimum: null, maximum: [] },
+    // Objects that throw when they are turned into a number or a string.
+    { minimum: { toString: 'x' }, maximum: { valueOf: null, toString: null } },
+    { minLength: Object.create(null), maxLength: 3, minItems: { toString: 1 }, maxItems: 0 },
+    { multipleOf: { toString: null }, minProperties: [{ toString: 0 }], maxProperties: 1 },
     { multipleOf: 'x' },
     { multipleOf: 0 },
     { multipleOf: -2 },
@@ -2180,10 +2184,22 @@ const DOCUMENTS: JSONSchema[] = [
   },
 ]
 
-/** A member that closes itself with `unevaluatedProperties`: the documented approximation. */
+/** A member that closes itself with `unevaluatedProperties`, which does not see its siblings. */
 const CLOSED_MEMBER: JSONSchema = {
   properties: { extra: { type: 'string' } },
   allOf: [{ properties: { id: { type: 'integer' } }, unevaluatedProperties: false }],
+}
+
+/** The same, where the member can evaluate more than its own `properties`. */
+const CLOSED_MEMBER_WITH_BRANCHES: JSONSchema = {
+  properties: { extra: { type: 'string' } },
+  allOf: [
+    {
+      properties: { id: { type: 'integer' } },
+      anyOf: [{ properties: { a: {} } }, { properties: { b: {} } }],
+      unevaluatedProperties: false,
+    },
+  ],
 }
 
 const PAIR_CASES = PAIR_GROUPS.flatMap(([, group]) => group)
@@ -2295,14 +2311,140 @@ describe('agreement with Ajv', () => {
     expectBothVerdicts(tally)
   })
 
-  it('flattenSchema(schema) is too permissive for a member that closes itself', () => {
+  it('flattenSchema(schema) keeps a member that closes itself closed to its siblings', () => {
     const flattened = flat(deepFreeze(CLOSED_MEMBER))
     // `extra` is not evaluated inside the member, so the original forbids it.
     expect(flattened).toStrictEqual({
-      properties: { extra: { type: 'string' }, id: { type: 'integer' } },
+      properties: { extra: false, id: { type: 'integer' } },
+      additionalProperties: false,
+    })
+    expect(compare(CLOSED_MEMBER, flattened, { valid: 0, invalid: 0 })).toBeUndefined()
+  })
+
+  it.each([
+    [
+      'a $ref target that closes itself',
+      {
+        $defs: { base: { properties: { id: { type: 'integer' } }, unevaluatedProperties: false } },
+        $ref: '#/$defs/base',
+        properties: { extra: { type: 'string' } },
+      },
+    ],
+    [
+      'a member with unevaluatedProperties in schema form',
+      {
+        properties: { extra: { type: 'string' }, flag: { type: 'boolean' } },
+        allOf: [{ properties: { id: {} }, unevaluatedProperties: { type: 'boolean' } }],
+      },
+    ],
+    [
+      'a member that has additionalProperties as well',
+      {
+        properties: { extra: { type: 'string' } },
+        allOf: [
+          {
+            properties: { id: {} },
+            additionalProperties: { minLength: 2 },
+            unevaluatedProperties: false,
+          },
+        ],
+      },
+    ],
+    [
+      'a member that closes itself next to the unevaluatedProperties of the schema',
+      {
+        properties: { extra: { type: 'string' } },
+        allOf: [{ properties: { id: {} }, unevaluatedProperties: { type: 'string' } }],
+        unevaluatedProperties: false,
+      },
+    ],
+    [
+      'a member that closes its items',
+      {
+        prefixItems: [{}, { type: 'string' }],
+        allOf: [{ prefixItems: [{ type: 'integer' }], unevaluatedItems: false }],
+      },
+    ],
+    [
+      'a member with unevaluatedItems next to items',
+      {
+        allOf: [
+          {
+            prefixItems: [{ type: 'integer' }],
+            items: { type: 'string' },
+            unevaluatedItems: false,
+          },
+        ],
+        maxItems: 3,
+      },
+    ],
+  ])('flattenSchema(schema) accepts what the schema accepts: %s', (_name, document) => {
+    const resolve = pointerResolver(document as JSONSchema)
+    const flattened = flattenSchema(deepFreeze(document as JSONSchema), resolve)
+    expectFlattened(flattened, resolve)
+    const problem = compare(
+      document,
+      { $defs: (document as JSONSchema).$defs ?? {}, allOf: [flattened] },
+      { valid: 0, invalid: 0 },
+    )
+    expect(problem).toBeUndefined()
+    expect(flattenSchema(flattened, resolve)).toStrictEqual(flattened)
+  })
+
+  it('closes a subschema that closes itself before it is merged with its counterpart', () => {
+    // The two `address` schemas are schemas of their own: the closed one does not see
+    // the `zip` that the other one adds, so an address with `zip` is not valid.
+    const closedAddress = { properties: { city: { type: 'string' } }, unevaluatedProperties: false }
+    const withZip = { properties: { zip: { type: 'string' } } }
+    const original = {
+      allOf: [{ properties: { address: closedAddress } }, { properties: { address: withZip } }],
+    }
+    const merged = mergeSchemas(
+      deepFreeze({ properties: { address: closedAddress } }),
+      deepFreeze({ properties: { address: withZip } }),
+    )
+
+    expect(merged).toStrictEqual({
+      properties: {
+        address: {
+          properties: { city: { type: 'string' }, zip: false },
+          additionalProperties: false,
+        },
+      },
+    })
+    const expected = ajv.compile(original)
+    const actual = ajv.compile(merged)
+    for (const value of [
+      {},
+      { address: {} },
+      { address: { city: 'x' } },
+      { address: { zip: 'x' } },
+      { address: { city: 'x', zip: 'x' } },
+      { address: { city: 1 } },
+      { address: { other: 1 } },
+      { address: 5 },
+    ]) {
+      expect(actual(value), JSON.stringify(value)).toBe(expected(value))
+    }
+    // A subschema that has nothing to be merged with stays as it is written.
+    expect(
+      mergeSchemas({ properties: { address: closedAddress } }, { required: ['address'] }),
+    ).toEqual({
+      properties: { address: closedAddress },
+      required: ['address'],
+    })
+    // And so do the two schemas themselves: the caller knows whether one sees the other.
+    expect(mergeSchemas(closedAddress, withZip)).toStrictEqual({
+      properties: { city: { type: 'string' }, zip: { type: 'string' } },
       unevaluatedProperties: false,
     })
-    expect(compare(CLOSED_MEMBER, flattened, { valid: 0, invalid: 0 })).toBeDefined()
+  })
+
+  it('flattenSchema(schema) is too permissive for a closed member that has branches', () => {
+    const flattened = flat(deepFreeze(CLOSED_MEMBER_WITH_BRANCHES))
+    // The member is left as it is, so its `unevaluatedProperties` becomes that of the whole.
+    expect(flattened).toMatchObject({ unevaluatedProperties: false })
+    expect(compare(CLOSED_MEMBER_WITH_BRANCHES, flattened, { valid: 0, invalid: 0 })).toBeDefined()
   })
 
   it(
