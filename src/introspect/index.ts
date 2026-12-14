@@ -1,3 +1,4 @@
+import type { Prng } from '../prng'
 import { introspectArkType } from './arktype'
 import { introspectJsonSchema } from './json-schema'
 import { introspectTypeBox } from './typebox'
@@ -16,12 +17,28 @@ export interface NumberConstraints {
   max?: number
   minInclusive?: boolean
   maxInclusive?: boolean
+  /** The value is a multiple of this number, which is greater than 0. */
+  multipleOf?: number
 }
 
 export interface ArrayConstraints {
   minLength?: number
   maxLength?: number
   uniqueItems?: boolean
+}
+
+/** What the engine hands to the `generate` function of a `dynamic` node. */
+export interface DynamicNodeContext {
+  /** The same random stream a built-in generator gets at this path. */
+  readonly prng: Prng
+  /** The active scenario, if any. */
+  readonly scenario?: string
+  /**
+   * Generate `node` at the current path with the normal engine: custom generators,
+   * scenarios and child paths all apply. A `salt` selects a different random
+   * stream; the same salt always gives the same result.
+   */
+  generate(node: IntrospectedNode, salt?: string): unknown
 }
 
 export type IntrospectedNode =
@@ -45,6 +62,17 @@ export type IntrospectedNode =
   | { kind: 'null' }
   | { kind: 'any' }
   | { kind: 'unknown' }
+  /**
+   * A node whose value depends on values generated along the way, such as a
+   * JSON Schema with `if` / `then`. `generate` decides what to generate and has
+   * the engine generate it; `test` says whether a value from a custom generator
+   * is acceptable (every value is, when it is absent).
+   */
+  | {
+      kind: 'dynamic'
+      generate: (context: DynamicNodeContext) => unknown
+      test?: (value: unknown) => boolean
+    }
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   (typeof value === 'object' || typeof value === 'function') && value !== null

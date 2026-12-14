@@ -30,15 +30,16 @@ export function generateBuiltinValue(
       }
       return generateString(node.constraints, prng)
     }
-    case 'number': {
-      if (scenario === 'boundary-min') return numberRange(node.constraints)[0]
-      if (scenario === 'boundary-max') return numberRange(node.constraints)[1]
-      return generateNumber(node.constraints, prng)
-    }
+    case 'number':
     case 'integer': {
-      if (scenario === 'boundary-min') return integerRange(node.constraints)[0]
-      if (scenario === 'boundary-max') return integerRange(node.constraints)[1]
-      return generateInteger(node.constraints, prng)
+      const integer = node.kind === 'integer'
+      if (node.constraints?.multipleOf) {
+        return generateMultiple(node.constraints, integer, prng, scenario)
+      }
+      const range = integer ? integerRange : numberRange
+      if (scenario === 'boundary-min') return range(node.constraints)[0]
+      if (scenario === 'boundary-max') return range(node.constraints)[1]
+      return (integer ? generateInteger : generateNumber)(node.constraints, prng)
     }
     case 'boolean':
       return prng.bool()
@@ -143,46 +144,9 @@ function generateString(constraints: StringConstraints | undefined, prng: Prng):
   if (constraints?.pattern) {
     return generateFromPattern(constraints.pattern, prng)
   }
-  if (constraints?.format) {
-    switch (constraints.format) {
-      case 'uuid':
-        return generateUuid(prng)
-      case 'email':
-        return generateEmail(prng)
-      case 'url':
-      case 'uri':
-        return generateUrl(prng)
-      case 'datetime':
-        return generateDatetime(prng)
-      case 'date':
-        return generateDateOnly(prng)
-      case 'time':
-        return generateTime(prng)
-      case 'ip':
-      case 'ipv4':
-        return generateIpv4(prng)
-      case 'ipv6':
-        return generateIpv6(prng)
-      case 'cuid':
-        return `c${prng.string(24)}`
-      case 'cuid2':
-        return prng.string(24)
-      case 'nanoid':
-        return prng.string(21)
-      case 'base64': {
-        const b64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
-        const len = prng.int(4, 16)
-        let out = ''
-        // 4n + 1 characters cannot be padded to valid base64, so draw one more.
-        for (let i = 0; i < len + (len % 4 === 1 ? 1 : 0); i++) {
-          out += b64[prng.int(0, b64.length - 1)] ?? 'A'
-        }
-        const pad = (4 - (out.length % 4)) % 4
-        return out + '='.repeat(pad)
-      }
-      case 'emoji':
-        return (['😀', '🎉', '🔥', '✨', '🌟'] as const)[prng.int(0, 4)] ?? '😀'
-    }
+  const format = constraints?.format
+  if (format && Object.hasOwn(STRING_FORMATS, format)) {
+    return (STRING_FORMATS[format] as (prng: Prng) => string)(prng)
   }
   // Default to at least 4 characters, unless `maxLength` leaves room for fewer.
   const min = constraints?.minLength ?? Math.min(4, constraints?.maxLength ?? 4)
@@ -275,7 +239,8 @@ function generateFromPattern(pattern: RegExp, prng: Prng): string {
     return () => {
       const count = prng.int(lo, hi)
       let out = ''
-      for (let i = 0; i < count; i++) out += base()
+      // A count in the millions is not generated in full: it would not return.
+      for (let i = 0; i < count && i < 1e4 && out.length < 1e5; i++) out += base()
       return out
     }
   }
@@ -487,6 +452,42 @@ function generateIpv6(prng: Prng): string {
   return `${p()}:${p()}:${p()}:${p()}:${p()}:${p()}:${p()}:${p()}`
 }
 
+function generateBase64(prng: Prng): string {
+  const b64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
+  const len = prng.int(4, 16)
+  let out = ''
+  // 4n + 1 characters cannot be padded to valid base64, so draw one more.
+  for (let i = 0; i < len + (len % 4 === 1 ? 1 : 0); i++) {
+    out += b64[prng.int(0, b64.length - 1)] ?? 'A'
+  }
+  const pad = (4 - (out.length % 4)) % 4
+  return out + '='.repeat(pad)
+}
+
+/**
+ * The string formats that have a generator, by the name an introspector gives
+ * them. A string with any other format is generated from its length bounds.
+ */
+export const STRING_FORMATS: Record<string, (prng: Prng) => string> = {
+  uuid: generateUuid,
+  email: generateEmail,
+  url: generateUrl,
+  uri: generateUrl,
+  datetime: generateDatetime,
+  // The JSON Schema spelling. The other introspectors say `datetime`.
+  'date-time': generateDatetime,
+  date: generateDateOnly,
+  time: generateTime,
+  ip: generateIpv4,
+  ipv4: generateIpv4,
+  ipv6: generateIpv6,
+  cuid: (prng) => `c${prng.string(24)}`,
+  cuid2: (prng) => prng.string(24),
+  nanoid: (prng) => prng.string(21),
+  base64: generateBase64,
+  emoji: (prng) => (['😀', '🎉', '🔥', '✨', '🌟'] as const)[prng.int(0, 4)] ?? '😀',
+}
+
 /** Item count for an array or set: at least one by default, unless `maxLength` is 0. */
 function defaultLength(
   constraints: { minLength?: number; maxLength?: number } | undefined,
@@ -578,4 +579,59 @@ function generateInteger(constraints: NumberConstraints | undefined, prng: Prng)
     )
   }
   return prng.int(lo, hi)
+}
+
+/** Decimal places of a number, read off its shortest decimal form. At most 100. */
+function decimalPlaces(x: number): number {
+  const [mantissa = '', exponent = 0] = String(x).split('e')
+  const places = (mantissa.split('.')[1]?.length ?? 0) - Number(exponent)
+  return Math.min(Math.max(places, 0), 100)
+}
+
+/**
+ * A multiple of `multipleOf` inside the bounds: a random one, or the lowest or
+ * highest one in a boundary scenario.
+ *
+ * The multiples are counted as whole steps and each one is rounded to the decimal
+ * places of the step, so that the 3rd multiple of 0.1 is 0.3 and not
+ * 0.30000000000000004. Without an upper bound the range ends 1000 above the lower
+ * one, but always holds at least one multiple; likewise without a lower bound.
+ */
+function generateMultiple(
+  constraints: NumberConstraints,
+  integer: boolean,
+  prng: Prng,
+  scenario?: string,
+): number {
+  let step = Math.abs(constraints.multipleOf as number)
+  let places = decimalPlaces(step)
+  if (integer && places) {
+    // The integers among the multiples of 1.5 are the multiples of 3.
+    const scale = 10 ** places
+    step = Math.round(step * scale)
+    let divisor = step
+    for (let rest = scale; rest; ) [divisor, rest] = [rest, divisor % rest]
+    step /= divisor
+    places = 0
+  }
+  const at = (count: number): number => Number((count * step).toFixed(places))
+  const { min, max, minInclusive, maxInclusive } = constraints
+  const [lo, hi] = rangeOf(min, max)
+  let first = Math.ceil(lo / step)
+  let last = Math.floor(hi / step)
+  // A division can be one step off, and an exclusive bound is not a value.
+  if (at(first) < lo || (minInclusive === false && at(first) === min)) first++
+  if (at(last) > hi || (maxInclusive === false && at(last) === max)) last--
+  if (first > last) {
+    if (max === undefined) last = first
+    else if (min === undefined) first = last
+    else {
+      throw new Error(
+        `fixture-gen: contradictory ${integer ? 'integer' : 'number'} constraints — no multiple of ${constraints.multipleOf} lies between min (${min}) and max (${max}). No valid value can be generated.`,
+      )
+    }
+  }
+  if (scenario === 'boundary-min') return at(first)
+  if (scenario === 'boundary-max') return at(last)
+  return at(prng.int(first, last))
 }

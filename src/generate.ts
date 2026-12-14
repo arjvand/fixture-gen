@@ -5,6 +5,7 @@ import {
   resolveCustomGenerator,
 } from './custom'
 import { generateBuiltinValue } from './generators'
+import { deriveSeed } from './hash'
 import { introspect } from './introspect'
 import type { IntrospectedNode } from './introspect'
 import { isBuiltinScenario, resolveUserScenario } from './scenario'
@@ -144,20 +145,33 @@ function generateNode(
   path: readonly string[],
   options: GenerateOptions,
 ): unknown {
-  if (options.scenario === 'invalid' && path.length === 0) {
-    return generateInvalidValue(node)
+  // The `invalid` scenario replaces the root value, ahead of any custom generator. A
+  // dynamic node decides what the root is first; the node it then generates comes back here.
+  const invalid = options.scenario === 'invalid' && path.length === 0
+  if (invalid && node.kind !== 'dynamic') return generateInvalidValue(node)
+  if (!invalid) {
+    const context = createContext(seed, path, node)
+    // A custom generator that returns `undefined` passes: the node falls through to
+    // the next generator, also where `undefined` would be a valid value (an optional field).
+    const fieldGenerator = resolveCustomGenerator(path, options.generators)
+    if (fieldGenerator) {
+      const custom = fieldGenerator(context)
+      if (custom !== undefined && isValidCustomValue(node, custom)) return custom
+    }
+    if (options.generator) {
+      const custom = options.generator(context)
+      if (custom !== undefined && isValidCustomValue(node, custom)) return custom
+    }
   }
-  const context = createContext(seed, path, node)
-  // A custom generator that returns `undefined` passes: the node falls through to
-  // the next generator, also where `undefined` would be a valid value (an optional field).
-  const fieldGenerator = resolveCustomGenerator(path, options.generators)
-  if (fieldGenerator) {
-    const custom = fieldGenerator(context)
-    if (custom !== undefined && isValidCustomValue(node, custom)) return custom
-  }
-  if (options.generator) {
-    const custom = options.generator(context)
-    if (custom !== undefined && isValidCustomValue(node, custom)) return custom
+
+  if (node.kind === 'dynamic') {
+    return node.generate({
+      // A fresh stream: a custom generator may have drawn from the one in its context.
+      prng: createContext(seed, path, node).prng,
+      scenario: options.scenario,
+      generate: (child, salt) =>
+        generateNode(child, salt === undefined ? seed : deriveSeed(seed, salt), path, options),
+    })
   }
 
   return generateBuiltinValue(

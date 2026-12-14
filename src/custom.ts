@@ -86,6 +86,8 @@ export function isValidCustomValue(node: IntrospectedNode, value: unknown): bool
       return node.values.some((candidate) => Object.is(candidate, value))
     case 'literal':
       return Object.is(node.value, value)
+    case 'dynamic':
+      return node.test?.(value) ?? true
     default:
       return true
   }
@@ -219,6 +221,7 @@ function isValidString(
     case 'uri':
       return isValidUrl(value)
     case 'datetime':
+    case 'date-time':
       return !Number.isNaN(Date.parse(value))
     case 'date':
       return DATE_RE.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`))
@@ -258,6 +261,11 @@ function isValidNumber(
     if (constraints.maxInclusive === false ? value >= constraints.max : value > constraints.max) {
       return false
     }
+  }
+  if (constraints?.multipleOf) {
+    // Lenient about rounding: 0.1 + 0.2 passes for a multiple of 0.1.
+    const steps = value / constraints.multipleOf
+    if (Math.abs(steps - Math.round(steps)) > 1e-9) return false
   }
   return true
 }
