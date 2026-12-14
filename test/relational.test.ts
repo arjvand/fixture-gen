@@ -120,4 +120,94 @@ describe('generateRelational', () => {
       ),
     ).toThrow(/cycle/i)
   })
+
+  // Relations are applied in the order of their "table.field" keys. That order has to be
+  // the same on every machine, so it is a plain comparison of UTF-16 code units and not a
+  // locale-aware one (String.prototype.localeCompare follows the locale of the host).
+  // Each pair of keys below sorts one way by code units and the other way in English
+  // collation, in a setup where the order shows in the output.
+  describe('relation order', () => {
+    it('sorts an uppercase letter before a lowercase one ("orderId" before "orderedById")', () => {
+      const Item = z.object({
+        id: z.string().uuid(),
+        orderId: z.string().uuid(),
+        orderedById: z.string().uuid(),
+      })
+
+      const { items } = generateRelational(
+        { items: Item },
+        {
+          seed: 42,
+          counts: { items: 4 },
+          relations: {
+            // Reads the column that the relation below writes, so it has to run second.
+            'items.orderedById': 'items.orderId',
+            'items.orderId': 'items.id',
+          },
+        },
+      )
+
+      const ids = new Set(items.map((item) => item.id))
+      expect(items).toHaveLength(4)
+      for (const item of items) {
+        expect(ids.has(item.orderId)).toBe(true)
+        expect(ids.has(item.orderedById)).toBe(true)
+      }
+    })
+
+    it('sorts an uppercase letter before an underscore ("parentId" before "parent_ref")', () => {
+      const Node = z.object({
+        id: z.string().uuid(),
+        parentId: z.string().uuid(),
+        parent_ref: z.string().uuid(),
+      })
+
+      const { nodes } = generateRelational(
+        { nodes: Node },
+        {
+          seed: 7,
+          counts: { nodes: 4 },
+          relations: {
+            'nodes.parent_ref': 'nodes.parentId',
+            'nodes.parentId': 'nodes.id',
+          },
+        },
+      )
+
+      const ids = new Set(nodes.map((node) => node.id))
+      expect(nodes).toHaveLength(4)
+      for (const node of nodes) {
+        expect(ids.has(node.parentId)).toBe(true)
+        expect(ids.has(node.parent_ref)).toBe(true)
+      }
+    })
+
+    it('adds foreign keys that generation left out in code-unit order', () => {
+      const Order = z.object({ id: z.string().uuid() })
+      const Item = z.object({
+        id: z.string().uuid(),
+        orderedById: z.string().uuid().optional(),
+        orderId: z.string().uuid().optional(),
+      })
+
+      const { items } = generateRelational(
+        { orders: Order, items: Item },
+        {
+          seed: 1,
+          // empty-state leaves optional fields out, so both keys are added by the relations.
+          scenario: 'empty-state',
+          counts: { orders: 2, items: 3 },
+          relations: {
+            'items.orderedById': 'orders.id',
+            'items.orderId': 'orders.id',
+          },
+        },
+      )
+
+      expect(items).toHaveLength(3)
+      for (const item of items) {
+        expect(Object.keys(item)).toEqual(['id', 'orderId', 'orderedById'])
+      }
+    })
+  })
 })
