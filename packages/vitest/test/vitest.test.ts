@@ -1,6 +1,7 @@
 import { Type } from '@sinclair/typebox'
+import { clearScenarios, defineScenario } from 'fixture-gen'
 import * as v from 'valibot'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { autoReset, fixtureFactory } from '../src/index'
 
@@ -121,6 +122,23 @@ describe('fixtureFactory', () => {
     const user = factory()
     const parsed = UserSchema.safeParse(user)
     expect(parsed.success).toBe(true)
+  })
+})
+
+describe('fixtureFactory — scenario and refine options', () => {
+  afterEach(() => clearScenarios())
+
+  const AccountSchema = z.object({ role: z.string(), region: z.string(), label: z.string() })
+
+  it('refine sees the scenario and the per-call overrides', () => {
+    defineScenario('admin', { role: 'admin' })
+    const factory = fixtureFactory(AccountSchema, {
+      seed: 1,
+      scenario: 'admin',
+      refine: (account) => ({ label: `${account.role}@${account.region}` }),
+    })
+
+    expect(factory({ region: 'eu' })).toEqual({ role: 'admin', region: 'eu', label: 'admin@eu' })
   })
 })
 
