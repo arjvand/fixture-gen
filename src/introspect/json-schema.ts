@@ -5,18 +5,31 @@ import type {
   StringConstraints,
 } from './index'
 
+/**
+ * A subschema position. Boolean schemas are valid wherever a schema is: `true`
+ * accepts every value, `false` accepts none.
+ */
+export type JSONSchemaDefinition = JSONSchema | boolean
+
 export interface JSONSchema {
   $schema?: string
+  $id?: string
+  $anchor?: string
   $ref?: string
-  $defs?: Record<string, JSONSchema>
-  definitions?: Record<string, JSONSchema>
+  $comment?: string
+  $defs?: Record<string, JSONSchemaDefinition>
+  definitions?: Record<string, JSONSchemaDefinition>
   type?: string | string[]
   format?: string
   enum?: unknown[]
   const?: unknown
-  allOf?: JSONSchema[]
-  anyOf?: JSONSchema[]
-  oneOf?: JSONSchema[]
+  allOf?: JSONSchemaDefinition[]
+  anyOf?: JSONSchemaDefinition[]
+  oneOf?: JSONSchemaDefinition[]
+  not?: JSONSchemaDefinition
+  if?: JSONSchemaDefinition
+  then?: JSONSchemaDefinition
+  else?: JSONSchemaDefinition
   minLength?: number
   maxLength?: number
   pattern?: string
@@ -24,12 +37,23 @@ export interface JSONSchema {
   maximum?: number
   exclusiveMinimum?: number
   exclusiveMaximum?: number
-  properties?: Record<string, JSONSchema>
-  patternProperties?: Record<string, JSONSchema>
-  additionalProperties?: boolean | JSONSchema
+  multipleOf?: number
+  properties?: Record<string, JSONSchemaDefinition>
+  patternProperties?: Record<string, JSONSchemaDefinition>
+  additionalProperties?: JSONSchemaDefinition
+  unevaluatedProperties?: JSONSchemaDefinition
+  propertyNames?: JSONSchemaDefinition
   required?: string[]
-  items?: JSONSchema | JSONSchema[]
-  prefixItems?: JSONSchema[]
+  minProperties?: number
+  maxProperties?: number
+  dependentRequired?: Record<string, string[]>
+  dependentSchemas?: Record<string, JSONSchemaDefinition>
+  items?: JSONSchemaDefinition | JSONSchemaDefinition[]
+  prefixItems?: JSONSchemaDefinition[]
+  unevaluatedItems?: JSONSchemaDefinition
+  contains?: JSONSchemaDefinition
+  minContains?: number
+  maxContains?: number
   minItems?: number
   maxItems?: number
   uniqueItems?: boolean
@@ -57,7 +81,10 @@ function resolveJsonPointer(obj: unknown, pointer: string): unknown {
   return cur
 }
 
-function resolveRef(ref: string, defs: Record<string, JSONSchema>): JSONSchema | undefined {
+function resolveRef(
+  ref: string,
+  defs: Record<string, JSONSchemaDefinition>,
+): JSONSchema | undefined {
   const hashIndex = ref.indexOf('#')
   const fragment = hashIndex >= 0 ? ref.slice(hashIndex + 1) : ''
   if (fragment.startsWith('/')) {
@@ -73,17 +100,17 @@ export function introspectJsonSchema(schema: unknown): IntrospectedNode {
   const actualSchema = (
     '__jsonSchema' in schema ? (schema.__jsonSchema as JSONSchema) : (schema as JSONSchema)
   ) as JSONSchema
-  const defs: Record<string, JSONSchema> =
+  const defs: Record<string, JSONSchemaDefinition> =
     '__jsonSchemaDefs' in schema
-      ? (schema.__jsonSchemaDefs as Record<string, JSONSchema>)
+      ? (schema.__jsonSchemaDefs as Record<string, JSONSchemaDefinition>)
       : (actualSchema.$defs ?? actualSchema.definitions ?? {})
 
   return parseJsonSchema(actualSchema, defs, new Set())
 }
 
 function parseJsonSchema(
-  schema: JSONSchema,
-  defs: Record<string, JSONSchema>,
+  schema: JSONSchemaDefinition,
+  defs: Record<string, JSONSchemaDefinition>,
   visited: Set<string>,
 ): IntrospectedNode {
   if (!isObject(schema)) return { kind: 'unknown' }
@@ -171,9 +198,9 @@ function parseJsonSchema(
 }
 
 function mergeAllOf(
-  allOf: JSONSchema[],
+  allOf: JSONSchemaDefinition[],
   parent: JSONSchema,
-  defs: Record<string, JSONSchema>,
+  defs: Record<string, JSONSchemaDefinition>,
   visited: Set<string>,
 ): IntrospectedNode {
   const parsed = allOf.map((m) => parseJsonSchema(m, defs, visited))
@@ -203,7 +230,7 @@ function mergeAllOf(
 function applyParentProps(
   node: IntrospectedNode,
   parent: JSONSchema,
-  defs: Record<string, JSONSchema>,
+  defs: Record<string, JSONSchemaDefinition>,
   visited: Set<string>,
 ): IntrospectedNode {
   if (node.kind === 'object') {
@@ -277,7 +304,7 @@ function makeNumberNode(schema: JSONSchema, kind: 'number' | 'integer'): Introsp
 
 function parseArrayNode(
   schema: JSONSchema,
-  defs: Record<string, JSONSchema>,
+  defs: Record<string, JSONSchemaDefinition>,
   visited: Set<string>,
 ): IntrospectedNode {
   const constraints: ArrayConstraints = {}
@@ -330,7 +357,7 @@ function parseArrayNode(
 
 function parseObjectNode(
   schema: JSONSchema,
-  defs: Record<string, JSONSchema>,
+  defs: Record<string, JSONSchemaDefinition>,
   visited: Set<string>,
 ): IntrospectedNode {
   const properties = isObject(schema.properties) ? schema.properties : {}
